@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="42" height="42" fill="none" aria-hidden="true">
+  <defs>
+    <!-- Hafif 3B derinlik gölgesi -->
+    <filter id="fc-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="#50646e" flood-opacity="0.28" />
+    </filter>
+    <!-- Turkuaz su dalgası / pruva köpüğü -->
+    <linearGradient id="fc-wave" x1="6" y1="32" x2="62" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00b8c4" stop-opacity="0.12" />
+      <stop offset="55%" stop-color="#00b8c4" stop-opacity="0.68" />
+      <stop offset="100%" stop-color="#7cecf3" stop-opacity="0.92" />
+    </linearGradient>
+    <!-- Lacivert gövde (3B hacim) -->
+    <linearGradient id="fc-hull" x1="8" y1="18" x2="60" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5eead4" />
+      <stop offset="48%" stop-color="#14b8a6" />
+      <stop offset="100%" stop-color="#0d9488" />
+    </linearGradient>
+    <!-- Beyaz üst güverte / kabin -->
+    <linearGradient id="fc-deck" x1="12" y1="22" x2="50" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="65%" stop-color="#f1f5f9" />
+      <stop offset="100%" stop-color="#dbe6f2" />
+    </linearGradient>
+    <!-- Üst güneşlenme güvertesi -->
+    <linearGradient id="fc-upper" x1="18" y1="25" x2="46" y2="39" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e5edf6" />
+    </linearGradient>
+    <!-- Panoramik köprüüstü camı -->
+    <linearGradient id="fc-glass" x1="38" y1="24" x2="48" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e0f2fe" />
+      <stop offset="55%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0d9488" />
+    </linearGradient>
+  </defs>
+
+  <!-- Pruva ve borda deniz dalgası efekti -->
+  <path
+    d="M11 20.5 C24 15.5, 42 17, 60.5 32 C42 47, 24 48.5, 11 43.5"
+    stroke="url(#fc-wave)"
+    stroke-width="2.1"
+    stroke-linecap="round"
+  />
+  <path
+    d="M18 16.8 C30 13.8, 46 16.5, 58.2 28.2"
+    stroke="#00b8c4"
+    stroke-opacity="0.45"
+    stroke-width="1.2"
+    stroke-linecap="round"
+  />
+  <path
+    d="M18 47.2 C30 50.2, 46 47.5, 58.2 35.8"
+    stroke="#00b8c4"
+    stroke-opacity="0.45"
+    stroke-width="1.2"
+    stroke-linecap="round"
+  />
+
+  <!-- Feribot gövdesi ve katmanlı üst yapı -->
+  <g filter="url(#fc-shadow)">
+    <!-- Lacivert ana gövde -->
+    <path
+      d="M8.5 23.2 C8.5 21.4, 10 20.2, 12 20.2 L34 20.2 C45.5 20.2, 54.5 24.8, 59.2 32 C54.5 39.2, 45.5 43.8, 34 43.8 L12 43.8 C10 43.8, 8.5 42.6, 8.5 40.8 Z"
+      fill="url(#fc-hull)"
+      stroke="#b8d0e8"
+      stroke-opacity="0.7"
+      stroke-width="0.7"
+    />
+
+    <!-- Borda su hattı turkuaz şeridi -->
+    <path
+      d="M12.5 21.5 L34 21.5 C44.5 21.5, 52.5 25.5, 57 32 C52.5 38.5, 44.5 42.5, 34 42.5 L12.5 42.5"
+      stroke="#00b8c4"
+      stroke-opacity="0.72"
+      stroke-width="0.9"
+      stroke-linecap="round"
+    />
+
+    <!-- Kıç açık araç / yolcu güvertesi -->
+    <rect x="10.2" y="24.2" width="7.2" height="15.6" rx="1.2" fill="#99f6e4" />
+    <line x1="11.5" y1="27.2" x2="16.2" y2="27.2" stroke="#6488ad" stroke-width="0.7" stroke-opacity="0.65" />
+    <line x1="11.5" y1="32" x2="16.2" y2="32" stroke="#6488ad" stroke-width="0.7" stroke-opacity="0.65" />
+    <line x1="11.5" y1="36.8" x2="16.2" y2="36.8" stroke="#6488ad" stroke-width="0.7" stroke-opacity="0.65" />
+
+    <!-- Pruva güvertesi ve çapa detayı -->
+    <path
+      d="M47 26.8 C51.2 28.2, 54.6 30.1, 56.6 32 C54.6 33.9, 51.2 35.8, 47 37.2 Z"
+      fill="#ccfbf1"
+    />
+    <line x1="50.5" y1="32" x2="55.2" y2="32" stroke="#c7a66a" stroke-width="0.85" stroke-linecap="round" />
+
+    <!-- Beyaz ana yolcu kabini -->
+    <path
+      d="M15.8 23.2 L35.5 23.2 C43.2 23.2, 49.4 26.6, 51.8 32 C49.4 37.4, 43.2 40.8, 35.5 40.8 L15.8 40.8 C15 40.8, 14.5 40.2, 14.5 39.4 L14.5 24.6 C14.5 23.8, 15 23.2, 15.8 23.2 Z"
+      fill="url(#fc-deck)"
+      stroke="#9db4cc"
+      stroke-width="0.65"
+    />
+
+    <!-- Yan kabin cam şeritleri -->
+    <path d="M18 24.6 L36.5 24.6 C40.5 24.6, 44 25.8, 46 27.6" stroke="#0f766e" stroke-width="1.35" stroke-linecap="round" />
+    <path d="M18 39.4 L36.5 39.4 C40.5 39.4, 44 38.2, 46 36.4" stroke="#0f766e" stroke-width="1.35" stroke-linecap="round" />
+
+    <!-- Üst güverte & güneşlenme alanı -->
+    <path
+      d="M18 26.2 L37 26.2 C42.2 26.2, 46.2 28.6, 47.8 32 C46.2 35.4, 42.2 37.8, 37 37.8 L18 37.8 C17.3 37.8, 16.8 37.3, 16.8 36.6 L16.8 27.4 C16.8 26.7, 17.3 26.2, 18 26.2 Z"
+      fill="url(#fc-upper)"
+      stroke="#cbd8e6"
+      stroke-width="0.6"
+    />
+
+    <!-- Panoramik köprüüstü ön camı -->
+    <path
+      d="M39.5 26.9 C43.8 27.4, 46.8 29.4, 48.2 32 C46.8 34.6, 43.8 36.6, 39.5 37.1 L38.2 35.6 C41.6 35, 43.8 33.7, 44.6 32 C43.8 30.3, 41.6 29, 38.2 28.4 Z"
+      fill="url(#fc-glass)"
+    />
+    <!-- Cam yansıma çizgisi -->
+    <path d="M41.8 28.3 C44.1 29.2, 45.6 30.5, 46.3 32" stroke="#7cecf3" stroke-opacity="0.7" stroke-width="0.7" stroke-linecap="round" />
+
+    <!-- Köprüüstü tavanı & radar direği -->
+    <path
+      d="M35.5 28 L39.5 28 C41.8 28, 43.6 29.8, 44 32 C43.6 34.2, 41.8 36, 39.5 36 L35.5 36 Z"
+      fill="#ffffff"
+      stroke="#9db4cc"
+      stroke-width="0.55"
+    />
+    <line x1="39.2" y1="29.4" x2="39.2" y2="34.6" stroke="#0d9488" stroke-width="1.1" stroke-linecap="round" />
+    <circle cx="39.2" cy="32" r="1.25" fill="#38bdf8" stroke="#ffffff" stroke-width="0.5" />
+
+    <!-- Seyir fenerleri (İskele kırmızı / Sancak yeşil) -->
+    <circle cx="38.5" cy="26.1" r="0.8" fill="#ef4444" />
+    <circle cx="38.5" cy="37.9" r="0.8" fill="#10b981" />
+
+    <!-- İkiz baca / Ticket-Go altın-turkuaz detay -->
+    <rect x="21.5" y="28.1" width="5.2" height="2.4" rx="1" fill="#0d9488" />
+    <rect x="21.5" y="33.5" width="5.2" height="2.4" rx="1" fill="#0d9488" />
+    <rect x="22.8" y="28.5" width="1.1" height="1.6" rx="0.4" fill="#c7a66a" />
+    <rect x="22.8" y="33.9" width="1.1" height="1.6" rx="0.4" fill="#c7a66a" />
+
+    <!-- Üst güverte oturma / tavan çizgileri -->
+    <rect x="28.5" y="28.2" width="5" height="7.6" rx="1" fill="#edf3f9" stroke="#cbd8e6" stroke-width="0.55" />
+    <line x1="31" y1="28.8" x2="31" y2="35.2" stroke="#b6c8dc" stroke-width="0.6" />
+  </g>
+</svg>

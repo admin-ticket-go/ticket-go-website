@@ -13,6 +13,7 @@ const COPY_FILES = [
   "index.html",
   "gizlilik-politikasi.html",
   "hesap-silme.html",
+  "payment-result.html",
   "favicon.ico",
   "robots.txt",
   "sitemap.xml",
@@ -33,6 +34,7 @@ function copyFile(src, dest) {
 function copyDir(src, dest) {
   fs.mkdirSync(dest, { recursive: true });
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    if (entry.name === ".DS_Store" || entry.name.endsWith(".map")) continue;
     const from = path.join(src, entry.name);
     const to = path.join(dest, entry.name);
     if (entry.isDirectory()) copyDir(from, to);
@@ -60,6 +62,21 @@ for (const dir of COPY_DIRS) {
   }
   copyDir(src, path.join(dist, dir));
 }
+
+
+// Preserve public legal page routes.
+for (const page of ["gizlilik-politikasi", "hesap-silme"]) {
+  copyFile(
+    path.join(dist, page + ".html"),
+    path.join(dist, page, "index.html")
+  );
+}
+
+// Preserve /payment/result route for iyzico / web checkout return URL.
+copyFile(
+  path.join(dist, "payment-result.html"),
+  path.join(dist, "payment", "result", "index.html")
+);
 
 console.log("Build tamamlandı → dist/");
 console.log("Önizleme: npm run preview");

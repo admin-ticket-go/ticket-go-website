@@ -1,11 +1,13 @@
 /**
  * Ticket-Go kurumsal site
  * - Sticky header (scroll → koyu zemin)
- * - Hero carousel
+ * - Hero carousel (destinasyon slider; backend'in herkese açık sefer arama ucundan
+ *   salt okunur GET — yalnızca slider destinasyonları için)
  * - Ana sayfa içerik render (site-content.js)
+ * - Seferler paneli (ferry-schedules.js; salt okunur, satış/rezervasyon yok)
  * - Yasal / kurumsal bilgi kartları
  * - Sefer/bilet arama yok (tanıtım yüzü)
- * fetch / storage / cookie yok
+ * storage / cookie yok; gizli anahtar yok
  */
 (function () {
   "use strict";
@@ -52,24 +54,53 @@
     });
   }
 
-  function closePanel() {
-    if (!shell) return;
+  var closeTimer = null;
+
+  function finishClose() {
     shell.hidden = true;
+    shell.classList.remove("info-shell--wide", "info-shell--tech", "is-closing");
     shell.setAttribute("aria-hidden", "true");
     document.body.classList.remove("info-open");
     panels.forEach(function (panel) {
       panel.hidden = true;
     });
     openPanelId = null;
+    setActiveNav();
     if (lastFocus && typeof lastFocus.focus === "function") {
-      lastFocus.focus();
+      try {
+        lastFocus.focus({ preventScroll: true });
+      } catch (e) {
+        lastFocus.focus();
+      }
     }
     lastFocus = null;
+  }
+
+  function closePanel() {
+    if (!shell) return;
+    if (closeTimer) return;
+    // Teknoloji tanıtım penceresi: yumuşak kapanış animasyonu (diğer paneller anında kapanır)
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!shell.hidden && shell.classList.contains("info-shell--tech") && !reduce) {
+      shell.classList.add("is-closing");
+      closeTimer = window.setTimeout(function () {
+        closeTimer = null;
+        finishClose();
+      }, 220);
+      return;
+    }
+    finishClose();
   }
 
   function openPanel(panelId, sourceEl) {
     var panel = document.getElementById(panelId);
     if (!shell || !panel || !card) return;
+
+    if (closeTimer) {
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
+      shell.classList.remove("is-closing");
+    }
 
     lastFocus = sourceEl || document.activeElement;
     setMenuOpen(false);
@@ -82,10 +113,22 @@
       cardTitle.textContent = panel.getAttribute("data-title") || "Bilgi";
     }
 
+    shell.classList.toggle("info-shell--wide", panel.getAttribute("data-wide") === "true");
+    shell.classList.toggle("info-shell--tech", panel.getAttribute("data-modal") === "tech");
     shell.hidden = false;
     shell.setAttribute("aria-hidden", "false");
     document.body.classList.add("info-open");
     openPanelId = panelId;
+    document.querySelectorAll(".site-nav .nav-link").forEach(function (link) {
+      link.classList.toggle("is-active", link.getAttribute("data-panel") === panelId);
+    });
+
+    if (panelId === "seferler" && window.TG_Schedules) {
+      window.TG_Schedules.open();
+    }
+    if (panelId === "biletlerim" && window.TG_WebTickets && typeof window.TG_WebTickets.onPanelOpen === "function") {
+      window.TG_WebTickets.onPanelOpen();
+    }
 
     window.requestAnimationFrame(function () {
       card.focus();
@@ -184,21 +227,16 @@
       techGrid.innerHTML = data.tech
         .map(function (t) {
           return (
-            '<article class="tech-card"><h3>' +
+            '<article class="tech-card"><h3><button type="button" class="tech-card__btn" data-panel="teknoloji-detay" data-tech="' +
+            escapeHtml(t.id || "") +
+            '" aria-haspopup="dialog">' +
             escapeHtml(t.title) +
-            "</h3><p>" +
+            "</button></h3><p>" +
             escapeHtml(t.desc) +
-            "</p></article>"
+            '</p><span class="tech-card__arrow" aria-hidden="true">' +
+            '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>' +
+            "</span></article>"
           );
-        })
-        .join("");
-    }
-
-    var partnerGrid = document.getElementById("partner-grid");
-    if (partnerGrid && data.partners) {
-      partnerGrid.innerHTML = data.partners
-        .map(function (p) {
-          return '<div class="partner-chip" role="listitem">' + escapeHtml(p) + "</div>";
         })
         .join("");
     }
@@ -306,6 +344,16 @@
 
   renderHome();
 
+  document.addEventListener("tg:open-panel", function (event) {
+    var detail = event && event.detail ? event.detail : {};
+    if (detail.panelId) openPanel(String(detail.panelId), detail.sourceEl || null);
+  });
+
+  document.addEventListener("tg:close-panel", function (event) {
+    var detail = event && event.detail ? event.detail : {};
+    if (!detail.panelId || openPanelId === detail.panelId) closePanel();
+  });
+
   var initial = (location.hash || "").replace(/^#/, "");
   if (
     initial &&
@@ -317,113 +365,320 @@
   }
 
   (function initHeroCarousel() {
-    var slides = document.querySelectorAll(".hero-slide");
-    var dotsWrap = document.getElementById("hero-dots");
-    var prev = document.getElementById("hero-prev");
-    var next = document.getElementById("hero-next");
     var hero = document.querySelector(".hero");
-    if (!slides.length || !dotsWrap) return;
+    var track = document.getElementById("hero-track");
+    var dotsWrap = document.getElementById("hero-dots");
+    var prevBtn = document.getElementById("hero-prev");
+    var nextBtn = document.getElementById("hero-next");
+    var toggleBtn = document.getElementById("hero-toggle");
+    var controls = document.querySelector(".hero-controls");
+    if (!hero || !track || !dotsWrap) return;
 
+    var cfg = window.TG_DESTINATIONS || {};
+    var INTERVAL = cfg.intervalMs || 5000;
+    var FADE = cfg.fadeMs || 1000;
+    var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    var slides = [];
+    var dots = [];
     var index = 0;
     var timer = null;
-    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var INTERVAL = reduceMotion ? 7000 : 5500;
-    var transitioning = false;
+    var cleanupTimer = null;
+    var userPaused = motionQuery.matches; // hareket azaltma: otomatik geçiş kapalı başlar
+    var hoverPaused = false;
 
-    slides.forEach(function (_, i) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "hero-dot" + (i === 0 ? " is-active" : "");
-      btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-label", "Görsel " + (i + 1));
-      btn.setAttribute("aria-selected", i === 0 ? "true" : "false");
-      btn.addEventListener("click", function () {
-        goTo(i, true);
+    function mod(n) {
+      return ((n % slides.length) + slides.length) % slides.length;
+    }
+
+    function collectSlides() {
+      slides = Array.prototype.slice.call(track.querySelectorAll(".hero-slide"));
+    }
+
+    function labelSlides() {
+      slides.forEach(function (slide, i) {
+        var name = slide.querySelector(".hero-caption__name");
+        slide.setAttribute(
+          "aria-label",
+          i + 1 + " / " + slides.length + (name ? ": " + name.textContent : "")
+        );
       });
-      dotsWrap.appendChild(btn);
-    });
+    }
 
-    var dots = dotsWrap.querySelectorAll(".hero-dot");
-
-    function setDots(active) {
+    function syncA11y() {
+      slides.forEach(function (slide, i) {
+        var on = i === index;
+        slide.setAttribute("aria-hidden", on ? "false" : "true");
+      });
       dots.forEach(function (dot, i) {
-        var on = i === active;
+        var on = i === index;
         dot.classList.toggle("is-active", on);
         dot.setAttribute("aria-selected", on ? "true" : "false");
       });
     }
 
-    function goTo(n, userTriggered) {
-      if (transitioning && !userTriggered) return;
-      var target = ((n % slides.length) + slides.length) % slides.length;
-      if (target === index) {
-        restart();
-        return;
-      }
+    function buildDots() {
+      dotsWrap.innerHTML = "";
+      dots = slides.map(function (slide, i) {
+        var btn = document.createElement("button");
+        var name = slide.querySelector(".hero-caption__name");
+        btn.type = "button";
+        btn.className = "hero-dot";
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-label", name ? name.textContent : "Görsel " + (i + 1));
+        btn.addEventListener("click", function () {
+          goTo(i);
+          schedule();
+        });
+        dotsWrap.appendChild(btn);
+        return btn;
+      });
+      var multiple = slides.length > 1;
+      [prevBtn, nextBtn, toggleBtn, dotsWrap].forEach(function (el) {
+        if (el) el.hidden = !multiple;
+      });
+    }
 
-      var current = index;
-      var leaving = slides[current];
+    function goTo(n) {
+      if (slides.length < 2) return;
+      var target = mod(n);
+      if (target === index) return;
+      var leaving = slides[index];
       var entering = slides[target];
 
-      transitioning = true;
+      // Hızlı art arda geçişte eski "leaving" katmanlarını temizle
+      slides.forEach(function (slide) {
+        if (slide !== leaving && slide !== entering) {
+          slide.classList.remove("is-active", "is-leaving");
+        }
+      });
+
       leaving.classList.remove("is-active");
       leaving.classList.add("is-leaving");
+      entering.classList.remove("is-leaving");
       entering.classList.add("is-active");
-
-      window.setTimeout(
-        function () {
-          leaving.classList.remove("is-leaving");
-          transitioning = false;
-        },
-        reduceMotion ? 80 : 1200
-      );
-
       index = target;
-      setDots(index);
-      restart();
+      syncA11y();
+
+      window.clearTimeout(cleanupTimer);
+      cleanupTimer = window.setTimeout(function () {
+        leaving.classList.remove("is-leaving");
+      }, FADE + 80);
     }
 
-    function nextSlide() {
-      goTo(index + 1, false);
-    }
-
-    function stop() {
+    function stopTimer() {
       if (timer) {
-        window.clearInterval(timer);
+        window.clearTimeout(timer);
         timer = null;
       }
     }
 
-    function restart() {
-      stop();
-      timer = window.setInterval(nextSlide, INTERVAL);
+    function schedule() {
+      stopTimer();
+      if (userPaused || hoverPaused || document.hidden || slides.length < 2) return;
+      timer = window.setTimeout(function () {
+        goTo(index + 1);
+        schedule();
+      }, INTERVAL);
     }
 
-    if (prev) {
-      prev.addEventListener("click", function () {
-        goTo(index - 1, true);
+    function syncToggle() {
+      hero.classList.toggle("is-paused", userPaused);
+      track.setAttribute("aria-live", userPaused ? "polite" : "off");
+      if (toggleBtn) {
+        toggleBtn.setAttribute("aria-pressed", userPaused ? "true" : "false");
+        toggleBtn.setAttribute(
+          "aria-label",
+          userPaused ? "Otomatik geçişi başlat" : "Otomatik geçişi durdur"
+        );
+      }
+    }
+
+    function init() {
+      collectSlides();
+      if (!slides.length) return;
+      var active = slides.findIndex(function (s) {
+        return s.classList.contains("is-active");
+      });
+      index = active >= 0 ? active : 0;
+      slides.forEach(function (s, i) {
+        s.classList.toggle("is-active", i === index);
+        s.classList.remove("is-leaving");
+      });
+      labelSlides();
+      buildDots();
+      syncA11y();
+      syncToggle();
+      schedule();
+    }
+
+    /** API'den gelen destinasyonlarla yeniden kur (olmayanları kaldır) */
+    function applyDestinations(allowedIds) {
+      var current = slides[index] ? slides[index].getAttribute("data-dest") : null;
+      var kept = 0;
+      Array.prototype.slice.call(track.querySelectorAll(".hero-slide")).forEach(function (slide) {
+        if (allowedIds.indexOf(slide.getAttribute("data-dest")) === -1) {
+          track.removeChild(slide);
+        } else {
+          kept += 1;
+        }
+      });
+      if (!kept) return;
+      collectSlides();
+      var keep = slides.findIndex(function (s) {
+        return s.getAttribute("data-dest") === current;
+      });
+      index = keep >= 0 ? keep : 0;
+      slides.forEach(function (s, i) {
+        s.classList.toggle("is-active", i === index);
+        s.classList.remove("is-leaving");
+      });
+      labelSlides();
+      buildDots();
+      syncA11y();
+      schedule();
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        goTo(index - 1);
+        schedule();
       });
     }
-    if (next) {
-      next.addEventListener("click", function () {
-        goTo(index + 1, true);
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        goTo(index + 1);
+        schedule();
+      });
+    }
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", function () {
+        userPaused = !userPaused;
+        syncToggle();
+        schedule();
       });
     }
 
-    if (hero) {
-      hero.addEventListener("mouseenter", stop);
-      hero.addEventListener("mouseleave", restart);
-      hero.addEventListener("focusin", stop);
-      hero.addEventListener("focusout", function (event) {
-        if (!hero.contains(event.relatedTarget)) restart();
-      });
-    }
-
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) stop();
-      else restart();
+    // Klavye: yalnızca slider kontrolleri odaktayken
+    hero.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowLeft") {
+        goTo(index - 1);
+        schedule();
+      } else if (event.key === "ArrowRight") {
+        goTo(index + 1);
+        schedule();
+      }
     });
 
-    restart();
+    // Kontroller üzerinde gezinirken / odaktayken geçici durdur
+    if (controls) {
+      controls.addEventListener("mouseenter", function () {
+        hoverPaused = true;
+        stopTimer();
+      });
+      controls.addEventListener("mouseleave", function () {
+        hoverPaused = false;
+        schedule();
+      });
+      controls.addEventListener("focusin", function () {
+        hoverPaused = true;
+        stopTimer();
+      });
+      controls.addEventListener("focusout", function (event) {
+        if (!controls.contains(event.relatedTarget)) {
+          hoverPaused = false;
+          schedule();
+        }
+      });
+    }
+
+    // Dokunmatik kaydırma
+    var touchX = 0;
+    var touchY = 0;
+    var touching = false;
+    hero.addEventListener(
+      "touchstart",
+      function (event) {
+        if (event.touches.length !== 1) {
+          touching = false;
+          return;
+        }
+        touching = true;
+        touchX = event.touches[0].clientX;
+        touchY = event.touches[0].clientY;
+      },
+      { passive: true }
+    );
+    hero.addEventListener(
+      "touchend",
+      function (event) {
+        if (!touching || !event.changedTouches.length) return;
+        touching = false;
+        var dx = event.changedTouches[0].clientX - touchX;
+        var dy = event.changedTouches[0].clientY - touchY;
+        if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+        goTo(dx < 0 ? index + 1 : index - 1);
+        schedule();
+      },
+      { passive: true }
+    );
+    hero.addEventListener("touchcancel", function () {
+      touching = false;
+    });
+
+    document.addEventListener("visibilitychange", schedule);
+
+    function onMotionChange(event) {
+      userPaused = event.matches;
+      syncToggle();
+      schedule();
+    }
+    if (motionQuery.addEventListener) motionQuery.addEventListener("change", onMotionChange);
+    else if (motionQuery.addListener) motionQuery.addListener(onMotionChange);
+
+    init();
+
+    /* ---- Backend: gerçek sefer verisinden destinasyonlar (TG_Voyages, salt okunur GET) ---- */
+
+    function collectFromData(data, found) {
+      var Img = window.TG_DestImages;
+      ["outbound", "returns"].forEach(function (key) {
+        (Array.isArray(data[key]) ? data[key] : []).forEach(function (voyage) {
+          if (!voyage) return;
+          [
+            [voyage.kalkisLimani, voyage.kalkisLimanKodu],
+            [voyage.varisLimani, voyage.varisLimanKodu],
+          ].forEach(function (end) {
+            var dest = Img.resolve(end[0], end[1]);
+            if (dest && found.indexOf(dest.id) === -1) found.push(dest.id);
+          });
+        });
+      });
+    }
+
+    function loadDestinations() {
+      if (!window.TG_Voyages || !window.TG_DestImages || !(cfg.slides || []).length) return;
+      var found = [];
+      var maxPages = cfg.maxPages || 1;
+
+      function step(page) {
+        return window.TG_Voyages.loadPage(page, false).then(function (data) {
+          collectFromData(data, found);
+          var totalPages = (data.meta && Number(data.meta.totalPages)) || 1;
+          if (page < totalPages && page < maxPages) return step(page + 1);
+        });
+      }
+
+      step(1)
+        .catch(function () {
+          // Kısmi sonuç varsa kullan; yoksa HTML'deki varsayılan slaytlar kalır.
+        })
+        .then(function () {
+          if (found.length) applyDestinations(found);
+        });
+    }
+
+    if (document.readyState === "complete") window.setTimeout(loadDestinations, 0);
+    else window.addEventListener("load", loadDestinations);
   })();
 })();

@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Yayın öncesi [DOMAIN] değerini gerçek alan adıyla değiştirin.
-Sitemap: https://[DOMAIN]/sitemap.xml
+Sitemap: https://www.ticket-go.net/sitemap.xml

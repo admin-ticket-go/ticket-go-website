@@ -18,7 +18,7 @@
     content="Feribot biletleme ve deniz ulaşımı için güvenli, merkezi teknoloji platformu."
   />
   <meta property="og:url" content="https://ticket-go.net/" />
-  <meta property="og:image" content="https://ticket-go.net/assets/images/slides/slide-1.jpg" />
+  <meta property="og:image" content="https://ticket-go.net/assets/images/slides/bodrum-1920.jpg" />
   <meta property="og:locale" content="tr_TR" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Ticket-Go | Deniz Ulaşımında Güvenilir Teknoloji" />
@@ -26,11 +26,13 @@
     name="twitter:description"
     content="Feribot biletleme ve deniz ulaşımı için güvenli, merkezi teknoloji platformu."
   />
-  <meta name="twitter:image" content="https://ticket-go.net/assets/images/slides/slide-1.jpg" />
+  <meta name="twitter:image" content="https://ticket-go.net/assets/images/slides/bodrum-1920.jpg" />
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" href="assets/images/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="assets/images/logo-mark.png" />
   <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/technology-details.css" />
+  <link rel="stylesheet" href="assets/css/ferry-cursor.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -102,6 +104,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Ana menü">
         <ul class="nav-list">
           <li><a class="nav-link" href="#anasayfa" data-home>Ana Sayfa</a></li>
+          <li><a class="nav-link" href="#seferler" data-panel="seferler">Seferler</a></li>
           <li><a class="nav-link" href="#hakkimizda" data-panel="hakkimizda">Hakkımızda</a></li>
           <li><a class="nav-link" href="#gizlilik" data-panel="gizlilik">Gizlilik Sözleşmesi</a></li>
           <li><a class="nav-link" href="#kvkk" data-panel="kvkk">KVKK</a></li>
@@ -110,6 +113,49 @@
           </li>
         </ul>
       </nav>
+      <div class="header-actions">
+        <button type="button" class="login-open" id="login-open" aria-haspopup="dialog" aria-controls="login-dialog" title="Giriş Yap">
+          <svg class="login-open__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h3.2A2.8 2.8 0 0 1 20 6.8v10.4a2.8 2.8 0 0 1-2.8 2.8H14"/><path d="M10 16.5 14.5 12 10 7.5"/><path d="M14.5 12H4"/></svg>
+          <span>Giriş Yap</span>
+        </button>
+        <div class="account" id="account" hidden>
+          <button type="button" class="account-btn" id="account-btn" aria-haspopup="true" aria-expanded="false" aria-controls="account-menu">
+            <svg class="account-btn__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 19.6a7.2 7.2 0 0 1 14.4 0"/></svg>
+            <span>Hesabım</span>
+            <svg class="account-btn__caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+          </button>
+          <div class="account-menu" id="account-menu" hidden>
+            <p class="account-menu__name" id="account-name"></p>
+            <p class="account-menu__phone" id="account-phone" hidden></p>
+            <button type="button" class="account-menu__item" id="account-tickets" aria-controls="biletlerim">
+              <svg class="account-menu__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1.5a2 2 0 0 0 0 5V16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1.5a2 2 0 0 0 0-5V8Z"/><path d="M13 6v12"/></svg>
+              <span>Biletlerim</span>
+            </button>
+            <button type="button" class="account-menu__item" id="account-profile" aria-haspopup="dialog" aria-controls="profile-dialog">
+              <svg class="account-menu__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.6 20a7.4 7.4 0 0 1 14.8 0"/></svg>
+              <span>Profilim</span>
+            </button>
+            <button type="button" class="account-menu__item" id="account-settings" aria-haspopup="dialog" aria-controls="settings-dialog">
+              <svg class="account-menu__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+              <span>Hesap Ayarları</span>
+            </button>
+            <button type="button" class="account-menu__item" id="account-phone-verify" aria-haspopup="dialog" aria-controls="phone-dialog" hidden>
+              <svg class="account-menu__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.4"/><path d="M10.5 17.6h3"/><path d="m9.6 10.2 1.8 1.8 3.4-3.6"/></svg>
+              <span>Telefonumu Doğrula</span>
+            </button>
+            <button type="button" class="account-menu__item" id="logout-btn">
+              <svg class="account-menu__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6.8A2.8 2.8 0 0 0 4 6.8v10.4A2.8 2.8 0 0 0 6.8 20H10"/><path d="M15 16.5 19.5 12 15 7.5"/><path d="M19.5 12H9"/></svg>
+              <span>Çıkış Yap</span>
+            </button>
+            <p class="account-menu__error" id="account-error" role="alert" hidden></p>
+          </div>
+        </div>
+        <p class="auth-notice" id="auth-notice" role="status" hidden></p>
+        <button type="button" class="reg-open" id="reg-open" aria-haspopup="dialog" aria-controls="reg-dialog">
+          <svg class="reg-open__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 19.2v-1.2a3.6 3.6 0 0 0-3.6-3.6H7.2A3.6 3.6 0 0 0 3.6 18v1.2"/><circle cx="9.3" cy="7.8" r="3"/><path d="M19 8.2v6M16 11.2h6"/></svg>
+          <span>Üye Ol</span>
+        </button>
+      </div>
     </div>
   </header>
   <!-- Üst bilgi kartı: menü tıklanınca açılır -->
@@ -145,6 +191,575 @@
         </button>
       </div>
       <div class="info-card-body" id="info-card-body">
+        <article class="info-panel tech-panel" id="teknoloji-detay" data-title="Teknoloji" data-modal="tech" hidden>
+          <figure class="tech-modal__media">
+            <img id="tech-modal-image" src="assets/images/technology/dijital-biletleme.svg" alt="" width="1200" height="750" decoding="async" loading="lazy" />
+          </figure>
+          <div class="tech-modal__content">
+            <p class="tech-modal__kicker" id="tech-modal-kicker"></p>
+            <h3 class="tech-modal__title" id="tech-modal-title"></h3>
+            <span class="tech-modal__rule" aria-hidden="true"></span>
+            <p class="tech-modal__text" id="tech-modal-text"></p>
+          </div>
+        </article>
+        <article class="info-panel sched-panel" id="seferler" data-title="Seferler" data-wide="true" hidden>
+          <header class="sched-hero">
+            <p class="section-kicker">Seferler</p>
+            <h2 class="sched-title">Feribot Seferlerini Keşfedin</h2>
+            <p class="sched-lead">Güncel feribot seferlerini, destinasyonları ve yolcu fiyatlarını inceleyin.</p>
+            <div class="sched-mode-bar" id="sched-mode-bar" role="tablist" aria-label="Sefer görünümü">
+              <button type="button" class="sched-mode-btn is-active" id="sched-tab-browse" role="tab" aria-selected="true" aria-controls="sched-browse-view">Seferleri İncele</button>
+              <button type="button" class="sched-mode-btn" id="sched-tab-buy" role="tab" aria-selected="false" aria-controls="booking-view">Bilet Al</button>
+            </div>
+          </header>
+
+          <div id="sched-browse-view" role="tabpanel" aria-labelledby="sched-tab-browse">
+          <form class="sched-search" id="sched-form" novalidate role="search" aria-label="Sefer arama ve filtreleme" autocomplete="off">
+            <div class="sched-search__grid">
+              <div class="field field--wide">
+                <label for="sched-q">Genel arama</label>
+                <input id="sched-q" type="search" placeholder="Örn. Bodrum, Kos, Rodos, firma veya sefer no" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="sched-from">Kalkış limanı</label>
+                <select id="sched-from"><option value="">Tüm kalkış limanları</option></select>
+              </div>
+              <div class="field">
+                <label for="sched-to">Varış limanı</label>
+                <select id="sched-to"><option value="">Tüm varış limanları</option></select>
+              </div>
+              <div class="field">
+                <label for="sched-dest">Destinasyon adı</label>
+                <input id="sched-dest" type="search" placeholder="Örn. Kos, Simi, Rodos" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="sched-date">Sefer tarihi</label>
+                <input id="sched-date" type="date" />
+              </div>
+              <div class="field">
+                <label for="sched-company">Feribot firması</label>
+                <select id="sched-company"><option value="">Tüm firmalar</option></select>
+              </div>
+              <div class="field">
+                <label for="sched-type">Sefer türü</label>
+                <select id="sched-type"><option value="">Tüm sefer türleri</option></select>
+              </div>
+              <div class="field field--range">
+                <span class="field-label" id="sched-price-label">Yetişkin tek yön fiyat aralığı</span>
+                <div class="range-row" role="group" aria-labelledby="sched-price-label">
+                  <input id="sched-price-min" type="number" inputmode="decimal" min="0" step="1" placeholder="En düşük" aria-label="En düşük fiyat" />
+                  <span aria-hidden="true">–</span>
+                  <input id="sched-price-max" type="number" inputmode="decimal" min="0" step="1" placeholder="En yüksek" aria-label="En yüksek fiyat" />
+                </div>
+              </div>
+              <div class="field" id="sched-currency-wrap" hidden>
+                <label for="sched-currency">Para birimi</label>
+                <select id="sched-currency"><option value="">Para birimi</option></select>
+              </div>
+              <div class="field">
+                <label for="sched-sort">Sıralama</label>
+                <select id="sched-sort">
+                  <option value="nearest">En yakın tarih</option>
+                  <option value="earliest">En erken kalkış</option>
+                  <option value="cheapest">En düşük yetişkin fiyatı</option>
+                  <option value="priciest">En yüksek yetişkin fiyatı</option>
+                  <option value="destination">Destinasyon adına göre</option>
+                </select>
+              </div>
+            </div>
+            <div class="sched-search__actions">
+              <button type="submit" class="btn btn-primary">Sefer Ara</button>
+              <button type="button" class="btn btn-ghost" id="sched-reset">Filtreleri Temizle</button>
+            </div>
+            <p class="sched-sort-note" id="sched-sort-note" hidden>Farklı para birimleri birbiriyle karşılaştırılmaz; sonuçlar para birimine göre gruplanır.</p>
+          </form>
+
+          <p class="sched-status" id="sched-status" role="status" aria-live="polite"></p>
+          <div class="sched-grid" id="sched-grid" aria-busy="false"></div>
+          <noscript><p class="sched-state__text">Seferleri görüntülemek için JavaScript gereklidir.</p></noscript>
+          <div class="sched-more">
+            <button type="button" class="btn btn-ghost" id="sched-more-local" hidden>Daha Fazla Göster</button>
+            <button type="button" class="btn btn-ghost" id="sched-more-api" hidden>Daha Fazla Sefer Yükle</button>
+          </div>
+          <p class="sched-disclaimer">Sefer ve fiyat bilgileri bilgilendirme amaçlıdır. Fiyatlar Ticket-Go sefer sisteminden alınan güncel kamuya açık yolcu fiyatlarıdır.</p>
+          </div>
+
+          <section class="bk-view" id="booking-view" role="tabpanel" aria-labelledby="sched-tab-buy" hidden>
+            <div class="bk-head">
+              <div>
+                <p class="bk-kicker">Feribot Bileti Satın Alma</p>
+                <h3 class="bk-title">Sefer Seçimi, Fiyatlandırma ve Yolcu Bilgileri</h3>
+              </div>
+              <p class="bk-status" id="bk-status" role="status" aria-live="polite"></p>
+            </div>
+
+            <ol class="bk-stepper" id="bk-stepper" aria-label="Satın alma adımları">
+              <li class="bk-step is-active" data-step="1" aria-current="step"><span class="bk-step__num">1</span><span class="bk-step__lbl">Sefer Seçimi</span></li>
+              <li class="bk-step" data-step="2"><span class="bk-step__num">2</span><span class="bk-step__lbl">Yolcu Bilgileri</span></li>
+              <li class="bk-step" data-step="3"><span class="bk-step__num">3</span><span class="bk-step__lbl">Sepet ve Rezervasyon</span></li>
+              <li class="bk-step" data-step="4"><span class="bk-step__num">4</span><span class="bk-step__lbl">Ödeme</span></li>
+              <li class="bk-step is-locked" data-step="5" aria-disabled="true"><span class="bk-step__num">5</span><span class="bk-step__lbl">Bilet</span></li>
+            </ol>
+
+            <p class="reg-alert" id="bk-alert" role="alert" hidden></p>
+
+            <form class="bk-search" id="bk-search-form" novalidate autocomplete="off">
+              <div class="bk-trip-types" role="radiogroup" aria-label="Seyahat türü">
+                <label class="bk-trip-pill is-active" for="bk-type-oneway">
+                  <input id="bk-type-oneway" type="radio" name="bk-trip-type" value="one_way" checked />
+                  <span>Tek Yön</span>
+                </label>
+                <label class="bk-trip-pill" for="bk-type-roundtrip">
+                  <input id="bk-type-roundtrip" type="radio" name="bk-trip-type" value="round_trip" />
+                  <span>Gidiş-Dönüş</span>
+                </label>
+                <label class="bk-trip-pill" for="bk-type-openreturn">
+                  <input id="bk-type-openreturn" type="radio" name="bk-trip-type" value="open_return" />
+                  <span>Gidiş-Açık Dönüş</span>
+                </label>
+              </div>
+
+              <div class="bk-search__grid">
+                <div class="field">
+                  <label for="bk-from">Kalkış limanı</label>
+                  <select id="bk-from" required><option value="">Limanlar yükleniyor…</option></select>
+                </div>
+                <div class="field">
+                  <label for="bk-to">Varış limanı</label>
+                  <select id="bk-to" required disabled><option value="">Önce kalkış limanı seçin</option></select>
+                </div>
+                <div class="field">
+                  <label for="bk-date">Gidiş tarihi</label>
+                  <input id="bk-date" type="date" required />
+                </div>
+                <div class="field" id="bk-return-wrap" hidden>
+                  <label for="bk-return-date">Dönüş tarihi</label>
+                  <input id="bk-return-date" type="date" />
+                </div>
+              </div>
+
+              <div class="bk-pax" role="group" aria-label="Yolcu sayıları">
+                <div class="bk-pax__item">
+                  <div>
+                    <span class="bk-pax__label">Yetişkin</span>
+                    <span class="bk-pax__sub">En az 1 yetişkin</span>
+                  </div>
+                  <div class="bk-stepper">
+                    <button type="button" class="bk-step-btn" id="bk-adult-dec" aria-label="Yetişkin sayısını azalt">−</button>
+                    <output class="bk-step-val" id="bk-adult-val" aria-live="polite">1</output>
+                    <button type="button" class="bk-step-btn" id="bk-adult-inc" aria-label="Yetişkin sayısını artır">+</button>
+                  </div>
+                </div>
+                <div class="bk-pax__item">
+                  <div>
+                    <span class="bk-pax__label">Çocuk</span>
+                    <span class="bk-pax__sub">Taşıyıcı tarifesi</span>
+                  </div>
+                  <div class="bk-stepper">
+                    <button type="button" class="bk-step-btn" id="bk-child-dec" aria-label="Çocuk sayısını azalt">−</button>
+                    <output class="bk-step-val" id="bk-child-val" aria-live="polite">0</output>
+                    <button type="button" class="bk-step-btn" id="bk-child-inc" aria-label="Çocuk sayısını artır">+</button>
+                  </div>
+                </div>
+                <div class="bk-pax__item">
+                  <div>
+                    <span class="bk-pax__label">Bebek</span>
+                    <span class="bk-pax__sub">Taşıyıcı tarifesi</span>
+                  </div>
+                  <div class="bk-stepper">
+                    <button type="button" class="bk-step-btn" id="bk-infant-dec" aria-label="Bebek sayısını azalt">−</button>
+                    <output class="bk-step-val" id="bk-infant-val" aria-live="polite">0</output>
+                    <button type="button" class="bk-step-btn" id="bk-infant-inc" aria-label="Bebek sayısını artır">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <p class="bk-pax__hint" id="bk-pax-hint">Toplam en fazla 20 yolcu seçilebilir (backend sefer teklif limiti).</p>
+
+              <div class="bk-search__actions">
+                <button type="submit" class="btn btn-primary" id="bk-search-btn">Seferleri Listele</button>
+                <button type="button" class="btn btn-ghost" id="bk-reset-btn">Temizle</button>
+              </div>
+            </form>
+
+            <div class="bk-state" id="bk-error-box" hidden>
+              <p class="bk-state__text" id="bk-error-text"></p>
+              <button type="button" class="btn btn-ghost" id="bk-retry-btn">Yeniden Dene</button>
+            </div>
+
+            <div class="bk-state" id="bk-empty-box" hidden>
+              <p class="bk-state__text" id="bk-empty-text">Seçilen güzergâh ve tarih için uygun sefer bulunamadı. Tarih veya liman seçimini değiştirerek yeniden arayabilirsiniz.</p>
+            </div>
+
+            <div class="bk-results" id="bk-results" hidden>
+              <div class="bk-results__bar">
+                <h4 id="bk-results-title">Gidiş Seferleri</h4>
+                <button type="button" class="btn btn-ghost" id="bk-edit-search">Aramayı Değiştir</button>
+              </div>
+              <div class="bk-list" id="bk-outbound-list"></div>
+
+              <div class="bk-return-sec" id="bk-return-sec" hidden>
+                <div class="bk-results__bar">
+                  <h4 id="bk-return-title">Dönüş Seferleri</h4>
+                  <button type="button" class="btn btn-ghost" id="bk-change-outbound">Gidiş Seferini Değiştir</button>
+                </div>
+                <p class="bk-return-note" id="bk-return-note" hidden></p>
+                <div class="bk-list" id="bk-return-list"></div>
+              </div>
+            </div>
+
+            <div class="bk-summary" id="bk-summary" hidden>
+              <div class="bk-results__bar">
+                <h4>Fiyat Detayları ve Sefer Özeti</h4>
+                <button type="button" class="btn btn-ghost" id="bk-back-results">Sefer Seçimine Dön</button>
+              </div>
+              <p class="reg-alert" id="bk-price-alert" role="alert" hidden></p>
+              <p class="profile-success" id="bk-price-ok" role="status" hidden></p>
+              <div class="bk-quote-meta" id="bk-quote-meta" hidden>
+                <span class="bk-quote-badge" id="bk-quote-badge">Ön Fiyat</span>
+                <span class="bk-quote-expiry" id="bk-quote-expiry" hidden></span>
+              </div>
+              <div class="bk-summary__grid">
+                <dl class="bk-summary__info" id="bk-summary-info"></dl>
+                <div class="bk-summary__fares" id="bk-summary-fares"></div>
+              </div>
+              <div class="bk-campaign-row">
+                <label class="sr-only" for="bk-campaign-code">Kampanya / Kupon Kodu</label>
+                <input id="bk-campaign-code" type="text" maxlength="80" placeholder="Kampanya veya kupon kodu (opsiyonel)" autocomplete="off" />
+                <button type="button" class="btn btn-ghost" id="bk-campaign-apply">Uygula</button>
+              </div>
+              <p class="bk-summary__disclaimer" id="bk-quote-note">Gösterilen ön tutar sefer listesinden alınmıştır. Sunucu fiyat teklifi doğrulandığında güncel satış tutarı gösterilir; fiyat teklifi kesin rezervasyon, koltuk garantisi veya bilet değildir.</p>
+              <div class="bk-summary__actions">
+                <button type="button" class="btn btn-primary" id="bk-continue-btn">Yolcu Bilgilerine Geç</button>
+                <button type="button" class="btn btn-ghost" id="bk-reverify-btn">Fiyatı Yeniden Doğrula</button>
+              </div>
+              <p class="bk-next-note" id="bk-next-note" role="status" hidden></p>
+            </div>
+
+            <section class="bk-pax-view" id="bk-passengers-view" aria-label="Yolcu ve belge bilgileri" hidden>
+              <div class="bk-results__bar">
+                <div>
+                  <p class="bk-kicker">Adım 2 · Yolcu ve Belge Bilgileri</p>
+                  <h4>Yolcu Bilgilerini Girin</h4>
+                </div>
+                <button type="button" class="btn btn-ghost" id="bk-pax-back">Fiyat Detaylarına Dön</button>
+              </div>
+
+              <p class="reg-alert" id="bk-pax-alert" role="alert" hidden></p>
+              <p class="profile-success" id="bk-pax-ok" role="status" hidden></p>
+
+              <div class="bk-pax-layout">
+                <form class="bk-pax-forms" id="bk-pax-form" novalidate autocomplete="off">
+                  <div class="bk-pax-cards" id="bk-pax-cards"></div>
+                  <div class="bk-pax-actions">
+                    <button type="submit" class="btn btn-primary" id="bk-to-cart-btn">Sepete Geç</button>
+                    <button type="button" class="btn btn-ghost" id="bk-pax-reverify">Fiyatı Doğum Tarihleriyle Doğrula</button>
+                  </div>
+                  <p class="bk-next-note" id="bk-cart-note" role="status" hidden></p>
+                </form>
+
+                <aside class="bk-pax-aside" id="bk-pax-summary" aria-label="Doğrulanmış fiyat özeti">
+                  <div class="bk-pax-aside__head">
+                    <h5>Fiyat Özeti</h5>
+                    <span class="bk-quote-badge is-verified" id="bk-pax-badge">Fiyat Doğrulandı</span>
+                  </div>
+                  <p class="bk-quote-expiry" id="bk-pax-expiry" hidden></p>
+                  <dl class="bk-summary__info" id="bk-pax-summary-info"></dl>
+                  <div class="bk-pax-aside__total" id="bk-pax-summary-total"></div>
+                  <p class="bk-summary__disclaimer">Fiyat otoritesi Ticket-Go sunucusudur. Yolcu belge ve kimlik bilgileri tarayıcı depolamasına yazılmaz ve yalnızca geçici oturum belleğinde tutulur.</p>
+                </aside>
+              </div>
+            </section>
+
+            <section class="bk-cart-view" id="bk-cart-view" aria-label="Sepet ve rezervasyon özeti" hidden>
+              <div class="bk-results__bar">
+                <div>
+                  <p class="bk-kicker">Adım 3 · Sepet ve Rezervasyon</p>
+                  <h4>Sepet ve Rezervasyon Özeti</h4>
+                </div>
+                <div class="bk-cart-actions-top">
+                  <button type="button" class="btn btn-ghost" id="bk-cart-edit-pax">Yolcu Bilgilerini Düzenle</button>
+                  <button type="button" class="btn btn-ghost" id="bk-cart-change-trip">Seferi Değiştir</button>
+                  <button type="button" class="btn btn-ghost bk-btn-danger-ghost" id="bk-cart-cancel">Sepeti İptal Et</button>
+                </div>
+              </div>
+
+              <p class="reg-alert" id="bk-cart-alert" role="alert" hidden></p>
+              <p class="profile-success" id="bk-cart-ok" role="status" hidden></p>
+
+              <div class="bk-cart-layout">
+                <div class="bk-cart-main">
+                  <section class="bk-cart-card" aria-labelledby="bk-cart-voyage-title">
+                    <h5 id="bk-cart-voyage-title">Sefer Bilgileri</h5>
+                    <dl class="bk-summary__info" id="bk-cart-voyage"></dl>
+                  </section>
+
+                  <section class="bk-cart-card" aria-labelledby="bk-cart-pax-title">
+                    <h5 id="bk-cart-pax-title">Yolcu Bilgileri</h5>
+                    <ul class="bk-cart-pax-list" id="bk-cart-passengers"></ul>
+                    <p class="bk-cart-note-muted">Güvenliğiniz için kimlik ve pasaport numaraları maskelenerek gösterilir.</p>
+                  </section>
+
+                  <section class="bk-cart-card" aria-labelledby="bk-cart-contact-title">
+                    <h5 id="bk-cart-contact-title">İletişim ve Fatura Bilgileri</h5>
+                    <dl class="bk-summary__info" id="bk-cart-contact"></dl>
+                    <div class="bk-bill-grid" id="bk-bill-fields">
+                      <div class="field bk-bill-grid__full">
+                        <label for="bk-bill-address">Fatura Adresi *</label>
+                        <input id="bk-bill-address" type="text" maxlength="300" autocomplete="street-address" placeholder="Ödeme ve fatura için açık adres (en az 5 karakter)" />
+                      </div>
+                      <div class="field">
+                        <label for="bk-bill-city">Fatura Şehri *</label>
+                        <input id="bk-bill-city" type="text" maxlength="80" autocomplete="address-level2" placeholder="Örn. Muğla" />
+                      </div>
+                      <div class="field">
+                        <label for="bk-bill-country">Fatura Ülkesi *</label>
+                        <input id="bk-bill-country" type="text" maxlength="80" autocomplete="country-name" placeholder="Örn. Türkiye" />
+                      </div>
+                    </div>
+                    <p class="bk-cart-note-muted" id="bk-cart-contact-note">İletişim bilgileri oturumdaki profilinizden okunur; fatura adresi bilgileri yolcu belge formundan ayrı tutulur ve profilinizi otomatik değiştirmez.</p>
+                  </section>
+
+                  <section class="bk-cart-card" aria-labelledby="bk-cart-legal-title">
+                    <h5 id="bk-cart-legal-title">Hukuki Bilgilendirme ve Satın Alma Onayları</h5>
+                    <p class="bk-cart-note-muted" id="bk-cart-legal-status">Onaylı hukuki belge durumu kontrol ediliyor…</p>
+                    <div class="bk-legal-viewer" id="bk-legal-docs-viewer" hidden></div>
+                    <div class="bk-cart-legal-list">
+                      <label class="bk-cart-legal-row" for="bk-legal-preinfo">
+                        <input type="checkbox" id="bk-legal-preinfo" autocomplete="off" />
+                        <span>Ön Bilgilendirme Formu ile Mesafeli Satış / Bilet Koşullarını okudum ve kabul ediyorum.</span>
+                      </label>
+                      <label class="bk-cart-legal-row" for="bk-legal-carrier">
+                        <input type="checkbox" id="bk-legal-carrier" autocomplete="off" />
+                        <span>Seçilen feribot firmasının iptal, değişiklik ve iade kurallarını okudum ve kabul ediyorum.</span>
+                      </label>
+                    </div>
+                  </section>
+                </div>
+
+                <aside class="bk-cart-aside" id="bk-cart-pricing" aria-label="Sepet fiyat özeti">
+                  <div class="bk-pax-aside__head">
+                    <h5>Fiyat Özeti</h5>
+                    <span class="bk-quote-badge is-verified" id="bk-cart-badge">Fiyat Doğrulandı</span>
+                  </div>
+                  <p class="bk-quote-expiry" id="bk-cart-expiry" hidden></p>
+                  <div class="bk-cart-price-list" id="bk-cart-fares"></div>
+                  <div class="bk-pax-aside__total" id="bk-cart-total"></div>
+                  <p class="bk-summary__disclaimer">Fiyat otoritesi Ticket-Go sunucusudur. Fiyat teklifi kesin rezervasyon veya koltuk garantisi değildir; kapasite kilidi ve rezervasyon ödeme aşamasında sunucu tarafından oluşturulur.</p>
+                  <div class="bk-cart-aside__actions">
+                    <button type="button" class="btn btn-primary" id="bk-to-payment-btn">Ödemeye Geç</button>
+                    <button type="button" class="btn btn-ghost" id="bk-cart-reverify">Fiyatı Yeniden Doğrula</button>
+                  </div>
+                  <p class="bk-next-note" id="bk-payment-note" role="status" hidden></p>
+                </aside>
+              </div>
+            </section>
+
+            <section class="bk-pay-view" id="bk-payment-view" aria-label="Ödeme ve ödeme sonucu" hidden>
+              <div class="bk-results__bar">
+                <div>
+                  <p class="bk-kicker">Adım 4 · Güvenli Ödeme</p>
+                  <h4 id="bk-pay-title">Ödeme ve Sonuç</h4>
+                </div>
+                <div class="bk-cart-actions-top">
+                  <span class="bk-pay-test-badge" id="bk-pay-test-badge" hidden>TEST · Mock Ödeme</span>
+                  <button type="button" class="btn btn-ghost" id="bk-pay-back-cart">Sepete Dön</button>
+                </div>
+              </div>
+
+              <p class="reg-alert" id="bk-pay-alert" role="alert" hidden></p>
+              <p class="profile-success" id="bk-pay-ok" role="status" hidden></p>
+
+              <div class="bk-pay-grid">
+                <section class="bk-cart-card" aria-labelledby="bk-pay-status-heading">
+                  <div class="bk-pax-aside__head">
+                    <h5 id="bk-pay-status-heading">Ödeme Durumu</h5>
+                    <span class="bk-quote-badge" id="bk-pay-state-badge">Hazırlanıyor</span>
+                  </div>
+                  <p class="bk-pay-status-msg" id="bk-pay-status-msg" role="status">Ödeme işleminiz hazırlanıyor.</p>
+                  <p class="bk-cart-note-muted" id="bk-pay-security-note">Kart bilgileriniz Ticket-Go tarafından toplanmaz ve saklanmaz; ödeme işlemi iyzico güvenli ödeme sayfası üzerinden yürütülür.</p>
+                  <div class="bk-pay-actions">
+                    <a class="btn btn-primary" id="bk-pay-open-hosted" href="#" hidden>Güvenli Ödeme Sayfasına Git</a>
+                    <button type="button" class="btn btn-ghost" id="bk-pay-refresh-status">Ödeme Sonucunu Kontrol Et</button>
+                    <button type="button" class="btn btn-ghost bk-btn-danger-ghost" id="bk-pay-cancel-btn" hidden>Ödeme İşlemini İptal Et</button>
+                  </div>
+                </section>
+
+                <aside class="bk-cart-aside" aria-label="Ödeme özeti">
+                  <h5>Sipariş ve Tutar Özeti</h5>
+                  <dl class="bk-summary__info" id="bk-pay-summary"></dl>
+                  <div class="bk-pax-aside__total" id="bk-pay-total"></div>
+                </aside>
+              </div>
+            </section>
+
+            <section class="bk-ticket-view" id="bk-ticket-view" aria-label="Bilet bilgileri" hidden>
+              <div class="bk-results__bar">
+                <div>
+                  <p class="bk-kicker">Adım 5 · Bilet Bilgileri</p>
+                  <h4 id="bk-tk-title">Biletiniz Hazır!</h4>
+                  <p class="bk-tk-lead" id="bk-tk-lead">Biletiniz başarıyla düzenlendi. Yolculuk bilgilerinize aşağıdan ulaşabilirsiniz.</p>
+                </div>
+                <span class="bk-quote-badge is-verified" id="bk-tk-badge">Bilet Hazır</span>
+              </div>
+
+              <p class="reg-alert" id="bk-tk-alert" role="alert" hidden></p>
+              <p class="profile-success" id="bk-tk-ok" role="status" hidden></p>
+
+              <div class="bk-tk-grid">
+                <div class="bk-tk-main">
+                  <section class="bk-cart-card" aria-labelledby="bk-tk-info-heading">
+                    <h5 id="bk-tk-info-heading">Yolculuk ve Bilet Özeti</h5>
+                    <dl class="bk-summary__info" id="bk-tk-info"></dl>
+                  </section>
+
+                  <section class="bk-cart-card" aria-labelledby="bk-tk-pax-heading">
+                    <h5 id="bk-tk-pax-heading">Yolcu Bilgileri</h5>
+                    <ul class="bk-cart-pax-list" id="bk-tk-passengers"></ul>
+                  </section>
+                </div>
+
+                <aside class="bk-cart-aside bk-tk-aside" aria-label="QR kod ve PDF işlemleri">
+                  <h5>Biniş QR Kodu</h5>
+                  <div class="tk-qr-box" id="bk-tk-qr-box">
+                    <img class="tk-qr-img" id="bk-tk-qr-img" alt="Bilet QR kodu" hidden />
+                    <p class="tk-qr-msg" id="bk-tk-qr-msg" role="status">QR kodunuz yükleniyor…</p>
+                  </div>
+                  <p class="bk-cart-note-muted" id="bk-tk-pdf-status" role="status"></p>
+                  <div class="bk-tk-actions">
+                    <button type="button" class="btn btn-primary" id="bk-tk-view-btn">Biletimi Görüntüle</button>
+                    <button type="button" class="btn btn-ghost" id="bk-tk-pdf-btn">PDF İndir</button>
+                    <button type="button" class="btn btn-ghost" id="bk-tk-list-btn">Biletlerim</button>
+                    <button type="button" class="btn btn-ghost" id="bk-tk-home-btn">Ana Sayfaya Dön</button>
+                  </div>
+                </aside>
+              </div>
+            </section>
+          </section>
+        </article>
+
+        <article class="info-panel tickets-panel" id="biletlerim" data-title="Biletlerim" data-wide="true" hidden>
+          <header class="tk-hero">
+            <p class="section-kicker">Hesabım</p>
+            <h2 class="sched-title">Biletlerim</h2>
+            <p class="sched-lead">Deniz yolculuklarınızı tek bir yerden yönetin.</p>
+          </header>
+
+          <div class="tk-auth-gate" id="tk-auth-gate" hidden>
+            <p class="tk-state__title">Oturum Açmanız Gerekiyor</p>
+            <p class="tk-state__text">Biletlerinizi görüntülemek için hesabınıza giriş yapmanız gerekir.</p>
+            <button type="button" class="btn btn-primary" id="tk-login-btn">Giriş Yap</button>
+          </div>
+
+          <div id="tk-list-view" hidden>
+            <div class="tk-tabs" id="tk-tabs" role="tablist" aria-label="Bilet kategorileri">
+              <button type="button" class="tk-tab is-active" role="tab" aria-selected="true" data-scope="all" id="tk-tab-all">Tümü</button>
+              <button type="button" class="tk-tab" role="tab" aria-selected="false" data-scope="upcoming" id="tk-tab-upcoming">Yaklaşan</button>
+              <button type="button" class="tk-tab" role="tab" aria-selected="false" data-scope="past" id="tk-tab-past">Geçmiş</button>
+              <button type="button" class="tk-tab" role="tab" aria-selected="false" data-scope="cancelled" id="tk-tab-cancelled">İptal Edilenler</button>
+              <button type="button" class="tk-tab" role="tab" aria-selected="false" data-scope="pending" id="tk-tab-pending">Bekleyen İşlemler</button>
+            </div>
+
+            <p class="reg-alert" id="tk-list-alert" role="alert" hidden></p>
+
+            <div class="tk-loading" id="tk-loading" aria-live="polite" hidden>
+              <div class="tk-skeleton"></div>
+              <div class="tk-skeleton"></div>
+              <div class="tk-skeleton"></div>
+            </div>
+
+            <div class="tk-state" id="tk-error" hidden>
+              <p class="tk-state__title">Biletler Yüklenemedi</p>
+              <p class="tk-state__text" id="tk-error-text">Bağlantı sırasında bir sorun oluştu.</p>
+              <button type="button" class="btn btn-primary" id="tk-retry-btn">Yeniden Dene</button>
+            </div>
+
+            <div class="tk-state" id="tk-empty" hidden>
+              <p class="tk-state__title" id="tk-empty-title">Henüz bir biletiniz bulunmuyor.</p>
+              <p class="tk-state__text" id="tk-empty-text">Güncel feribot seferlerini inceleyerek yeni bir deniz yolculuğu planlayabilirsiniz.</p>
+              <div class="tk-state__actions">
+                <button type="button" class="btn btn-primary" id="tk-empty-buy-btn">Bilet Al</button>
+                <button type="button" class="btn btn-ghost" id="tk-empty-browse-btn">Seferleri İncele</button>
+              </div>
+            </div>
+
+            <div class="tk-list" id="tk-list" aria-live="polite"></div>
+
+            <nav class="tk-pagination" id="tk-pagination" aria-label="Bilet listesi sayfalama" hidden>
+              <span class="tk-pagination__meta" id="tk-page-meta"></span>
+              <div class="tk-pagination__controls">
+                <button type="button" class="btn btn-ghost" id="tk-page-prev">Önceki</button>
+                <button type="button" class="btn btn-ghost" id="tk-page-next">Sonraki</button>
+              </div>
+            </nav>
+          </div>
+
+          <section class="tk-detail-view" id="tk-detail-view" aria-label="Bilet detayı" hidden>
+            <div class="tk-detail-top">
+              <button type="button" class="btn btn-ghost" id="tk-detail-back">← Biletlerime Dön</button>
+              <div class="tk-detail-badges" id="tk-detail-badges"></div>
+            </div>
+
+            <p class="reg-alert" id="tk-detail-alert" role="alert" hidden></p>
+            <p class="profile-success" id="tk-detail-ok" role="status" hidden></p>
+
+            <div class="tk-loading" id="tk-detail-loading" aria-live="polite" hidden>
+              <div class="tk-skeleton"></div>
+              <div class="tk-skeleton"></div>
+            </div>
+
+            <div class="tk-detail-content" id="tk-detail-content" hidden>
+              <div class="tk-detail-route-card" id="tk-detail-route"></div>
+
+              <div class="tk-detail-grid">
+                <div class="tk-detail-main">
+                  <section class="bk-cart-card" aria-labelledby="tk-det-voyage-h">
+                    <h5 id="tk-det-voyage-h">Sefer ve Bilet Bilgileri</h5>
+                    <dl class="bk-summary__info" id="tk-det-voyage"></dl>
+                  </section>
+
+                  <section class="bk-cart-card" id="tk-det-return-sec" aria-labelledby="tk-det-return-h" hidden>
+                    <h5 id="tk-det-return-h">Bağlı Dönüş / Gidiş Bileti</h5>
+                    <dl class="bk-summary__info" id="tk-det-return"></dl>
+                  </section>
+
+                  <section class="bk-cart-card" aria-labelledby="tk-det-pax-h">
+                    <h5 id="tk-det-pax-h">Yolcu Bilgileri</h5>
+                    <ul class="bk-cart-pax-list" id="tk-det-passengers"></ul>
+                  </section>
+
+                  <section class="bk-cart-card" id="tk-det-vehicle-sec" aria-labelledby="tk-det-vehicle-h" hidden>
+                    <h5 id="tk-det-vehicle-h">Araç Bilgisi</h5>
+                    <dl class="bk-summary__info" id="tk-det-vehicle"></dl>
+                  </section>
+
+                  <section class="bk-cart-card" id="tk-det-eticket-sec" aria-labelledby="tk-det-eticket-h" hidden>
+                    <h5 id="tk-det-eticket-h">Elektronik Bilet Bilgisi</h5>
+                    <dl class="bk-summary__info" id="tk-det-eticket"></dl>
+                  </section>
+                </div>
+
+                <aside class="bk-cart-aside tk-detail-aside" aria-label="QR kod ve PDF belgesi">
+                  <h5>Biniş QR Kodu</h5>
+                  <div class="tk-qr-box" id="tk-det-qr-box">
+                    <img class="tk-qr-img" id="tk-det-qr-img" alt="Bilet QR kodu" hidden />
+                    <p class="tk-qr-msg" id="tk-det-qr-msg" role="status"></p>
+                  </div>
+
+                  <div class="tk-pdf-panel" id="tk-det-pdf-panel">
+                    <h5>PDF Bilet</h5>
+                    <p class="bk-cart-note-muted" id="tk-det-pdf-msg" role="status"></p>
+                    <div class="tk-pdf-actions">
+                      <button type="button" class="btn btn-primary" id="tk-det-pdf-view">PDF Görüntüle</button>
+                      <button type="button" class="btn btn-ghost" id="tk-det-pdf-download">PDF İndir</button>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </section>
+        </article>
+
         <article class="info-panel" id="hakkimizda" data-title="Hakkımızda" hidden>
           <div class="content-narrow">
             <p>
@@ -226,15 +841,21 @@
             verileriniz, veri sorumlusu sıfatıyla
             <strong>TicketGo Teknoloji A.Ş.</strong>
             (“Şirket” veya “Ticket-Go”) tarafından aşağıda belirtilen kapsamda
-            işlenmektedir.
+            işlenmektedir. Platform kapsamında müşteri verilerinin işleme amaçlarını
+            TicketGo Teknoloji A.Ş. belirler.
           </p>
 
           <h4>İletişim Bilgileri</h4>
           <ul>
             <li><strong>Şirket Ünvanı:</strong> TicketGo Teknoloji A.Ş.</li>
             <li><strong>Adres:</strong> Gümbet Mah. Mister Hadi Sok. No:2-A1 Bodrum/MUĞLA</li>
+            <li><strong>Vergi dairesi:</strong> Bodrum</li>
+            <li><strong>Vergi numarası:</strong> 8430931108</li>
+            <li><strong>MERSİS numarası:</strong> 0843093110800001</li>
+            <li><strong>Ticaret sicil numarası:</strong> 22749</li>
             <li><strong>Telefon:</strong> <a href="tel:+905473195005">0547 319 50 05</a></li>
-            <li><strong>Web Sitesi:</strong> <a href="https://ticket-go.net" rel="noopener noreferrer">https://ticket-go.net</a></li>
+            <li><strong>Web Sitesi:</strong> <a href="https://www.ticket-go.net/" rel="noopener noreferrer">https://www.ticket-go.net/</a></li>
+            <li><strong>Destek e-posta:</strong> <a href="mailto:destek@ticket-go.net">destek@ticket-go.net</a></li>
             <li><strong>Genel E-posta:</strong> <a href="mailto:info@ticket-go.net">info@ticket-go.net</a></li>
             <li><strong>KVKK Başvuru E-posta Adresi:</strong> <a href="mailto:kvkk@ticket-go.net">kvkk@ticket-go.net</a></li>
           </ul>
@@ -331,7 +952,7 @@
           <ul>
             <li>Feribot işletmeleri</li>
             <li>Deniz ulaşım hizmet sağlayıcıları</li>
-            <li>Yetkili biletleme sistemleri</li>
+            <li>Seferi yürüten feribot işletmecisinin biletleme kaydı</li>
             <li>Lisanslı ödeme kuruluşları</li>
             <li>Muhasebe ve mali müşavirlik hizmet sağlayıcıları</li>
             <li>E-fatura ve e-arşiv hizmet sağlayıcıları</li>
@@ -344,6 +965,27 @@
           <p>
             Şirket, kişisel verilerinizi ilgili mevzuata aykırı olarak üçüncü kişilerle
             paylaşmaz.
+          </p>
+          <p>
+            TicketGo Teknoloji A.Ş. dijital platformun teknoloji altyapısını sağlar,
+            müşteri verilerinin işleme amaçlarını platform kapsamında belirler ve
+            ödemeyi tahsil eden şirket değildir. Feribot bileti satışı, iyzico üye işyeri
+            üzerinden tahsilat, müşteri faturası, feribot firmalarıyla satış sözleşmeleri
+            ve iptal, değişiklik ile iade işlemleri Turbudur Turizm Seyehat Ticare Limited
+            Şirketi tarafından yürütülür. Fiilî taşımayı ilgili feribot firması yapar.
+            Turbudur Turizm’in bilet satışı, fatura, ödeme ve yasal kayıt faaliyetleri
+            bakımından kendi veri sorumluluğu ayrıca kesinleştirilmemiştir. Turbudur
+            Turizm yalnızca veri işleyen olarak tanımlanmaz. Turbudur Turizm’in ticari
+            unvanı Turbudur Turizm Seyehat Ticare Limited Şirketi, adresi CEVAT ŞAKİR MAH.
+            ASBAT SK. No. 1 Bodrum/MUĞLA, vergi dairesi Bodrum, vergi numarası 8690469168,
+            MERSİS numarası 0869046916800001 ve ticaret sicil numarası 015004’tür. Telefonu
+            <a href="tel:+905461641605">+90 546 164 16 05</a>,
+            e-postası
+            <a href="mailto:info@turbudur.com.tr">info@turbudur.com.tr</a>
+            ve TÜRSAB belge numarası 7057’dir. Bu bilgiler TicketGo Teknoloji A.Ş.’nin
+            0547 319 50 05 hattına ve destek@ticket-go.net adresine ait değildir. Şirket
+            yetkilisinin bildirdiğine göre ana sunucu altyapısı Türkiye’dedir. Bu bilgi,
+            yurt dışına kişisel veri aktarımı yapılmadığını göstermez.
           </p>
 
           <h3>5. Kişisel Verilerin Toplanma Yöntemi ve Hukuki Sebebi</h3>
@@ -368,23 +1010,10 @@
 
           <h3>6. Çerez (Cookie) Kullanımı</h3>
           <p>
-            Ticket-Go web sitesi, kullanıcı deneyimini geliştirmek, güvenliği sağlamak
-            ve teknik performansı artırmak amacıyla çerezlerden yararlanabilir.
-          </p>
-          <p>Kullanılabilecek çerez türleri:</p>
-          <ul>
-            <li>Zorunlu çerezler</li>
-            <li>Performans çerezleri</li>
-            <li>Tercih çerezleri</li>
-            <li>Güvenlik çerezleri</li>
-          </ul>
-          <p>
-            Reklam veya pazarlama amaçlı çerezler yalnızca yürürlükteki mevzuata uygun
-            şekilde kullanılacaktır.
-          </p>
-          <p>
-            Tarayıcı ayarlarınız üzerinden çerez tercihlerinizi dilediğiniz zaman
-            değiştirebilirsiniz.
+            24.11.2026 kaynak incelemesinde bu kurumsal sitenin HTML, CSS ve JavaScript
+            dosyalarında çerez yazan kod, tarayıcıda kalıcı veya oturum deposu, analitik veya
+            pazarlama etiketi bulunmamaktadır. Reklam ya da pazarlama çerezi
+            çalıştırılmaz. Sunucunun teknik erişim kaydı tutup tutmadığı kesinleştirilmemiştir.
           </p>
 
           <h3>7. Kişisel Verilerin Saklanması ve Güvenliği</h3>
@@ -468,8 +1097,11 @@
           <ul>
             <li><strong>Unvan:</strong> TicketGo Teknoloji A.Ş.</li>
             <li><strong>Adres:</strong> Gümbet Mah. Mister Hadi Sok. No:2-A1 Bodrum/MUĞLA</li>
+            <li><strong>Vergi dairesi:</strong> Bodrum</li>
             <li><strong>Vergi numarası:</strong> 8430931108</li>
             <li><strong>MERSİS numarası:</strong> 0843093110800001</li>
+            <li><strong>Ticaret sicil numarası:</strong> 22749</li>
+            <li><strong>Destek:</strong> <a href="mailto:destek@ticket-go.net">destek@ticket-go.net</a></li>
             <li>
               <strong>Resmi başvuru:</strong>
               <a href="mailto:kvkk@ticket-go.net">kvkk@ticket-go.net</a>
@@ -509,9 +1141,11 @@
           <h3>Aktarım</h3>
           <p>
             Bu tanıtım sitesi üzerinden toplanan üyelik veya form verisi olmadığından
-            bu tür verilerin yurt içi veya yurt dışı aktarımı söz konusu değildir.
-            Barındırma / güvenlik altyapısı kapsamında teknik loglar, hizmetin sunulması
-            için gerekli ölçüde ve KVKK’ya uygun şekilde işlenebilir.
+            bu tür verilerin aktarımı söz konusu değildir. Ana sunucu altyapısının
+            Türkiye’de bulunması, platformdaki müşteri verileri için yurt dışına aktarım
+            yapılmadığını göstermez. Barındırma ve güvenlik altyapısı kapsamında teknik
+            loglar, hizmetin sunulması için gerekli ölçüde ve KVKK’ya uygun şekilde
+            işlenebilir.
           </p>
 
           <h3>Saklama ve Güvenlik</h3>
@@ -585,25 +1219,97 @@
 
   <main id="ana-icerik">
     <section class="hero" id="anasayfa" aria-labelledby="hero-title">
-      <div class="hero-media" aria-hidden="true">
+      <div class="hero-media" id="hero-media" role="region" aria-roledescription="carousel" aria-label="Ticket-Go seferlerinin ulaştığı destinasyonlar">
         <div class="hero-track" id="hero-track">
-          <figure class="hero-slide is-active">
-            <img src="assets/images/slides/slide-1.jpg" alt="" width="1600" height="1066" fetchpriority="high" decoding="async" />
+          <figure class="hero-slide is-active" data-dest="bodrum" style="--pos: 55% 30%" role="group" aria-roledescription="slide" aria-label="1 / 10: Bodrum">
+            <picture><source type="image/webp" srcset="assets/images/slides/bodrum-960.webp 960w, assets/images/slides/bodrum-1920.webp 1920w" sizes="100vw" /><img src="assets/images/slides/bodrum-1920.jpg" srcset="assets/images/slides/bodrum-960.jpg 960w, assets/images/slides/bodrum-1920.jpg 1920w" sizes="100vw" alt="Bodrum Kalesi ve limanı" width="1920" height="1156" fetchpriority="high" decoding="async" /></picture>
+            <figcaption class="hero-caption">
+              <div class="container hero-caption__inner">
+                <p class="hero-caption__kicker">Ticket-Go sefer noktası</p>
+                <p class="hero-caption__name">Bodrum</p>
+              </div>
+            </figcaption>
           </figure>
-          <figure class="hero-slide">
-            <img src="assets/images/slides/slide-2.jpg" alt="" width="1600" height="1066" loading="lazy" decoding="async" />
+          <figure class="hero-slide" data-dest="turgutreis" style="--pos: 50% 55%" role="group" aria-roledescription="slide" aria-label="2 / 10: Turgutreis" aria-hidden="true">
+            <picture><source type="image/webp" srcset="assets/images/slides/turgutreis-960.webp 960w, assets/images/slides/turgutreis-1920.webp 1920w" sizes="100vw" /><img src="assets/images/slides/turgutreis-1920.jpg" srcset="assets/images/slides/turgutreis-960.jpg 960w, assets/images/slides/turgutreis-1920.jpg 1920w" sizes="100vw" alt="Turgutreis limanı ve deniz fenerleri" width="1920" height="1440" loading="lazy" decoding="async" /></picture>
+            <figcaption class="hero-caption">
+              <div class="container hero-caption__inner">
+                <p class="hero-caption__kicker">Ticket-Go sefer noktası</p>
+                <p class="hero-caption__name">Turgutreis</p>
+              </div>
+            </figcaption>
           </figure>
-          <figure class="hero-slide">
-            <img src="assets/images/slides/slide-3.jpg" alt="" width="1600" height="1066" loading="lazy" decoding="async" />
+          <figure class="hero-slide" data-dest="kos" style="--pos: 50% 40%" role="group" aria-roledescription="slide" aria-label="3 / 10: Kos Adası" aria-hidden="true">
+            <picture><source type="image/webp" srcset="assets/images/slides/kos-960.webp 960w, assets/images/slides/kos-1920.webp 1920w" sizes="100vw" /><img src="assets/images/slides/kos-1920.jpg" srcset="assets/images/slides/kos-960.jpg 960w, assets/images/slides/kos-1920.jpg 1920w" sizes="100vw" alt="Kos Adası limanı ve sahil şeridi" width="1920" height="1278" loading="lazy" decoding="async" /></picture>
+            <figcaption class="hero-caption">
+              <div class="container hero-caption__inner">
+                <p class="hero-caption__kicker">Ticket-Go sefer noktası</p>
+                <p class="hero-caption__name">Kos Adası</p>
+              </div>
+            </figcaption>
           </figure>
-          <figure class="hero-slide">
-            <img src="assets/images/slides/slide-4.jpg" alt="" width="1600" height="1066" loading="lazy" decoding="async" />
+          <figure class="hero-slide" data-dest="samos" style="--pos: 50% 50%" role="group" aria-roledescription="slide" aria-label="4 / 10: Sisam Adası" aria-hidden="true">
+            <picture><source type="image/webp" srcset="assets/images/slides/samos-960.webp 960w, assets/images/slides/samos-1920.webp 1920w" sizes="100vw" /><img src="assets/images/slides/samos-1920.jpg" srcset="assets/images/slides/samos-960.jpg 960w, assets/images/slides/samos-1920.jpg 1920w" sizes="100vw" alt="Sisam (Samos) Adası'nda koy ve şehir manzarası" width="1920" height="1280" loading="lazy" decoding="async" /></picture>
+            <figcaption class="hero-caption">
+              <div class="container hero-caption__inner">
+                <p class="hero-caption__kicker">Ticket-Go sefer noktası</p>
+                <p class="hero-caption__name">Sisam Adası</p>
+              </div>
+            </figcaption>
           </figure>
-          <figure class="hero-slide">
-            <img src="assets/images/slides/slide-5.jpg" alt="" width="1600" height="1066" loading="lazy" decoding="async" />
+          <figure class="hero-slide" data-dest="patmos" style="--pos: 50% 18%" role="group" aria-roledescription="slide" aria-label="5 / 10: Patmos Adası" aria-hidden="true">
+            <picture><source type="image/webp" srcset="assets/images/slides/patmos-960.webp 960w, assets/images/slides/patmos-1920.webp 1920w" sizes="100vw" /><img src="assets/images/slides/patmos-1920.jpg" srcset="assets/images/slides/patmos-960.jpg 960w, assets/images/slides/patmos-1920.jpg 1920w" sizes="100vw" alt="Patmos Adası'nda Hora yerleşimi ve manastır" width="1920" height="1280" loading="lazy" decoding="async" /></picture>
+            <figcaption class="hero-caption">
+              <div class="container hero-caption__inner">
+                <p class="hero-caption__kicker">Ticket-Go sefer noktası</p>
+                <p class="hero-caption__name">Patmos Adası</p>
+              </div>
+            </figcaption>
           </figure>
-          <figure class="hero-slide">
-            <img src="assets/images/slides/slide-6.jpg" alt="" width="1600" height="1066" loading="lazy" decoding="async" />
+          <figure class="hero-slide" data-dest="rodos" style="--pos: 50% 55%" role="group" aria-roledescription="slide" aria-label="6 / 10: Rodos Adası" aria-hidden="true">
+            <picture><source type="image/webp" srcset="assets/images/slides/rodos-960.webp 960w, assets/images/slides/rodos-1920.webp 1920w" sizes="100vw" /><img src="assets/images/slides/rodos-1920.jpg" srcset="assets/images/slides/rodos-960.jpg 960w, assets/images/slides/rodos-1920.jpg 1920w" sizes="100vw" alt="Rodos Mandraki Limanı ve Aziz Nikolaos Kalesi" width="1920" height="1440" loading="lazy" decoding="async" /></picture>
+            <figcaption class="hero-caption">
+              <div class="container hero-caption__inner">
+                <p class="hero-caption__kicker">Ticket-Go sefer noktası</p>
+                <p class="hero-caption__name">Rodos Adası</p>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="hero-slide" data-dest="fethiye" style="--pos: 50% 35%" role="group" aria-roledescription="slide" aria-label="7 / 10: Fethiye" aria-hidden="true">
+            <picture><source type="image/webp" srcset="assets/images/slides/fethiye-960.webp 960w, assets/images/slides/fethiye-1920.webp 1920w" sizes="100vw" /><img src="assets/images/slides/fethiye-1920.jpg" srcset="assets/images/slides/fethiye-960.jpg 960w, assets/images/slides/fethiye-1920.jpg 1920w" sizes="100vw" alt="Fethiye körfezi ve marina — havadan görünüm" width="1920" height="1280" loading="lazy" decoding="async" /></picture>
+            <figcaption class="hero-caption">
+              <div class="container hero-caption__inner">
+                <p class="hero-caption__kicker">Ticket-Go sefer noktası</p>
+                <p class="hero-caption__name">Fethiye</p>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="hero-slide" data-dest="midilli" style="--pos: 50% 60%" role="group" aria-roledescription="slide" aria-label="8 / 10: Midilli Adası" aria-hidden="true">
+            <picture><source type="image/webp" srcset="assets/images/slides/midilli-960.webp 960w, assets/images/slides/midilli-1920.webp 1920w" sizes="100vw" /><img src="assets/images/slides/midilli-1920.jpg" srcset="assets/images/slides/midilli-960.jpg 960w, assets/images/slides/midilli-1920.jpg 1920w" sizes="100vw" alt="Midilli (Mytilene) limanı ve şehir silueti" width="1920" height="1080" loading="lazy" decoding="async" /></picture>
+            <figcaption class="hero-caption">
+              <div class="container hero-caption__inner">
+                <p class="hero-caption__kicker">Ticket-Go sefer noktası</p>
+                <p class="hero-caption__name">Midilli Adası</p>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="hero-slide" data-dest="dikili" style="--pos: 50% 60%" role="group" aria-roledescription="slide" aria-label="9 / 10: Dikili" aria-hidden="true">
+            <picture><source type="image/webp" srcset="assets/images/slides/dikili-960.webp 960w, assets/images/slides/dikili-1920.webp 1920w" sizes="100vw" /><img src="assets/images/slides/dikili-1920.jpg" srcset="assets/images/slides/dikili-960.jpg 960w, assets/images/slides/dikili-1920.jpg 1920w" sizes="100vw" alt="Dikili sahili ve Midilli yönünde gün batımı" width="1920" height="1440" loading="lazy" decoding="async" /></picture>
+            <figcaption class="hero-caption">
+              <div class="container hero-caption__inner">
+                <p class="hero-caption__kicker">Ticket-Go sefer noktası</p>
+                <p class="hero-caption__name">Dikili</p>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="hero-slide" data-dest="seferihisar" style="--pos: 50% 45%" role="group" aria-roledescription="slide" aria-label="10 / 10: Seferihisar" aria-hidden="true">
+            <picture><source type="image/webp" srcset="assets/images/slides/seferihisar-960.webp 960w, assets/images/slides/seferihisar-1920.webp 1920w" sizes="100vw" /><img src="assets/images/slides/seferihisar-1920.jpg" srcset="assets/images/slides/seferihisar-960.jpg 960w, assets/images/slides/seferihisar-1920.jpg 1920w" sizes="100vw" alt="Sığacık Kalesi ve limanı — havadan görünüm" width="1920" height="1439" loading="lazy" decoding="async" /></picture>
+            <figcaption class="hero-caption">
+              <div class="container hero-caption__inner">
+                <p class="hero-caption__kicker">Ticket-Go sefer noktası</p>
+                <p class="hero-caption__name">Seferihisar</p>
+              </div>
+            </figcaption>
           </figure>
         </div>
         <div class="hero-tech-layer" aria-hidden="true"></div>
@@ -618,10 +1324,18 @@
             Ticket-Go; feribot biletleme ve deniz ulaşımı operasyonları için geliştirilmiş
             kurumsal teknoloji platformudur.
           </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="hero-buy-ticket">Bilet Al</button>
+            <a class="btn btn-accent" href="#seferler" data-panel="seferler">Seferleri Keşfedin</a>
+          </div>
           <div class="hero-controls">
             <button type="button" class="hero-nav-btn" id="hero-prev" aria-label="Önceki görsel">‹</button>
-            <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Hero görselleri"></div>
+            <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Destinasyon seçimi"></div>
             <button type="button" class="hero-nav-btn" id="hero-next" aria-label="Sonraki görsel">›</button>
+            <button type="button" class="hero-nav-btn hero-toggle" id="hero-toggle" aria-label="Otomatik geçişi durdur" aria-pressed="false">
+              <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+            </button>
           </div>
         </div>
       </div>
@@ -641,6 +1355,190 @@
           <p class="section-desc">Ödeme, bildirim, mobil deneyim ve operasyon yönetimini birleştiren kurumsal altyapı.</p>
         </div>
         <div class="tech-grid" id="tech-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-secure" id="guvenli-seyahat" aria-labelledby="secure-title">
+      <svg class="sec-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+        <symbol id="si-shield" viewBox="0 0 24 24"><path d="M12 3.2 5 5.8v5.6c0 4.3 2.8 7.9 7 9.4 4.2-1.5 7-5.1 7-9.4V5.8Z"/><path d="m8.9 12.1 2.2 2.2 4.1-4.4"/></symbol>
+        <symbol id="si-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5"/></symbol>
+        <symbol id="si-badge" viewBox="0 0 24 24"><path d="M12 3.2 14.4 5l3-.1.9 2.9 2.4 1.8-.9 2.9.9 2.9-2.4 1.8-.9 2.9-3-.1L12 20.8 9.6 19l-3 .1-.9-2.9-2.4-1.8.9-2.9-.9-2.9 2.4-1.8.9-2.9 3 .1Z" transform="translate(0 -.4) scale(.98) translate(.25 .25)"/><path d="m8.9 12.2 2.2 2.2 4-4.3"/></symbol>
+        <symbol id="si-ticket" viewBox="0 0 24 24"><rect x="7" y="2.8" width="10" height="18.4" rx="2.6"/><path d="M10 7.5h4M10 11h4M10 14.5h2.2"/><path d="M13.8 17.4h.01"/></symbol>
+        <symbol id="si-wallet" viewBox="0 0 24 24"><path d="M4.5 8A2.5 2.5 0 0 1 7 5.5h10.5V8"/><rect x="4" y="8" width="16" height="11" rx="2.5"/><path d="M16 13.5h.01"/></symbol>
+        <symbol id="si-headset" viewBox="0 0 24 24"><path d="M4.5 13v-1.5a7.5 7.5 0 0 1 15 0V13"/><rect x="3.5" y="12.5" width="4" height="6" rx="1.8"/><rect x="16.5" y="12.5" width="4" height="6" rx="1.8"/><path d="M18.5 18.5v.5a2.5 2.5 0 0 1-2.5 2.5h-3"/></symbol>
+        <symbol id="si-chip" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/></symbol>
+        <symbol id="si-agency" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 12.5h17"/></symbol>
+      </svg>
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">GÜVENLİ DİJİTAL SEYAHAT</p>
+          <h2 id="secure-title">Güvenli Bilet, Güvenli Yolculuk</h2>
+          <p class="sec-lead">Deniz yolculuğunuz Ticket-Go ile başlasın.</p>
+        </div>
+
+        <div class="sec-intro">
+          <p>Ticket-Go, feribot seyahatlerinizi kolay, hızlı ve güvenli bir şekilde planlamanız için geliştirilmiş yeni nesil dijital bilet platformudur.</p>
+          <p>Güncel feribot seferlerini karşılaştırabilir, seyahatinize uygun bileti seçebilir ve güvenli ödeme altyapımız üzerinden satın alma işlemlerinizi gerçekleştirebilirsiniz.</p>
+          <p>Kişisel bilgilerinizin korunmasını, ödeme güvenliğinizi ve şeffaf fiyatlandırmayı önceliğimiz olarak görüyoruz. Satın alma işleminiz tamamlandığında dijital biletinize kolayca ulaşabilirsiniz.</p>
+          <p>TicketGo Teknoloji A.Ş. tarafından geliştirilen teknolojik altyapı ile Turbudur Turizm’in seyahat acenteliği deneyimini bir araya getiriyor, deniz yolculuklarını daha erişilebilir hale getiriyoruz.</p>
+          <p class="sec-intro__note">Satın alma işlemleri TicketGo mobil uygulaması üzerinden gerçekleştirilir. Bu web sitesi yalnızca tanıtım, sefer ve fiyat bilgilendirmesi amacıyla hizmet vermektedir; web sitesi üzerinden bilet satışı, rezervasyon ve ödeme işlemi gerçekleştirilmemektedir.</p>
+        </div>
+
+        <ul class="sec-grid" aria-label="Güvenlik ve güven başlıkları">
+          <li class="sec-card">
+            <span class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#si-shield"/></svg></span>
+            <h3>Güvenli Ödeme</h3>
+            <p>3D Secure destekli ödeme altyapısı.</p>
+          </li>
+          <li class="sec-card">
+            <span class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#si-lock"/></svg></span>
+            <h3>Veri Güvenliği</h3>
+            <p>Kişisel bilgilerinizin korunmasına öncelik veriyoruz.</p>
+          </li>
+          <li class="sec-card">
+            <span class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#si-badge"/></svg></span>
+            <h3>Yetkili Acente</h3>
+            <p>TÜRSAB A Grubu 7057 belgeli seyahat acentesi.</p>
+          </li>
+          <li class="sec-card">
+            <span class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#si-ticket"/></svg></span>
+            <h3>Dijital Bilet</h3>
+            <p>Biletlerinize kolayca ve dijital olarak ulaşın.</p>
+          </li>
+          <li class="sec-card">
+            <span class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#si-wallet"/></svg></span>
+            <h3>Şeffaf Fiyatlandırma</h3>
+            <p>Ödeyeceğiniz tutarı satın almadan önce görün.</p>
+          </li>
+          <li class="sec-card">
+            <span class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#si-headset"/></svg></span>
+            <h3>Müşteri Desteği</h3>
+            <p>Bilet ve seyahat işlemlerinizde destek alın.</p>
+          </li>
+        </ul>
+
+        <div class="sec-corp">
+          <article class="sec-corp__card" aria-labelledby="sec-corp-tg">
+            <span class="sec-ico sec-ico--lg" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#si-chip"/></svg></span>
+            <div class="sec-corp__text">
+              <h3 id="sec-corp-tg">TicketGo Teknoloji A.Ş.</h3>
+              <p class="sec-corp__role">Teknoloji ve Dijital Platform Sağlayıcısı</p>
+              <p>Ticket-Go platformunun yazılım geliştirme, dijital teknoloji ve sistem altyapısı sağlayıcısıdır.</p>
+            </div>
+          </article>
+          <article class="sec-corp__card" aria-labelledby="sec-corp-tb">
+            <span class="sec-ico sec-ico--lg" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#si-agency"/></svg></span>
+            <div class="sec-corp__text">
+              <h3 id="sec-corp-tb">Turbudur Turizm Seyehat Ticaret Limited Şirketi</h3>
+              <p class="sec-corp__role">Yetkili Seyahat Acentesi ve Bilet Satış Hizmetleri</p>
+              <p class="sec-corp__badge"><span>TÜRSAB A Grubu</span><span>Belge No: 7057</span></p>
+              <p>Platform üzerinden gerçekleştirilen bilet satış, tahsilat, faturalandırma ve ilgili seyahat acenteliği hizmetlerinin sağlayıcısıdır.</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="sec-slogan">“Siz rotanızı belirleyin, yolculuğunuz Ticket-Go ile başlasın.”</p>
+      </div>
+    </section>
+
+    <section class="section section-corporate" id="kurumsal" aria-labelledby="corporate-title">
+      <svg class="corp-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+        <symbol id="ci-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13"/></symbol>
+        <symbol id="ci-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></symbol>
+        <symbol id="ci-layers" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 9h4M7 12h7"/></symbol>
+        <symbol id="ci-plug" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></symbol>
+        <symbol id="ci-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6.5" rx="2"/><rect x="4" y="13.5" width="16" height="6.5" rx="2"/><path d="M8 7.25h.01M8 16.75h.01M12 7.25h5M12 16.75h5"/></symbol>
+        <symbol id="ci-flow" viewBox="0 0 24 24"><path d="M4 7h9a4 4 0 0 1 0 8H8"/><path d="m10 12-3 3 3 3M17 5l3 2-3 2"/></symbol>
+        <symbol id="ci-ticket" viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h13A1.5 1.5 0 0 1 20 8.5V10a2 2 0 0 0 0 4v1.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 15.5V14a2 2 0 0 0 0-4Z"/><path d="M14 7.5v9" stroke-dasharray="1.6 2.2"/></symbol>
+        <symbol id="ci-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></symbol>
+        <symbol id="ci-wallet" viewBox="0 0 24 24"><path d="M4.5 8A2.5 2.5 0 0 1 7 5.5h10.5V8"/><rect x="4" y="8" width="16" height="11" rx="2.5"/><path d="M16 13.5h.01"/></symbol>
+        <symbol id="ci-receipt" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-2.5-1.6-1.8 1.6-1.7-1.6-1.7 1.6-1.8-1.6L6 20.5Z"/><path d="M9 8.5h6M9 12h6M9 15.5h3"/></symbol>
+        <symbol id="ci-refresh" viewBox="0 0 24 24"><path d="M19 7.5A8 8 0 0 0 5.2 9M5 4.5V9h4.5M5 16.5A8 8 0 0 0 18.8 15M19 19.5V15h-4.5"/></symbol>
+        <symbol id="ci-briefcase" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 12.5h17"/></symbol>
+        <symbol id="ci-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+      </svg>
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">KURUMSAL YAPIMIZ</p>
+          <h2 id="corporate-title">Teknolojiden Denizlere</h2>
+          <p class="section-desc">Teknoloji ve turizm uzmanlığını aynı dijital platformda buluşturuyoruz.</p>
+        </div>
+
+        <div class="corp-grid">
+          <article class="corp-card" aria-labelledby="corp-ticketgo-title">
+            <figure class="corp-card__media">
+              <img src="assets/images/corporate/ticketgo-teknoloji.svg" width="1600" height="900" loading="lazy" decoding="async" alt="Aydınlık bir yazılım geliştirme ortamını gösteren temsili illüstrasyon: geniş ekran, dizüstü bilgisayar, mobil uygulama ve bağlantılı sistem simgeleri" />
+            </figure>
+            <div class="corp-card__body">
+              <p class="corp-card__cat">TEKNOLOJİ VE YAZILIM</p>
+              <h3 id="corp-ticketgo-title">TicketGo Teknoloji A.Ş.</h3>
+              <p class="corp-card__slogan">Teknolojiyi geliştiriyoruz.</p>
+              <p class="corp-card__text">TicketGo Teknoloji A.Ş., dijital platformlar, mobil uygulamalar, yazılım altyapısı ve sistem entegrasyonları geliştiren bir teknoloji şirketidir. TicketGo platformunun geliştirilmesi, teknik yönetimi ve dijital altyapı süreçleri şirket tarafından yürütülmektedir.</p>
+              <h4 class="corp-card__label">Faaliyet alanları</h4>
+              <ul class="corp-list">
+                <li><span class="corp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ci-code"/></svg></span>Yazılım geliştirme.</li>
+                <li><span class="corp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ci-phone"/></svg></span>Mobil uygulama teknolojileri.</li>
+                <li><span class="corp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ci-layers"/></svg></span>Dijital platform yönetimi.</li>
+                <li><span class="corp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ci-plug"/></svg></span>API ve sistem entegrasyonları.</li>
+                <li><span class="corp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ci-server"/></svg></span>Teknik altyapı.</li>
+                <li><span class="corp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ci-flow"/></svg></span>Dijital operasyon çözümleri.</li>
+              </ul>
+              <p class="corp-card__role"><strong>Rolü:</strong> Platformun teknoloji sağlayıcısı</p>
+            </div>
+          </article>
+
+          <article class="corp-card" aria-labelledby="corp-turbudur-title">
+            <figure class="corp-card__media">
+              <picture>
+                <source type="image/webp" srcset="assets/images/corporate/turbudur-turizm-800.webp 800w, assets/images/corporate/turbudur-turizm-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 560px" />
+                <img src="assets/images/corporate/turbudur-turizm-1600.jpg" srcset="assets/images/corporate/turbudur-turizm-800.jpg 800w, assets/images/corporate/turbudur-turizm-1600.jpg 1600w" sizes="(max-width: 860px) 100vw, 560px" width="1600" height="900" loading="lazy" decoding="async" alt="Turkuaz renkli Ege koyunda bir limana yaklaşan yolcu feribotu ve arkasında beyaz evli bir sahil kasabası; temsili fotoğraf" />
+              </picture>
+            </figure>
+            <div class="corp-card__body">
+              <p class="corp-card__cat">TURİZM VE SEYAHAT</p>
+              <h3 id="corp-turbudur-title">Turbudur Turizm Seyehat Ticaret Limited Şirketi</h3>
+              <p class="corp-card__slogan">Yolculuğunuza değer katıyoruz.</p>
+              <p class="corp-card__text">Turbudur Turizm Seyehat Ticaret Limited Şirketi, turizm ve seyahat acenteliği alanında faaliyet göstermektedir. TicketGo mobil uygulaması üzerinden gerçekleştirilen feribot bileti satışları, bilet bedellerinin tahsilatı, faturalandırma ve satışa ilişkin turizm operasyonları şirket tarafından yürütülmektedir.</p>
+              <h4 class="corp-card__label">Faaliyet alanları</h4>
+              <ul class="corp-list">
+                <li><span class="corp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ci-ticket"/></svg></span>Feribot bileti satış hizmetleri.</li>
+                <li><span class="corp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ci-briefcase"/></svg></span>Turizm ve seyahat acenteliği.</li>
+                <li><span class="corp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ci-wallet"/></svg></span>Bilet bedellerinin tahsilatı.</li>
+                <li><span class="corp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ci-receipt"/></svg></span>Faturalandırma işlemleri.</li>
+                <li><span class="corp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ci-refresh"/></svg></span>Satışa ilişkin iptal ve iade süreçleri.</li>
+                <li><span class="corp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ci-compass"/></svg></span>Turizm operasyonları.</li>
+              </ul>
+              <p class="corp-card__role"><strong>Rolü:</strong> Seyahat acentesi ve satış hizmeti sağlayıcısı</p>
+              <a class="corp-verify" href="https://www.tursab.org.tr/tr/ddsv" target="_blank" rel="noopener noreferrer" aria-label="TÜRSAB A Grubu, belge no 7057. Acente Belgesini Sorgula. TÜRSAB sitesi yeni sekmede açılır.">
+                <span class="corp-verify__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2 5 5.8v5.6c0 4.3 2.8 7.9 7 9.4 4.2-1.5 7-5.1 7-9.4V5.8Z"/><path d="m8.9 12.1 2.2 2.2 4.1-4.4"/></svg></span>
+                <span class="corp-verify__text"><span class="corp-verify__top">TÜRSAB A Grubu • 7057</span><span class="corp-verify__sub">Acente Belgesini Sorgula</span></span>
+                <span class="corp-verify__ext" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5 11 13M17.5 14v4a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V8A1.5 1.5 0 0 1 6 6.5h4"/></svg></span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <aside class="corp-notice" aria-labelledby="corp-notice-title">
+          <div class="corp-notice__head">
+            <span class="corp-notice__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ci-info"/></svg></span>
+            <h3 id="corp-notice-title">Platform ve Hizmet Sağlayıcı Bilgilendirmesi</h3>
+          </div>
+          <div class="corp-notice__body">
+            <p>TicketGo platformunun yazılım geliştirme, mobil uygulama ve teknolojik altyapı hizmetleri <strong>TicketGo Teknoloji A.Ş.</strong> tarafından yürütülmektedir.</p>
+            <p>TicketGo mobil uygulaması üzerinden gerçekleştirilen feribot bileti satışları, bilet bedellerinin tahsilatı, faturalandırma ve satışa ilişkin müşteri hizmetleri <strong>Turbudur Turizm Seyehat Ticaret Limited Şirketi</strong> tarafından yürütülmektedir.</p>
+          </div>
+          <dl class="corp-roles">
+            <div class="corp-roles__row">
+              <dt>Yazılım, mobil uygulama ve teknik altyapı</dt>
+              <dd>TicketGo Teknoloji A.Ş.</dd>
+            </div>
+            <div class="corp-roles__row">
+              <dt>Feribot bileti satışı, tahsilat, faturalandırma ve müşteri hizmetleri</dt>
+              <dd>Turbudur Turizm Seyehat Ticaret Limited Şirketi</dd>
+            </div>
+          </dl>
+          <p class="corp-notice__foot">Bu web sitesi yalnızca tanıtım, sefer ve fiyat bilgilendirmesi amacıyla hizmet vermektedir. Web sitesi üzerinden bilet satışı, rezervasyon ve ödeme işlemi gerçekleştirilmemektedir.</p>
+        </aside>
       </div>
     </section>
 
@@ -823,17 +1721,6 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="ag" aria-labelledby="partners-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-kicker">Ağ</p>
-          <h2 id="partners-title">İş ortakları ve feribot ağı</h2>
-          <p class="section-desc">İş ortakları ve operatör ağı.</p>
-        </div>
-        <div class="partner-grid" id="partner-grid"></div>
-      </div>
-    </section>
-
     <section class="section" id="yorumlar" aria-labelledby="reviews-title">
       <div class="container">
         <div class="section-head">
@@ -845,7 +1732,7 @@
       </div>
     </section>
 
-    <section class="section section-cta" id="cta-alan" aria-labelledby="cta-title" style="--cta-image: url('assets/images/slides/slide-4.jpg')">
+    <section class="section section-cta" id="cta-alan" aria-labelledby="cta-title" style="--cta-image: url('assets/images/cta-bg.jpg')">
       <div class="container cta-inner">
         <h2 id="cta-title">Deniz ulaşımı teknolojisinde yanınızdayız.</h2>
         <div class="cta-actions">
@@ -865,12 +1752,15 @@
       </div>
       <nav class="footer-col" aria-label="Keşfet">
         <h3>Keşfet</h3>
+        <button type="button" class="footer-link-btn" data-panel="seferler">Seferler</button>
         <a href="#teknoloji">Teknoloji</a>
         <a href="#mobil-bilet">Ürün</a>
       </nav>
       <nav class="footer-col" aria-label="Yasal">
         <h3>Yasal</h3>
         <a href="/gizlilik-politikasi">Gizlilik Politikası</a>
+        <span aria-disabled="true" title="Hukuki onay bekleniyor">Kullanım Koşulları (Yakında)</span>
+        <span aria-disabled="true" title="Hukuki onay bekleniyor">Mesafeli Satış / Bilet Koşulları (Yakında)</span>
         <a href="/hesap-silme">Hesap Silme</a>
         <button type="button" class="footer-link-btn" data-panel="kvkk">KVKK Aydınlatma</button>
       </nav>
@@ -882,7 +1772,790 @@
         <a href="mailto:info@ticket-go.net">info@ticket-go.net</a>
       </div>
     </div>
+    <section class="footer-credits container" id="gorsel-kaynaklari" aria-labelledby="gorsel-kaynaklari-baslik">
+      <h3 id="gorsel-kaynaklari-baslik">Görsel Kaynakları</h3>
+      <details class="footer-credits__details">
+        <summary class="footer-credits__toggle">Kaynaklar</summary>
+        <div class="footer-credits__body">
+      <p class="footer-credits__note">Ana sayfa ve sefer kartlarındaki destinasyon fotoğrafları Wikimedia Commons üzerinden ilgili Creative Commons lisanslarıyla kullanılmaktadır. Görseller yeniden boyutlandırılmış ve sıkıştırılmış, sefer kartlarında kırpılmıştır; değiştirilmiş kopyalar özgün lisansı altındadır. Fotoğrafçı, lisans ve kaynak atıfları bu bölümde yer alır.</p>
+      <ul class="footer-credits__list">
+          <li><strong>Bodrum</strong> — Fotoğraf: <a href="https://commons.wikimedia.org/wiki/File:Bodrum_Castle_(2017).jpg" target="_blank" rel="noopener noreferrer">Serhio Magpie</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer license">CC BY 4.0</a>, Wikimedia Commons</li>
+          <li><strong>Turgutreis</strong> — Fotoğraf: <a href="https://commons.wikimedia.org/wiki/File:Turgutreis_-_panoramio_(11).jpg" target="_blank" rel="noopener noreferrer">Tanya Dedyukhina</a>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener noreferrer license">CC BY 3.0</a>, Wikimedia Commons</li>
+          <li><strong>Kos Adası</strong> — Fotoğraf: <a href="https://commons.wikimedia.org/wiki/File:Kos-Harbour-05ASD.jpg" target="_blank" rel="noopener noreferrer">Asurnipal</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer license">CC BY-SA 4.0</a>, Wikimedia Commons</li>
+          <li><strong>Sisam Adası</strong> — Fotoğraf: <a href="https://commons.wikimedia.org/wiki/File:Samos_049_2009.JPG" target="_blank" rel="noopener noreferrer">Pe-sa</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer license">CC BY-SA 3.0</a>, Wikimedia Commons</li>
+          <li><strong>Patmos Adası</strong> — Fotoğraf: <a href="https://commons.wikimedia.org/wiki/File:Patmos,_chiesa_di_sant%27elia_(hagios_ilias),_veduta_verso_chora_06.jpg" target="_blank" rel="noopener noreferrer">Francesco Bini</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer license">CC BY-SA 4.0</a>, Wikimedia Commons</li>
+          <li><strong>Rodos Adası</strong> — Fotoğraf: <a href="https://commons.wikimedia.org/wiki/File:Argo_arriving_in_Mandraki_Harbour_Port_of_Rhodes_6_September_2024.jpg" target="_blank" rel="noopener noreferrer">Pjotr Mahhonin</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer license">CC BY-SA 4.0</a>, Wikimedia Commons</li>
+          <li><strong>Fethiye</strong> — Fotoğraf: <a href="https://commons.wikimedia.org/wiki/File:Fethiye_2020-03-15-4.jpg" target="_blank" rel="noopener noreferrer">Alexey Komarov</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer license">CC BY-SA 4.0</a>, Wikimedia Commons</li>
+          <li><strong>Midilli Adası</strong> — Fotoğraf: <a href="https://commons.wikimedia.org/wiki/File:Mytilene_port.jpg" target="_blank" rel="noopener noreferrer">Timeheritage</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer license">CC BY-SA 4.0</a>, Wikimedia Commons</li>
+          <li><strong>Dikili</strong> — Fotoğraf: <a href="https://commons.wikimedia.org/wiki/File:Dikili_beach_looking_towards_Lesbos_island.jpg" target="_blank" rel="noopener noreferrer">Tomhannen</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer license">CC BY-SA 4.0</a>, Wikimedia Commons</li>
+          <li><strong>Seferihisar</strong> — Fotoğraf: <a href="https://commons.wikimedia.org/wiki/File:S%C4%B1%C4%9Fac%C4%B1k_Castle,_Harbour_and_Teos_Marina_01.jpg" target="_blank" rel="noopener noreferrer">BSRF</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer license">CC BY-SA 4.0</a>, Wikimedia Commons</li>
+          <li><strong>Kurumsal yapımız — Turbudur Turizm kartı</strong> — Fotoğraf: <a href="https://commons.wikimedia.org/wiki/File:Ferry_arriving_in_Skopelos_Harbor,_Greece_(51696016893).jpg" target="_blank" rel="noopener noreferrer">“Ferry arriving in Skopelos Harbor, Greece”</a>, <a href="https://www.flickr.com/people/132646954@N02" target="_blank" rel="noopener noreferrer">dronepicr</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer license">CC BY 2.0</a>, Wikimedia Commons; yeniden boyutlandırılmış, 16:9 kırpılmış ve sıkıştırılmıştır.</li>
+      </ul>
+      <p class="footer-credits__note footer-credits__note--own"><strong>Teknoloji tanıtım görselleri:</strong> “Teknoloji altyapımız” bölümündeki tanıtım pencerelerinde kullanılan görseller Ticket-Go için hazırlanmış özgün vektör (SVG) illüstrasyonlardır; üçüncü taraf fotoğraf, simge seti veya lisanslı görsel içermez ve ayrıca atıf gerektirmez. “Kurumsal yapımız” bölümündeki TicketGo Teknoloji A.Ş. kartı görseli de aynı şekilde özgün bir vektör illüstrasyondur; şirketin gerçek ofisini veya çalışma ortamını göstermez. Turbudur Turizm kartındaki fotoğraf temsilidir; herhangi bir feribot firmasına veya gemiye ait olduğunu belirtmez.</p>
+        </div>
+      </details>
+    </section>
   </footer>
+
+  <div class="reg-shell login-shell" id="login-shell" hidden>
+    <div class="reg-backdrop" data-login-close tabindex="-1" aria-hidden="true"></div>
+    <div class="reg-card login-card" id="login-dialog" role="dialog" aria-modal="true" aria-labelledby="login-title" tabindex="-1">
+      <div class="reg-card__bar">
+        <h2 id="login-title">Giriş Yap</h2>
+        <button type="button" class="reg-close" id="login-close" aria-label="Giriş ekranını kapat">✕</button>
+      </div>
+      <div class="reg-card__body">
+        <div class="login-modes" role="group" aria-label="Giriş yöntemi">
+          <button type="button" class="login-mode is-active" id="login-mode-password" aria-pressed="true" aria-controls="login-form">
+            <svg class="login-mode__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4"/><path d="M8.4 10.5V7.8a3.6 3.6 0 0 1 7.2 0v2.7"/></svg>
+            <span>Şifre ile Giriş</span>
+          </button>
+          <button type="button" class="login-mode" id="login-mode-sms" aria-pressed="false" aria-controls="login-sms">
+            <svg class="login-mode__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.6A2.6 2.6 0 0 1 7.1 4h9.8a2.6 2.6 0 0 1 2.6 2.6v6.8a2.6 2.6 0 0 1-2.6 2.6H11l-4.2 3.6V16h0a2.3 2.3 0 0 1-2.3-2.3z"/><path d="M8.6 10h.01M12 10h.01M15.4 10h.01"/></svg>
+            <span>SMS ile Giriş Yap</span>
+          </button>
+        </div>
+        <p class="reg-lead" id="login-lead">E-posta adresiniz, cep telefonunuz veya kullanıcı adınız ile giriş yapın. Ticket-Go mobil uygulamasındaki hesabınızla da giriş yapabilirsiniz.</p>
+        <p class="reg-status" id="login-status" role="status"></p>
+        <p class="reg-alert" id="login-alert" role="alert" hidden></p>
+
+        <form class="login-form" id="login-form" novalidate autocomplete="on">
+          <div class="reg-field">
+            <label for="login-identifier">E-posta, cep telefonu veya kullanıcı adı</label>
+            <input id="login-identifier" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="320" aria-describedby="login-identifier-hint" />
+            <span class="login-hint" id="login-identifier-hint">Örnek: ad@ornek.com, 05xx xxx xx xx veya kullanici_adi</span>
+          </div>
+          <div class="reg-field">
+            <label for="login-password">Şifre</label>
+            <div class="reg-secret">
+              <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="256" />
+              <button type="button" class="login-secret__toggle" id="login-toggle" aria-controls="login-password" aria-pressed="false" aria-label="Şifreyi göster">Göster</button>
+            </div>
+            <div class="login-forgot">
+              <button type="button" class="login-forgot__link" id="login-forgot">Şifremi Unuttum</button>
+            </div>
+          </div>
+          <button type="submit" class="reg-submit login-submit" id="login-submit">
+            <span class="login-spinner" aria-hidden="true"></span>
+            <span class="login-submit__text">Giriş Yap</span>
+          </button>
+          <p class="login-switch">Hesabınız yok mu? <button type="button" class="login-switch__link" id="login-to-register">Üye Ol</button></p>
+        </form>
+
+        <section class="login-sms" id="login-sms" hidden>
+          <form class="login-form" id="login-sms-form" novalidate autocomplete="on">
+            <div class="reg-field">
+              <label for="login-sms-phone">Cep telefonu</label>
+              <input id="login-sms-phone" name="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="32" placeholder="05xx xxx xx xx" aria-describedby="login-sms-hint" />
+              <span class="login-hint" id="login-sms-hint">SMS ile giriş, telefon numarası doğrulanmış Ticket-Go hesapları içindir.</span>
+            </div>
+            <button type="submit" class="reg-submit login-submit" id="login-sms-send">
+              <span class="login-spinner" aria-hidden="true"></span>
+              <span class="login-submit__text">Kod Gönder</span>
+            </button>
+          </form>
+          <div class="login-otp" id="login-sms-otp" hidden>
+            <p class="reg-otp__dest" id="login-sms-dest"></p>
+            <p class="reg-otp__timer" id="login-sms-timer"></p>
+            <div class="reg-field">
+              <label for="login-sms-code">Doğrulama kodu</label>
+              <input id="login-sms-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" />
+            </div>
+            <p class="reg-otp__wait" id="login-sms-wait"></p>
+            <button type="button" class="reg-submit login-submit" id="login-sms-verify">
+              <span class="login-spinner" aria-hidden="true"></span>
+              <span class="login-submit__text">Doğrula ve Giriş Yap</span>
+            </button>
+            <div class="reg-otp__actions">
+              <button type="button" class="reg-secondary" id="login-sms-resend">Kodu tekrar gönder</button>
+              <button type="button" class="reg-secondary" id="login-sms-change">Numarayı değiştir</button>
+            </div>
+          </div>
+          <p class="login-switch">Hesabınız yoksa <button type="button" class="login-switch__link" id="login-sms-to-register">Üye Ol</button> adımlarını tamamlayabilirsiniz.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="reg-shell phone-shell" id="phone-shell" hidden>
+    <div class="reg-backdrop" data-phone-close tabindex="-1" aria-hidden="true"></div>
+    <div class="reg-card login-card" id="phone-dialog" role="dialog" aria-modal="true" aria-labelledby="phone-title" tabindex="-1">
+      <div class="reg-card__bar">
+        <h2 id="phone-title">Telefon Doğrulama</h2>
+        <button type="button" class="reg-close" id="phone-close" aria-label="Telefon doğrulama ekranını kapat">✕</button>
+      </div>
+      <div class="reg-card__body">
+        <p class="reg-lead" id="phone-lead">Telefon numaranızı doğrulayarak telefon numaranızla güvenli şekilde giriş yapabilirsiniz.</p>
+        <p class="phone-state" id="phone-state" hidden></p>
+        <p class="reg-status" id="phone-status" role="status"></p>
+        <p class="reg-alert" id="phone-alert" role="alert" hidden></p>
+        <div class="phone-start" id="phone-start" hidden>
+          <button type="button" class="reg-submit login-submit" id="phone-send">
+            <span class="login-spinner" aria-hidden="true"></span>
+            <span class="login-submit__text">Doğrulama Kodu Gönder</span>
+          </button>
+          <button type="button" class="reg-secondary phone-skip" id="phone-skip">Şimdilik Atla</button>
+        </div>
+        <div class="login-otp" id="phone-otp" hidden>
+          <p class="reg-otp__dest" id="phone-dest"></p>
+          <p class="reg-otp__timer" id="phone-timer"></p>
+          <div class="reg-field">
+            <label for="phone-code">Doğrulama kodu</label>
+            <input id="phone-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" />
+          </div>
+          <p class="reg-otp__wait" id="phone-wait"></p>
+          <button type="button" class="reg-submit login-submit" id="phone-verify">
+            <span class="login-spinner" aria-hidden="true"></span>
+            <span class="login-submit__text">Telefonu Doğrula</span>
+          </button>
+          <div class="reg-otp__actions">
+            <button type="button" class="reg-secondary" id="phone-resend">Kodu tekrar gönder</button>
+          </div>
+        </div>
+        <div class="phone-done" id="phone-done" hidden>
+          <p class="phone-done__text" id="phone-done-text"></p>
+          <button type="button" class="reg-submit" id="phone-done-close">Kapat</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reg-shell profile-shell" id="profile-shell" hidden>
+    <div class="reg-backdrop" data-profile-close tabindex="-1" aria-hidden="true"></div>
+    <div class="reg-card profile-card" id="profile-dialog" role="dialog" aria-modal="true" aria-labelledby="profile-title" tabindex="-1">
+      <div class="reg-card__bar">
+        <h2 id="profile-title">Profilim</h2>
+        <button type="button" class="reg-close" id="profile-close" aria-label="Profilim ekranını kapat">✕</button>
+      </div>
+      <div class="reg-card__body">
+        <header class="profile-hero">
+          <span class="profile-avatar" id="profile-avatar" aria-hidden="true">
+            <svg class="profile-avatar__ico" id="profile-avatar-ico" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.6 20a7.4 7.4 0 0 1 14.8 0"/></svg>
+            <span class="profile-avatar__txt" id="profile-avatar-txt" hidden></span>
+          </span>
+          <div class="profile-hero__text">
+            <p class="profile-hero__name" id="profile-name"></p>
+            <p class="profile-hero__user" id="profile-username"></p>
+          </div>
+        </header>
+        <p class="reg-status" id="profile-status" role="status"></p>
+        <p class="reg-alert" id="profile-alert" role="alert" hidden></p>
+        <p class="profile-success" id="profile-success" role="status" hidden></p>
+
+        <div class="profile-loadfail" id="profile-loadfail" hidden>
+          <p class="profile-loadfail__text" id="profile-loadfail-text"></p>
+          <button type="button" class="reg-secondary" id="profile-retry">Yeniden Dene</button>
+        </div>
+
+        <div class="profile-content" id="profile-content" hidden>
+          <section class="profile-sec" aria-labelledby="profile-personal-title">
+            <div class="profile-sec__head">
+              <h3 id="profile-personal-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.6 20a7.4 7.4 0 0 1 14.8 0"/></svg>Kişisel Bilgiler</h3>
+              <button type="button" class="reg-secondary profile-edit" id="profile-edit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.2-10.2a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m13.5 8.5 3 3"/></svg>
+                <span>Bilgilerimi Düzenle</span>
+              </button>
+            </div>
+
+            <dl class="profile-list" id="profile-view">
+              <div class="profile-list__row"><dt>Ad</dt><dd id="pv-first"></dd></div>
+              <div class="profile-list__row"><dt>Soyad</dt><dd id="pv-last"></dd></div>
+              <div class="profile-list__row"><dt>Kullanıcı adı</dt><dd id="pv-user"></dd></div>
+              <div class="profile-list__row"><dt>Cinsiyet</dt><dd id="pv-gender"></dd></div>
+              <div class="profile-list__row"><dt>Doğum tarihi</dt><dd id="pv-birth"></dd></div>
+              <div class="profile-list__row"><dt>Şehir</dt><dd id="pv-city"></dd></div>
+              <div class="profile-list__row profile-list__row--wide"><dt>Adres</dt><dd id="pv-address"></dd></div>
+              <div class="profile-list__row"><dt>Posta kodu</dt><dd id="pv-postal"></dd></div>
+            </dl>
+
+            <form class="profile-form" id="profile-form" novalidate hidden autocomplete="on">
+              <div class="profile-grid">
+                <div class="reg-field profile-field">
+                  <label for="pf-first">Ad</label>
+                  <input id="pf-first" name="firstName" type="text" autocomplete="given-name" maxlength="80" aria-describedby="pf-first-err" />
+                  <span class="profile-field__err" id="pf-first-err" hidden></span>
+                </div>
+                <div class="reg-field profile-field">
+                  <label for="pf-last">Soyad</label>
+                  <input id="pf-last" name="lastName" type="text" autocomplete="family-name" maxlength="80" aria-describedby="pf-last-err" />
+                  <span class="profile-field__err" id="pf-last-err" hidden></span>
+                </div>
+                <div class="reg-field profile-field">
+                  <label for="pf-user">Kullanıcı adı</label>
+                  <input id="pf-user" type="text" readonly aria-readonly="true" aria-describedby="pf-user-hint" />
+                  <span class="login-hint" id="pf-user-hint">Kullanıcı adı değiştirilemez.</span>
+                </div>
+                <div class="reg-field profile-field">
+                  <label for="pf-gender">Cinsiyet</label>
+                  <select id="pf-gender" name="gender">
+                    <option value="unspecified">Belirtmek istemiyorum</option>
+                    <option value="female">Kadın</option>
+                    <option value="male">Erkek</option>
+                  </select>
+                </div>
+                <div class="reg-field profile-field">
+                  <label for="pf-birth">Doğum tarihi</label>
+                  <div class="profile-birthrow">
+                    <input id="pf-birth" name="birthDate" type="date" autocomplete="bday" min="1900-01-01" aria-describedby="pf-birth-err" />
+                    <button type="button" class="reg-secondary profile-birth-clear" id="pf-birth-clear" aria-label="Doğum tarihini temizle" hidden>Temizle</button>
+                  </div>
+                  <span class="profile-field__err" id="pf-birth-err" hidden></span>
+                </div>
+                <div class="reg-field profile-field">
+                  <label for="pf-city">Şehir</label>
+                  <input id="pf-city" name="city" type="text" autocomplete="address-level2" maxlength="120" aria-describedby="pf-city-err" />
+                  <span class="profile-field__err" id="pf-city-err" hidden></span>
+                </div>
+                <div class="reg-field profile-field profile-field--wide">
+                  <label for="pf-address">Adres</label>
+                  <input id="pf-address" name="address" type="text" autocomplete="street-address" maxlength="500" aria-describedby="pf-address-err" />
+                  <span class="profile-field__err" id="pf-address-err" hidden></span>
+                </div>
+                <div class="reg-field profile-field">
+                  <label for="pf-postal">Posta kodu</label>
+                  <input id="pf-postal" name="postalCode" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="32" aria-describedby="pf-postal-err" />
+                  <span class="profile-field__err" id="pf-postal-err" hidden></span>
+                </div>
+              </div>
+              <div class="profile-form__actions">
+                <button type="submit" class="reg-submit login-submit" id="profile-save">
+                  <span class="login-spinner" aria-hidden="true"></span>
+                  <span class="login-submit__text">Kaydet</span>
+                </button>
+                <button type="button" class="reg-secondary" id="profile-cancel">İptal</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="profile-sec" aria-labelledby="profile-contact-title">
+            <div class="profile-sec__head">
+              <h3 id="profile-contact-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 5 6v5.6c0 4.2 2.8 7.4 7 9.2 4.2-1.8 7-5 7-9.2V6l-7-2.8Z"/><path d="m9 12 2.2 2.2L15.4 10"/></svg>İletişim ve Doğrulama</h3>
+            </div>
+
+            <div class="profile-contact" id="profile-email-row">
+              <span class="profile-contact__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.6"/><path d="m4.6 7.4 7.4 5.6 7.4-5.6"/></svg></span>
+              <div class="profile-contact__main">
+                <p class="profile-contact__label">E-posta adresi</p>
+                <p class="profile-contact__value" id="pc-email"></p>
+                <span class="profile-chip" id="pc-email-chip"></span>
+              </div>
+              <div class="profile-contact__actions">
+                <button type="button" class="reg-secondary" id="pc-email-verify" hidden>E-postamı Doğrula</button>
+                <button type="button" class="reg-secondary" id="pc-email-change">E-postayı Değiştir</button>
+              </div>
+            </div>
+
+            <div class="profile-contact" id="profile-phone-row">
+              <span class="profile-contact__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.4"/><path d="M10.5 17.6h3"/></svg></span>
+              <div class="profile-contact__main">
+                <p class="profile-contact__label">Cep telefonu</p>
+                <p class="profile-contact__value" id="pc-phone"></p>
+                <span class="profile-chip" id="pc-phone-chip"></span>
+              </div>
+              <div class="profile-contact__actions">
+                <button type="button" class="reg-secondary" id="pc-phone-verify" hidden>Telefonunuzu Doğrulayın</button>
+                <button type="button" class="reg-secondary" id="pc-phone-change">Telefonu Değiştir</button>
+              </div>
+            </div>
+
+            <div class="profile-flow" id="profile-flow" hidden>
+              <h4 class="profile-flow__title" id="pf-flow-title"></h4>
+              <p class="profile-flow__lead" id="pf-flow-lead"></p>
+              <p class="reg-status" id="pf-flow-status" role="status"></p>
+              <p class="reg-alert" id="pf-flow-alert" role="alert" hidden></p>
+              <form class="login-form" id="pf-flow-form" novalidate autocomplete="off">
+                <div class="reg-field" id="pf-flow-value-wrap">
+                  <label for="pf-flow-value" id="pf-flow-value-label"></label>
+                  <input id="pf-flow-value" type="text" maxlength="320" autocomplete="off" autocapitalize="none" spellcheck="false" />
+                </div>
+                <div class="reg-field" id="pf-flow-pw-wrap">
+                  <label for="pf-flow-pw">Mevcut şifreniz</label>
+                  <div class="reg-secret">
+                    <input id="pf-flow-pw" type="password" autocomplete="current-password" maxlength="256" />
+                    <button type="button" class="login-secret__toggle" id="pf-flow-pw-toggle" aria-controls="pf-flow-pw" aria-pressed="false" aria-label="Şifreyi göster">Göster</button>
+                  </div>
+                </div>
+                <div class="profile-form__actions">
+                  <button type="submit" class="reg-submit login-submit" id="pf-flow-send">
+                    <span class="login-spinner" aria-hidden="true"></span>
+                    <span class="login-submit__text">Doğrulama Kodu Gönder</span>
+                  </button>
+                  <button type="button" class="reg-secondary" id="pf-flow-cancel">Vazgeç</button>
+                </div>
+              </form>
+              <section class="login-otp" id="pf-flow-otp" hidden>
+                <p class="reg-otp__dest" id="pf-flow-dest"></p>
+                <p class="reg-otp__timer" id="pf-flow-timer"></p>
+                <div class="reg-field">
+                  <label for="pf-flow-code">Doğrulama kodu</label>
+                  <input id="pf-flow-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" />
+                </div>
+                <p class="reg-otp__wait" id="pf-flow-wait"></p>
+                <button type="button" class="reg-submit login-submit" id="pf-flow-verify">
+                  <span class="login-spinner" aria-hidden="true"></span>
+                  <span class="login-submit__text">Doğrula</span>
+                </button>
+                <div class="reg-otp__actions">
+                  <button type="button" class="reg-secondary" id="pf-flow-resend">Yeni kod iste</button>
+                  <button type="button" class="reg-secondary" id="pf-flow-otp-cancel">Vazgeç</button>
+                </div>
+              </section>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reg-shell settings-shell" id="settings-shell" hidden>
+    <div class="reg-backdrop" data-settings-close tabindex="-1" aria-hidden="true"></div>
+    <div class="reg-card profile-card settings-card" id="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title" tabindex="-1">
+      <div class="reg-card__bar">
+        <h2 id="settings-title">Hesap Ayarları</h2>
+        <button type="button" class="reg-close" id="settings-close" aria-label="Hesap Ayarları ekranını kapat">✕</button>
+      </div>
+      <div class="reg-card__body">
+        <p class="reg-status" id="settings-status" role="status"></p>
+        <p class="reg-alert" id="settings-alert" role="alert" hidden></p>
+        <p class="profile-success" id="settings-success" role="status" hidden></p>
+
+        <section class="profile-sec settings-sec" id="settings-security" aria-labelledby="settings-security-title">
+          <div class="profile-sec__head">
+            <h3 id="settings-security-title">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 5 6v5.6c0 4.2 2.8 7.4 7 9.2 4.2-1.8 7-5 7-9.2V6l-7-2.8Z"/><rect x="9.2" y="10.8" width="5.6" height="4.4" rx="1"/><path d="M10.4 10.8V9.4a1.6 1.6 0 0 1 3.2 0v1.4"/></svg>
+              Şifre ve Güvenlik
+            </h3>
+            <button type="button" class="reg-secondary profile-edit" id="settings-pw-open" aria-expanded="false" aria-controls="settings-pw-form">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="11" width="15" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              <span>Şifremi Değiştir</span>
+            </button>
+          </div>
+          <p class="settings-sec__lead">Şifreniz hem Ticket-Go web sitesi hem de mobil uygulaması için ortaktır. Şifre değişikliğinden sonra güvenlik amacıyla tüm aktif web ve mobil oturumlarınız sonlandırılır.</p>
+
+          <form class="settings-form" id="settings-pw-form" novalidate hidden autocomplete="off">
+            <p class="reg-alert" id="sp-alert" role="alert" hidden></p>
+            <div class="reg-field">
+              <label for="sp-current">Mevcut şifre</label>
+              <div class="login-pw">
+                <input id="sp-current" name="currentPassword" type="password" autocomplete="current-password" maxlength="256" aria-describedby="sp-current-err" />
+                <button type="button" class="login-pw__toggle" id="sp-current-toggle" aria-label="Mevcut şifreyi göster" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <span class="profile-field__err" id="sp-current-err" hidden></span>
+            </div>
+
+            <div class="reg-field">
+              <label for="sp-new">Yeni şifre</label>
+              <div class="login-pw">
+                <input id="sp-new" name="newPassword" type="password" autocomplete="new-password" maxlength="256" aria-describedby="sp-rules sp-new-err" />
+                <button type="button" class="login-pw__toggle" id="sp-new-toggle" aria-label="Yeni şifreyi göster" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <ul class="reg-rules" id="sp-rules">
+                <li data-rule="len">En az 10 karakter</li>
+                <li data-rule="upper">En az 1 büyük harf</li>
+                <li data-rule="lower">En az 1 küçük harf</li>
+                <li data-rule="digit">En az 1 rakam</li>
+                <li data-rule="special">En az 1 özel karakter</li>
+              </ul>
+              <span class="profile-field__err" id="sp-new-err" hidden></span>
+            </div>
+
+            <div class="reg-field">
+              <label for="sp-confirm">Yeni şifre tekrar</label>
+              <div class="login-pw">
+                <input id="sp-confirm" name="confirmPassword" type="password" autocomplete="new-password" maxlength="256" aria-describedby="sp-confirm-err" />
+                <button type="button" class="login-pw__toggle" id="sp-confirm-toggle" aria-label="Yeni şifre tekrarını göster" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <span class="profile-field__err" id="sp-confirm-err" hidden></span>
+            </div>
+
+            <div class="profile-form__actions">
+              <button type="submit" class="reg-submit login-submit" id="sp-submit">
+                <span class="login-spinner" aria-hidden="true"></span>
+                <span class="login-submit__text">Şifreyi Güncelle</span>
+              </button>
+              <button type="button" class="reg-secondary" id="sp-cancel">İptal</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="profile-sec settings-sec" id="settings-prefs" aria-labelledby="settings-prefs-title">
+          <div class="profile-sec__head">
+            <h3 id="settings-prefs-title">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              İletişim Tercihleri
+            </h3>
+          </div>
+
+          <div class="settings-pref-card settings-pref-card--marketing" id="settings-marketing-box">
+            <div class="settings-pref-card__head">
+              <p class="settings-pref-card__title">Ticari Elektronik İleti İzni</p>
+              <span class="profile-chip profile-chip--wait" id="sm-status-chip">Yükleniyor…</span>
+            </div>
+            <p class="settings-pref-card__desc">Kampanyalar, indirimler, özel fırsatlar ve tanıtımlarla ilgili SMS ve e-posta iletişim tercihlerinizi buradan yönetebilirsiniz.</p>
+            <p class="settings-pref-card__meta" id="sm-channels" hidden></p>
+            <p class="settings-pref-card__warn" id="sm-reconsent-note" hidden></p>
+            <p class="reg-alert" id="sm-alert" role="alert" hidden></p>
+            <p class="profile-success" id="sm-success" role="status" hidden></p>
+
+            <div class="settings-pref-actions" id="sm-actions">
+              <button type="button" class="reg-submit login-submit settings-pref-btn" id="sm-grant-open" aria-expanded="false" aria-controls="sm-grant-panel" hidden>
+                <span class="login-submit__text" id="sm-grant-open-text">İzin Ver</span>
+              </button>
+              <button type="button" class="reg-secondary login-submit settings-pref-btn" id="sm-revoke-btn" hidden>
+                <span class="login-spinner" aria-hidden="true"></span>
+                <span class="login-submit__text">İznimi Geri Çek</span>
+              </button>
+            </div>
+
+            <form class="settings-grant-panel" id="sm-grant-panel" novalidate hidden autocomplete="off">
+              <p class="settings-grant-panel__title" id="sm-doc-title">Ticari Elektronik İleti Aydınlatma ve İzin Metni</p>
+              <p class="settings-grant-panel__meta" id="sm-doc-meta"></p>
+              <pre class="settings-doc-item__body" id="sm-doc-body"></pre>
+              <label class="settings-check settings-check--teal" for="sm-grant-check">
+                <input id="sm-grant-check" type="checkbox" />
+                <span>Yukarıdaki güncel Ticari Elektronik İleti metnini okudum, anladım; kampanya, indirim ve tanıtım iletileri için açık onay veriyorum.</span>
+              </label>
+              <div class="profile-form__actions">
+                <button type="submit" class="reg-submit login-submit" id="sm-grant-submit">
+                  <span class="login-spinner" aria-hidden="true"></span>
+                  <span class="login-submit__text">Onayla ve İzin Ver</span>
+                </button>
+                <button type="button" class="reg-secondary" id="sm-grant-cancel">Vazgeç</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="settings-pref-card settings-pref-card--always" id="settings-transactional-box">
+            <div class="settings-pref-card__head">
+              <p class="settings-pref-card__title">İşlemsel ve Güvenlik Bildirimleri</p>
+              <span class="profile-chip profile-chip--ok" id="sm-tx-chip">Her Zaman Aktif</span>
+            </div>
+            <p class="settings-pref-card__desc">Ticari elektronik ileti izninizi geri çekmeniz; bilet, rezervasyon, ödeme, hesap güvenliği ve doğrulama işlemlerinizle ilgili gerekli bildirimleri etkilemez.</p>
+          </div>
+        </section>
+
+        <section class="profile-sec settings-sec" id="settings-legal" aria-labelledby="settings-legal-title">
+          <div class="profile-sec__head">
+            <h3 id="settings-legal-title">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6.8A2.8 2.8 0 0 0 4 4.8v14.4A2.8 2.8 0 0 0 6.8 22h10.4a2.8 2.8 0 0 0 2.8-2.8V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+              Gizlilik ve Hukuki Belgeler
+            </h3>
+          </div>
+          <p class="settings-sec__lead">Yürürlükteki gizlilik, KVKK, kullanım koşulları ve hesap silme politikalarına aşağıdan erişebilirsiniz.</p>
+
+          <ul class="settings-links" id="settings-legal-links">
+            <li>
+              <a class="settings-link" href="/gizlilik-politikasi" target="_blank" rel="noopener noreferrer">
+                <span>Gizlilik Politikası</span>
+                <span class="settings-link__meta">Sayfayı aç ↗</span>
+              </a>
+            </li>
+            <li>
+              <a class="settings-link" href="/#kvkk" id="settings-kvkk-link">
+                <span>KVKK Aydınlatma Metni</span>
+                <span class="settings-link__meta">Metni aç</span>
+              </a>
+            </li>
+            <li>
+              <a class="settings-link" href="/hesap-silme" target="_blank" rel="noopener noreferrer">
+                <span>Hesap Silme ve Veri Yönetimi</span>
+                <span class="settings-link__meta">Sayfayı aç ↗</span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="settings-docs-wrap">
+            <p class="settings-docs-wrap__title">Onaylı Hukuki Belge Sürümleri</p>
+            <p class="settings-docs-wrap__status" id="settings-legal-status">Onaylı hukuki belgeler yükleniyor…</p>
+            <div class="settings-docs-list" id="settings-legal-docs" hidden></div>
+          </div>
+
+          <div class="settings-history-wrap" id="settings-history-wrap">
+            <div class="settings-history-head">
+              <h4 class="settings-docs-wrap__title">Hukuki Onay Geçmişim</h4>
+              <span class="settings-history-meta" id="sh-meta"></span>
+            </div>
+            <p class="settings-docs-wrap__status" id="sh-status">Hukuki onay geçmişi yükleniyor…</p>
+            <p class="reg-alert" id="sh-alert" role="alert" hidden></p>
+            <p class="settings-note" id="sh-empty" hidden>Henüz görüntülenecek bir hukuki onay kaydı bulunmuyor.</p>
+            <ol class="settings-history-list" id="sh-list" hidden></ol>
+            <div class="settings-history-more-wrap">
+              <button type="button" class="reg-secondary" id="sh-more" hidden>Daha Fazla Göster</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="profile-sec settings-sec settings-danger" id="settings-danger" aria-labelledby="settings-danger-title">
+          <div class="profile-sec__head">
+            <h3 id="settings-danger-title">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9.2v4.3"/><path d="M12 17h.01"/></svg>
+              Hesabımı Sil
+            </h3>
+            <button type="button" class="settings-danger-btn" id="settings-delete-open" aria-expanded="false" aria-controls="settings-delete-confirm">
+              Hesabımı Sil
+            </button>
+          </div>
+          <p class="settings-sec__lead">Hesabınızı kalıcı olarak kapatmak istediğinizde önce sonuçları ve doğrulama adımını içeren ayrı onay ekranı açılır. İlk tıklamada silme işlemi başlatılmaz.</p>
+
+          <form class="settings-delete-confirm" id="settings-delete-confirm" novalidate hidden autocomplete="off">
+            <div class="settings-delete-warning">
+              <p class="settings-delete-warning__title">Hesap Silme Öncesi Bilgilendirme</p>
+              <ul>
+                <li>Ticket-Go web sitesi ve mobil uygulaması aynı müşteri hesabını kullanır; hesap silme işlemi her iki kanaldaki erişiminizi kalıcı olarak kapatır.</li>
+                <li>Tüm aktif web ve mobil oturumlarınız, yenileme jetonlarınız ve bildirim (FCM) jetonlarınız iptal edilir.</li>
+                <li>Bilet, ödeme, fatura ve yürürlükteki mevzuat (KVKK ve vergi mevzuatı) gereği saklanması zorunlu kayıtlar yasal süreler boyunca korunmaya devam eder.</li>
+                <li>Geçerli veya aktif biletlerinizle ilgili işlemler için hesap silmeden önce <a href="/hesap-silme" target="_blank" rel="noopener noreferrer">Hesap Silme ve Veri Yönetimi</a> sayfasını inceleyebilir veya destek ekibimizle iletişime geçebilirsiniz.</li>
+              </ul>
+            </div>
+
+            <p class="reg-alert" id="sd-alert" role="alert" hidden></p>
+
+            <div class="reg-field" id="sd-password-wrap">
+              <label for="sd-password">Mevcut şifreniz</label>
+              <div class="login-pw">
+                <input id="sd-password" name="password" type="password" autocomplete="current-password" maxlength="256" aria-describedby="sd-password-err" />
+                <button type="button" class="login-pw__toggle" id="sd-password-toggle" aria-label="Şifreyi göster" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <span class="profile-field__err" id="sd-password-err" hidden></span>
+            </div>
+
+            <div class="settings-delete-otp" id="sd-otp-box" hidden>
+              <p class="settings-delete-otp__lead" id="sd-otp-lead">Şifresiz hesabınız için tek kullanımlık doğrulama kodu gereklidir.</p>
+              <div class="profile-form__actions">
+                <button type="button" class="reg-secondary" id="sd-otp-send">Doğrulama Kodu Gönder</button>
+              </div>
+              <div class="reg-field" id="sd-otp-code-wrap" hidden>
+                <label for="sd-otp-code">6 haneli doğrulama kodu</label>
+                <input id="sd-otp-code" name="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" />
+              </div>
+            </div>
+
+            <label class="settings-check" for="sd-confirm-check">
+              <input id="sd-confirm-check" type="checkbox" />
+              <span>Hesabımın kapatılacağını, kişisel verilerimin anonimleştirileceğini, tüm web ve mobil oturumlarımın sonlandırılacağını ve yasal saklama kapsamındaki kayıtların mevzuat gereği korunacağını anlıyor ve onaylıyorum.</span>
+            </label>
+
+            <div class="profile-form__actions">
+              <button type="submit" class="settings-danger-submit" id="sd-submit">
+                <span class="login-spinner" aria-hidden="true"></span>
+                <span class="login-submit__text">Hesabımı Kapat ve Sil</span>
+              </button>
+              <button type="button" class="reg-secondary" id="sd-cancel">Vazgeç</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="reg-shell reset-shell" id="reset-shell" hidden>
+    <div class="reg-backdrop" data-reset-close tabindex="-1" aria-hidden="true"></div>
+    <div class="reg-card login-card" id="reset-dialog" role="dialog" aria-modal="true" aria-labelledby="reset-title" tabindex="-1">
+      <div class="reg-card__bar">
+        <h2 id="reset-title">Şifrenizi Yenileyin</h2>
+        <button type="button" class="reg-close" id="reset-close" aria-label="Şifre yenileme ekranını kapat">✕</button>
+      </div>
+      <div class="reg-card__body">
+        <ol class="reset-steps" id="reset-steps" aria-label="Şifre yenileme adımları">
+          <li class="is-active" data-step="request" aria-current="step"><span>1</span> İletişim</li>
+          <li data-step="code"><span>2</span> Doğrulama</li>
+          <li data-step="password"><span>3</span> Yeni şifre</li>
+        </ol>
+        <p class="reg-lead" id="reset-lead">Hesabınıza bağlı doğrulanmış iletişim bilginiz üzerinden şifrenizi yenileyin.</p>
+        <p class="reg-status" id="reset-status" role="status"></p>
+        <p class="reg-alert" id="reset-alert" role="alert" hidden></p>
+
+        <form class="login-form" id="reset-request-form" novalidate autocomplete="on">
+          <div class="reset-method" id="reset-method">
+            <svg class="reset-method__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.6"/><path d="m4.6 7.4 7.4 5.6 7.4-5.6"/></svg>
+            <span>E-posta ile şifre yenileme</span>
+          </div>
+          <div class="reg-field">
+            <label for="reset-email">E-posta adresi</label>
+            <input id="reset-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="320" aria-describedby="reset-email-hint" />
+            <span class="login-hint" id="reset-email-hint">Şifre yenileme, yalnızca doğrulanmış e-posta adresiyle yapılabilir.</span>
+          </div>
+          <button type="submit" class="reg-submit login-submit" id="reset-send">
+            <span class="login-spinner" aria-hidden="true"></span>
+            <span class="login-submit__text">Doğrulama Kodu Gönder</span>
+          </button>
+          <p class="login-switch"><button type="button" class="login-switch__link" id="reset-to-login">Giriş Yap ekranına dön</button></p>
+        </form>
+
+        <section class="login-otp" id="reset-otp" hidden>
+          <p class="reg-otp__dest" id="reset-dest"></p>
+          <p class="reg-otp__timer" id="reset-timer"></p>
+          <div class="reg-field">
+            <label for="reset-code">Doğrulama kodu</label>
+            <input id="reset-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" />
+          </div>
+          <p class="reg-otp__wait" id="reset-wait"></p>
+          <button type="button" class="reg-submit login-submit" id="reset-verify">
+            <span class="login-spinner" aria-hidden="true"></span>
+            <span class="login-submit__text">Doğrula</span>
+          </button>
+          <div class="reg-otp__actions">
+            <button type="button" class="reg-secondary" id="reset-resend">Kodu tekrar gönder</button>
+            <button type="button" class="reg-secondary" id="reset-back">Geri dön</button>
+          </div>
+        </section>
+
+        <form class="login-form" id="reset-new-form" novalidate hidden>
+          <div class="reg-field">
+            <label for="reset-password">Yeni şifre</label>
+            <div class="reg-secret">
+              <input id="reset-password" name="newPassword" type="password" autocomplete="new-password" maxlength="256" aria-describedby="reset-password-rules" />
+              <button type="button" class="login-secret__toggle" data-reset-toggle="reset-password" aria-controls="reset-password" aria-pressed="false" aria-label="Yeni şifreyi göster">Göster</button>
+            </div>
+          </div>
+          <div class="reg-field">
+            <label for="reset-password2">Yeni şifre (tekrar)</label>
+            <div class="reg-secret">
+              <input id="reset-password2" name="newPasswordConfirm" type="password" autocomplete="new-password" maxlength="256" />
+              <button type="button" class="login-secret__toggle" data-reset-toggle="reset-password2" aria-controls="reset-password2" aria-pressed="false" aria-label="Yeni şifre tekrarını göster">Göster</button>
+            </div>
+          </div>
+          <ul class="reg-rules" id="reset-password-rules">
+            <li data-rule="len">En az 10 karakter</li>
+            <li data-rule="upper">Büyük harf</li>
+            <li data-rule="lower">Küçük harf</li>
+            <li data-rule="digit">Rakam</li>
+            <li data-rule="special">Özel karakter</li>
+          </ul>
+          <button type="submit" class="reg-submit login-submit" id="reset-submit">
+            <span class="login-spinner" aria-hidden="true"></span>
+            <span class="login-submit__text">Şifreyi Yenile</span>
+          </button>
+        </form>
+
+        <section class="reset-done" id="reset-done" hidden>
+          <svg class="reset-done__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg>
+          <p class="phone-done__text" id="reset-done-text">Şifreniz başarıyla yenilendi. Yeni şifrenizle giriş yapabilirsiniz.</p>
+          <button type="button" class="reg-submit" id="reset-done-login">Giriş Yap</button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="reg-shell" id="reg-shell" hidden>
+    <div class="reg-backdrop" data-reg-close tabindex="-1" aria-hidden="true"></div>
+    <div class="reg-card" id="reg-dialog" role="dialog" aria-modal="true" aria-labelledby="reg-title" tabindex="-1">
+      <div class="reg-card__bar">
+        <h2 id="reg-title">Üye Ol</h2>
+        <button type="button" class="reg-close" id="reg-close" aria-label="Üyelik ekranını kapat">✕</button>
+      </div>
+      <div class="reg-card__body">
+        <p class="reg-lead" id="reg-lead">Üyelik, doğruladığınız e-posta veya cep telefonu ile oluşturulur.</p>
+        <p class="reg-status" id="reg-status" role="status"></p>
+        <p class="reg-alert" id="reg-alert" role="alert" hidden></p>
+
+        <form class="reg-form" id="reg-form" novalidate autocomplete="on" hidden>
+          <div class="reg-grid">
+            <div class="reg-field">
+              <label for="reg-first">Ad</label>
+              <input id="reg-first" name="firstName" type="text" autocomplete="given-name" maxlength="80" />
+            </div>
+            <div class="reg-field">
+              <label for="reg-last">Soyad</label>
+              <input id="reg-last" name="lastName" type="text" autocomplete="family-name" maxlength="80" />
+            </div>
+            <div class="reg-field reg-field--wide">
+              <label for="reg-email">E-posta adresi</label>
+              <input id="reg-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="320" />
+            </div>
+            <div class="reg-field reg-field--wide">
+              <label for="reg-phone">Cep telefonu</label>
+              <input id="reg-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="32" placeholder="05xx xxx xx xx" aria-describedby="reg-phone-hint" />
+              <span class="login-hint" id="reg-phone-hint">E-posta doğrulamasında telefon isteğe bağlıdır; SMS ile ayrıca doğrulanana kadar girişte kullanılamaz.</span>
+            </div>
+            <div class="reg-field reg-field--wide">
+              <label for="reg-username">Kullanıcı adı <span class="reg-optional">isteğe bağlı</span></label>
+              <input id="reg-username" name="username" type="text" autocomplete="username" maxlength="32" spellcheck="false" />
+            </div>
+            <div class="reg-field">
+              <label for="reg-password">Şifre</label>
+              <div class="reg-secret">
+                <input id="reg-password" name="password" type="password" autocomplete="new-password" maxlength="256" aria-describedby="reg-password-rules" />
+                <button type="button" class="reg-secret__toggle" data-toggle-for="reg-password" aria-pressed="false" aria-label="Şifreyi göster">Göster</button>
+              </div>
+            </div>
+            <div class="reg-field">
+              <label for="reg-password2">Şifre tekrar</label>
+              <div class="reg-secret">
+                <input id="reg-password2" name="passwordConfirm" type="password" autocomplete="new-password" maxlength="256" />
+                <button type="button" class="reg-secret__toggle" data-toggle-for="reg-password2" aria-pressed="false" aria-label="Şifre tekrarını göster">Göster</button>
+              </div>
+            </div>
+          </div>
+          <ul class="reg-rules" id="reg-password-rules">
+            <li data-rule="len">En az 10 karakter</li>
+            <li data-rule="upper">Büyük harf</li>
+            <li data-rule="lower">Küçük harf</li>
+            <li data-rule="digit">Rakam</li>
+            <li data-rule="special">Özel karakter</li>
+          </ul>
+          <fieldset class="reg-channel">
+            <legend>Doğrulama yöntemi</legend>
+            <label class="reg-choice"><input type="radio" name="reg-channel" value="email" checked /> E-posta doğrulama</label>
+            <label class="reg-choice"><input type="radio" name="reg-channel" value="sms" /> SMS doğrulama</label>
+          </fieldset>
+          <fieldset class="reg-legal" id="reg-legal">
+            <legend>Hukuki belgeler</legend>
+            <label class="reg-check" id="reg-terms-label">
+              <input type="checkbox" id="reg-terms" name="terms" />
+              <span><strong data-doc-title="terms">Kullanım Koşulları</strong> metnini okudum ve kabul ediyorum.</span>
+            </label>
+            <label class="reg-check" id="reg-kvkk-label">
+              <input type="checkbox" id="reg-kvkk" name="kvkk" />
+              <span><strong data-doc-title="kvkk">KVKK Aydınlatma Metni</strong> bilgilendirmesini okudum. Bu kutucuk açık rıza değildir.</span>
+            </label>
+            <label class="reg-check" id="reg-marketing-label" hidden>
+              <input type="checkbox" id="reg-marketing" name="marketing" />
+              <span><strong data-doc-title="marketing">Ticari elektronik ileti izni</strong> — isteğe bağlıdır, üyelik için zorunlu değildir.</span>
+            </label>
+            <div class="reg-docs" id="reg-docs"></div>
+          </fieldset>
+          <button type="submit" class="reg-submit" id="reg-submit">Doğrulama kodu gönder</button>
+        </form>
+
+        <section class="reg-otp" id="reg-otp" hidden>
+          <p class="reg-otp__dest" id="reg-otp-dest"></p>
+          <p class="reg-otp__timer" id="reg-otp-timer"></p>
+          <div class="reg-field">
+            <label for="reg-code">Doğrulama kodu</label>
+            <input id="reg-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" />
+          </div>
+          <p class="reg-otp__wait" id="reg-otp-wait"></p>
+          <div class="reg-otp__actions">
+            <button type="button" class="reg-submit" id="reg-verify">Doğrula</button>
+            <button type="button" class="reg-secondary" id="reg-resend">Kodu tekrar gönder</button>
+          </div>
+        </section>
+
+        <section class="reg-done" id="reg-done" hidden>
+          <p class="reg-done__title" id="reg-done-title"></p>
+          <div class="reg-phone-step" id="reg-phone-step" hidden>
+            <p class="reg-phone-step__text">Telefon numaranızı doğrulayarak telefon numaranızla güvenli şekilde giriş yapabilirsiniz.</p>
+            <p class="phone-state" id="reg-phone-state"></p>
+            <div class="reg-otp__actions" id="reg-phone-actions">
+              <button type="button" class="reg-submit" id="reg-phone-verify">Telefonumu Doğrula</button>
+              <button type="button" class="reg-secondary" id="reg-phone-skip">Şimdilik Atla</button>
+            </div>
+            <p class="reg-phone-step__skipped" id="reg-phone-skipped" role="status" hidden></p>
+          </div>
+          <button type="button" class="reg-submit" id="reg-done-close">Kapat</button>
+        </section>
+      </div>
+    </div>
+  </div>
 
   <noscript>
     <style>
@@ -890,11 +2563,23 @@
       .info-backdrop { display: none !important; }
       .info-card { position: static; max-height: none; margin: 1rem; }
       .info-panel[hidden] { display: block !important; margin-bottom: 2rem; }
+      .tech-panel[hidden] { display: none !important; }
       .info-close { display: none !important; }
     </style>
   </noscript>
 
   <script src="assets/js/site-content.js" defer></script>
+  <script src="assets/js/destination-images.js" defer></script>
+  <script src="assets/js/ferry-schedules.js" defer></script>
+  <script src="assets/js/technology-details.js" defer></script>
   <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/ferry-cursor.js" defer></script>
+  <script src="assets/js/web-register.js" defer></script>
+  <script src="assets/js/web-auth.js" defer></script>
+  <script src="assets/js/web-password-reset.js" defer></script>
+  <script src="assets/js/web-profile.js" defer></script>
+  <script src="assets/js/web-settings.js" defer></script>
+  <script src="assets/js/web-tickets.js" defer></script>
+  <script src="assets/js/web-booking.js" defer></script>
 </body>
 </html>

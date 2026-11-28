@@ -1,0 +1,147 @@
+/* =========================================================
+   Ticket-Go — İmleç Takip Eden Feribot (İzole Stil)
+   Masaüstü (fine pointer + hover) dışı ve reduced-motion'da kapalı.
+   Normal tarayıcı imleci korunur; tıklama ve seçimi engellemez.
+   ========================================================= */
+
+.tg-ferry-cursor,
+.tg-ferry-wake-layer {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tg-ferry-wake-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 890;
+    pointer-events: none;
+    user-select: none;
+    overflow: hidden;
+    display: block;
+  }
+
+  .tg-ferry-wake-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(0, 184, 196, 0.72);
+    border-right-color: transparent;
+    border-top-color: rgba(124, 236, 243, 0.55);
+    border-bottom-color: rgba(124, 236, 243, 0.55);
+    box-shadow: 0 0 8px rgba(0, 184, 196, 0.28);
+    opacity: 0;
+    will-change: transform, opacity;
+    pointer-events: none;
+  }
+
+  .tg-ferry-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 42px;
+    height: 42px;
+    display: block;
+    z-index: 900;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: opacity 0.22s ease;
+  }
+
+  .tg-ferry-cursor.is-visible {
+    opacity: 1;
+  }
+
+  .tg-ferry-cursor.is-hidden-form {
+    opacity: 0;
+  }
+
+  .tg-ferry-cursor__craft {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    transform-origin: 50% 50%;
+    will-change: transform;
+  }
+
+  /* Hareket halinde kıç arkasında zarif V-su izi */
+  .tg-ferry-cursor__wake {
+    position: absolute;
+    top: 50%;
+    left: -26px;
+    width: 34px;
+    height: 24px;
+    margin-top: -12px;
+    pointer-events: none;
+    opacity: 0;
+    transform-origin: 100% 50%;
+    will-change: transform, opacity;
+  }
+
+  .tg-ferry-cursor__wake::before,
+  .tg-ferry-cursor__wake::after {
+    content: "";
+    position: absolute;
+    right: 2px;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      rgba(0, 184, 196, 0) 0%,
+      rgba(0, 184, 196, 0.65) 55%,
+      rgba(255, 255, 255, 0.9) 100%
+    );
+    box-shadow: 0 0 6px rgba(0, 184, 196, 0.45);
+  }
+
+  .tg-ferry-cursor__wake::before {
+    top: 6px;
+    width: 28px;
+    transform: rotate(-16deg);
+    transform-origin: 100% 50%;
+  }
+
+  .tg-ferry-cursor__wake::after {
+    bottom: 6px;
+    width: 28px;
+    transform: rotate(16deg);
+    transform-origin: 100% 50%;
+  }
+
+  .tg-ferry-cursor__wake-core {
+    position: absolute;
+    top: 50%;
+    right: 2px;
+    width: 22px;
+    height: 6px;
+    margin-top: -3px;
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      rgba(0, 184, 196, 0) 0%,
+      rgba(56, 189, 248, 0.35) 60%,
+      rgba(224, 247, 250, 0.85) 100%
+    );
+  }
+
+  .tg-ferry-cursor__img {
+    display: block;
+    width: 42px;
+    height: 42px;
+    pointer-events: none;
+    user-select: none;
+    will-change: transform;
+  }
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .tg-ferry-cursor,
+  .tg-ferry-wake-layer {
+    display: none !important;
+  }
+}
