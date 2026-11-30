@@ -6,9 +6,11 @@
 
 ## Projenin amacı
 
-Ticket-Go markasının kurumsal tanıtım sitesidir. Feribot / deniz ulaşımı teknolojisi hakkında bilgilendirme; iletişim, gizlilik ve KVKK metinlerini sunar.
+Ticket-Go markasının kurumsal sitesidir. Feribot / deniz ulaşımı teknolojisi hakkında bilgilendirme; iletişim, gizlilik ve KVKK metinlerini sunar. Web müşteri üyeliği, Biletlerim ve bilet satın alma arayüzleri bulunur; bunlar yalnızca backend API (`/api/v1/web/*`) ilgili modülleri ve onaylı hukuki belgeleri etkinleştirdiğinde çalışır (backend kapalıyken sahte başarı gösterilmez, ödeme başlatılmaz).
 
-Bu depo **yalnızca arayüz** içerir. Backend API, üyelik, ödeme formu, analytics veya çerez takibi yoktur.
+Bu depo **yalnızca arayüz** içerir. Backend API, ödeme altyapısı, analytics veya çerez takibi bu depoda yoktur; kart bilgisi toplanmaz, oturum HttpOnly çerez ile backend tarafından yönetilir.
+
+Statik dosya önbelleği: değişen CSS/JS dosyaları HTML içinde `?v=<sürüm>` ile yüklenir; ilgili dosya değiştiğinde sürüm değeri tüm sayfalarda birlikte artırılmalıdır (`npm run check` tutarlılığı doğrular).
 
 ## Kullanılan teknolojiler
 

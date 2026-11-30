@@ -41,6 +41,9 @@
   var accountPhoneBtn = $("account-phone-verify");
   var accountError = $("account-error");
   var logoutBtn = $("logout-btn");
+  var ticketsMenuBtn = $("account-tickets");
+  var profileMenuBtn = $("account-profile");
+  var settingsMenuBtn = $("account-settings");
   var notice = $("auth-notice");
   var shell = $("login-shell");
   var dialog = $("login-dialog");
@@ -470,6 +473,10 @@
     loginBtn.hidden = true;
     if (regBtn) regBtn.hidden = true;
     account.hidden = false;
+    // Hesabım menüsündeki müşteri modülleri yalnızca doğrulanmış oturumda gösterilir
+    [ticketsMenuBtn, profileMenuBtn, settingsMenuBtn].forEach(function (btn) {
+      if (btn) btn.hidden = false;
+    });
     if (!wasSignedIn) showNotice("");
     announce();
   }
@@ -499,6 +506,9 @@
     closeMenu(false);
     closePhoneDialog(false);
     account.hidden = true;
+    [ticketsMenuBtn, profileMenuBtn, settingsMenuBtn].forEach(function (btn) {
+      if (btn) btn.hidden = true;
+    });
     accountName.textContent = "";
     paintPhoneState(null);
     loginBtn.hidden = false;
@@ -1233,26 +1243,39 @@
   });
   logoutBtn.addEventListener("click", logout);
 
-  var ticketsMenuBtn = $("account-tickets");
   if (ticketsMenuBtn) {
     ticketsMenuBtn.addEventListener("click", function () {
       closeMenu(false);
+      if (!authenticated) {
+        // Biletlerim yalnızca doğrulanmış oturumla açılır
+        openDialog();
+        showAlert("Biletlerinizi görüntülemek için hesabınıza giriş yapın.");
+        return;
+      }
       document.dispatchEvent(new CustomEvent("tg:tickets-open"));
     });
   }
 
-  var profileMenuBtn = $("account-profile");
   if (profileMenuBtn) {
     profileMenuBtn.addEventListener("click", function () {
       closeMenu(false);
+      if (!authenticated) {
+        openDialog();
+        showAlert("Profilinizi görüntülemek için hesabınıza giriş yapın.");
+        return;
+      }
       document.dispatchEvent(new CustomEvent("tg:profile-open"));
     });
   }
 
-  var settingsMenuBtn = $("account-settings");
   if (settingsMenuBtn) {
     settingsMenuBtn.addEventListener("click", function () {
       closeMenu(false);
+      if (!authenticated) {
+        openDialog();
+        showAlert("Hesap ayarlarınızı görüntülemek için hesabınıza giriş yapın.");
+        return;
+      }
       document.dispatchEvent(new CustomEvent("tg:settings-open"));
     });
   }
@@ -1262,6 +1285,13 @@
     call: authedCall,
     fetchBinary: authedBinary,
     isAuthenticated: function () { return authenticated; },
+    /** Sürmekte olan oturum doğrulaması bitince güncel oturum durumunu (true/false) döndürür; ek ağ isteği yapmaz. */
+    whenChecked: function () {
+      return Promise.resolve(checking).then(
+        function () { return authenticated; },
+        function () { return authenticated; }
+      );
+    },
     user: function () { return currentUser ? Object.assign({}, currentUser) : null; },
     openLogin: function (msg) {
       openDialog();

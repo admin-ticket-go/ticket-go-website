@@ -24,6 +24,41 @@
   var lastFocus = null;
   var openPanelId = null;
 
+  /* Oturum gerektiren paneller: yalnızca doğrulanmış müşteri oturumuyla açılır (menü, #hash, olay — tek kapı). */
+  var PROTECTED_PANELS = { biletlerim: true };
+  var LOGIN_PROMPT = "Biletlerinizi görüntülemek için hesabınıza giriş yapın.";
+  var guardSeq = 0;
+  var domReady = document.readyState === "complete";
+  var domQueue = [];
+
+  document.addEventListener("DOMContentLoaded", function () {
+    domReady = true;
+    var queued = domQueue.splice(0, domQueue.length);
+    queued.forEach(function (fn) {
+      fn();
+    });
+  });
+
+  function afterDomReady(fn) {
+    if (domReady) fn();
+    else domQueue.push(fn);
+  }
+
+  function sessionApi() {
+    return window.TG_WebSession || null;
+  }
+
+  function hasSession() {
+    var s = sessionApi();
+    return Boolean(s && typeof s.isAuthenticated === "function" && s.isAuthenticated());
+  }
+
+  /** Biletlerim modülündeki liste, detay, QR ve PDF nesne URL verilerini temizler. */
+  function releaseTicketData() {
+    var t = window.TG_WebTickets;
+    if (t && typeof t.onPanelClose === "function") t.onPanelClose();
+  }
+
   function setMenuOpen(open) {
     if (!nav || !toggle) return;
     nav.classList.toggle("is-open", open);
@@ -56,7 +91,11 @@
 
   var closeTimer = null;
 
-  function finishClose() {
+  function finishClose(restoreFocus) {
+    if (closeTimer) {
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
+    }
     shell.hidden = true;
     shell.classList.remove("info-shell--wide", "info-shell--tech", "is-closing");
     shell.setAttribute("aria-hidden", "true");
@@ -64,8 +103,13 @@
     panels.forEach(function (panel) {
       panel.hidden = true;
     });
+    if (openPanelId === "biletlerim") releaseTicketData();
     openPanelId = null;
     setActiveNav();
+    if (restoreFocus === false) {
+      lastFocus = null;
+      return;
+    }
     if (lastFocus && typeof lastFocus.focus === "function") {
       try {
         lastFocus.focus({ preventScroll: true });
@@ -92,9 +136,46 @@
     finishClose();
   }
 
+  /** Oturum yoksa korumalı panel açılmaz; bilet verisi temizlenir ve mevcut giriş penceresi açılır. */
+  function denyProtected(panelId) {
+    releaseTicketData();
+    if (openPanelId === panelId) finishClose(false);
+    var hash = (location.hash || "").replace(/^#/, "");
+    if (hash === panelId && history.replaceState) {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+    var s = sessionApi();
+    if (s && typeof s.openLogin === "function") s.openLogin(LOGIN_PROMPT);
+  }
+
+  /** Korumalı paneller için tek oturum kapısı. true: şimdi açılabilir. false: reddedildi veya oturum doğrulaması bekleniyor. */
+  function requireSession(panelId, sourceEl) {
+    if (!PROTECTED_PANELS[panelId] || hasSession()) return true;
+    var seq = (guardSeq += 1);
+    afterDomReady(function () {
+      if (seq !== guardSeq) return;
+      var settle = function () {
+        if (seq !== guardSeq) return;
+        if (hasSession()) openPanel(panelId, sourceEl);
+        else denyProtected(panelId);
+      };
+      var s = sessionApi();
+      // Sayfa ilk yüklenirken oturum doğrulaması sürüyor olabilir: sonucu bekle, sonra karar ver.
+      if (s && typeof s.whenChecked === "function") s.whenChecked().then(settle, settle);
+      else settle();
+    });
+    return false;
+  }
+
   function openPanel(panelId, sourceEl) {
     var panel = document.getElementById(panelId);
     if (!shell || !panel || !card) return;
+    if (!panel.classList.contains("info-panel")) return;
+    if (!requireSession(panelId, sourceEl)) return;
+    guardSeq += 1;
+
+    // Modül değişiminde Biletlerim verisi (liste, detay, QR/PDF nesne URL'leri) diğer modüllere taşınmaz.
+    if (openPanelId === "biletlerim" && panelId !== "biletlerim") releaseTicketData();
 
     if (closeTimer) {
       window.clearTimeout(closeTimer);
@@ -352,6 +433,13 @@
   document.addEventListener("tg:close-panel", function (event) {
     var detail = event && event.detail ? event.detail : {};
     if (!detail.panelId || openPanelId === detail.panelId) closePanel();
+  });
+
+  // Oturum sona erdiğinde (çıkış, süre dolumu, iptal) açık korumalı panel kapanır; bilet verisi temizlenir.
+  document.addEventListener("tg:web-auth-state", function (event) {
+    var detail = event && event.detail ? event.detail : {};
+    if (detail.authenticated) return;
+    if (openPanelId && PROTECTED_PANELS[openPanelId]) finishClose(false);
   });
 
   var initial = (location.hash || "").replace(/^#/, "");

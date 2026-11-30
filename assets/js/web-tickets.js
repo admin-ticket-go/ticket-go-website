@@ -367,6 +367,13 @@
   /* Veri Temizleme (Çıkış / Hesap Değişikliği)                         */
   /* ------------------------------------------------------------------ */
 
+  /** QR ve PDF alanı (yan sütun) yalnızca geçerli, düzenlenmiş bilet verisi varken gösterilir. */
+  function setDetailAside(show) {
+    if (!ui) return;
+    if (ui.detAside) ui.detAside.hidden = !show;
+    if (ui.detGrid) ui.detGrid.classList.toggle("is-no-aside", !show);
+  }
+
   function clearAllTicketData() {
     state.sessionGen += 1;
     state.listReqId += 1;
@@ -395,11 +402,20 @@
     }
     if (ui.detQrMsg) ui.detQrMsg.textContent = "";
     if (ui.detPdfMsg) ui.detPdfMsg.textContent = "";
+    if (ui.detPdfViewBtn) ui.detPdfViewBtn.disabled = true;
+    if (ui.detPdfDownloadBtn) ui.detPdfDownloadBtn.disabled = true;
+    setDetailAside(false);
+    state.scope = "all";
+    syncScopeTabs();
     setAlert(ui.listAlert, "");
     setAlert(ui.detAlert, "");
     setAlert(ui.detOk, "");
+    ui.authGate.hidden = true;
     ui.detailView.hidden = true;
     ui.detailContent.hidden = true;
+    ui.detReturnSec.hidden = true;
+    ui.detVehicleSec.hidden = true;
+    ui.detEticketSec.hidden = true;
     ui.listView.hidden = true;
     ui.pagination.hidden = true;
     ui.emptyBox.hidden = true;
@@ -731,22 +747,25 @@
     ui.detQrImg.removeAttribute("src");
 
     if (!activeDoc) {
-      ui.detQrMsg.hidden = false;
-      var st = String(detail.ticketStatus || "").toUpperCase();
-      if (st === "CANCELLED" || st === "REFUNDED" || st === "REFUND_PENDING") {
-        ui.detQrMsg.textContent = "İptal veya iade edilmiş biletler aktif seyahat belgesi olarak kullanılamaz.";
-      } else {
-        ui.detQrMsg.textContent = "Biletiniz düzenlendiğinde QR kodunuz burada görüntülenecektir.";
-      }
-      ui.detPdfMsg.textContent = st === "CANCELLED" || st === "REFUNDED"
-        ? "Bu bilet için aktif PDF seyahat belgesi bulunmamaktadır."
-        : "Biletiniz hazır olduğunda PDF belgenize buradan erişebilirsiniz.";
+      // Geçerli (düzenlenmiş) bilet yok: QR ve PDF alanı hiç gösterilmez; yalnızca durum bilgisi verilir.
+      setDetailAside(false);
+      ui.detQrMsg.textContent = "";
+      ui.detPdfMsg.textContent = "";
       ui.detPdfViewBtn.disabled = true;
       ui.detPdfDownloadBtn.disabled = true;
+      var inactiveSt = String(detail.ticketStatus || "").toUpperCase();
+      if (!detail.userMessage) {
+        ui.detRoute.appendChild(el("p", "tk-detail-msg",
+          inactiveSt === "CANCELLED" || inactiveSt === "REFUNDED" || inactiveSt === "REFUND_PENDING"
+            ? "İptal veya iade edilmiş biletler aktif seyahat belgesi olarak kullanılamaz."
+            : "Biletiniz düzenlendiğinde QR kodu ve PDF belgeniz burada görüntülenecektir."));
+      }
       ui.detailContent.hidden = false;
       return;
     }
 
+    setDetailAside(true);
+    ui.detQrMsg.hidden = false;
     ui.detPdfViewBtn.disabled = false;
     ui.detPdfDownloadBtn.disabled = false;
     ui.detPdfMsg.textContent = detail.pdfReady
@@ -799,10 +818,24 @@
     ui.detLoading.hidden = false;
     setAlert(ui.detAlert, "");
     setAlert(ui.detOk, "");
+    // Önceki biletin detay, QR ve PDF izleri yeni isteğe taşınmaz
+    state.activeTicketId = "";
+    state.activeTicketNo = "";
+    state.activeDetail = null;
+    setDetailAside(false);
+    clear(ui.detBadges);
+    clear(ui.detRoute);
+    clear(ui.detVoyage);
+    clear(ui.detReturn);
+    clear(ui.detPassengers);
+    clear(ui.detVehicle);
+    clear(ui.detEticket);
     if (ui.detQrImg) {
       ui.detQrImg.hidden = true;
       ui.detQrImg.removeAttribute("src");
     }
+    if (ui.detQrMsg) ui.detQrMsg.textContent = "";
+    if (ui.detPdfMsg) ui.detPdfMsg.textContent = "";
 
     var s = sessionApi();
     if (!s || !s.call) return;
@@ -831,6 +864,12 @@
       return;
     }
 
+    // Yanıt istenen bilete ait değilse (kimlik uyuşmazlığı) detay gösterilmez
+    if (!res.data.ticketId || String(res.data.ticketId).toLowerCase() !== String(ticketId).toLowerCase()) {
+      setAlert(ui.detAlert, "Bilet bulunamadı veya erişim yetkiniz yok.");
+      return;
+    }
+
     renderDetail(res.data);
   }
 
@@ -839,7 +878,7 @@
   /* ------------------------------------------------------------------ */
 
   function openTicketsPanel(targetTicketId) {
-    state.panelOpen = true;
+    // Panel yalnızca app.js içindeki oturum kapısından geçerse açılır; burada yalnızca istek iletilir.
     if (targetTicketId && UUID_RE.test(String(targetTicketId))) {
       state.pendingOpenTicketId = String(targetTicketId);
     }
@@ -847,11 +886,18 @@
   }
 
   function onPanelOpen() {
-    state.panelOpen = true;
     if (!isAuthed()) {
-      showAuthGate();
+      // Savunma: oturum kapısı atlanmış olsa bile bilet verisi gösterilmez
+      state.panelOpen = false;
+      clearAllTicketData();
+      document.dispatchEvent(new CustomEvent("tg:close-panel", { detail: { panelId: "biletlerim" } }));
+      var sess = sessionApi();
+      if (sess && typeof sess.openLogin === "function") {
+        sess.openLogin("Biletlerinizi görüntülemek için hesabınıza giriş yapın.");
+      }
       return;
     }
+    state.panelOpen = true;
     var pendingId = state.pendingOpenTicketId;
     state.pendingOpenTicketId = "";
     if (pendingId && UUID_RE.test(pendingId)) {
@@ -860,6 +906,12 @@
     }
     state.page = 1;
     loadList();
+  }
+
+  /** Panel kapanır veya başka modüle geçilir: liste, detay, QR ve PDF nesne URL'leri temizlenir. */
+  function onPanelClose() {
+    state.panelOpen = false;
+    clearAllTicketData();
   }
 
   function onAuthStateChange(event) {
@@ -941,6 +993,8 @@
       detLoading: document.getElementById("tk-detail-loading"),
       detailContent: document.getElementById("tk-detail-content"),
       detRoute: document.getElementById("tk-detail-route"),
+      detGrid: document.querySelector("#tk-detail-content .tk-detail-grid"),
+      detAside: document.querySelector("#tk-detail-content .tk-detail-aside"),
       detVoyage: document.getElementById("tk-det-voyage"),
       detReturnSec: document.getElementById("tk-det-return-sec"),
       detReturn: document.getElementById("tk-det-return"),
@@ -1048,6 +1102,7 @@
 
     window.TG_WebTickets = Object.freeze({
       onPanelOpen: onPanelOpen,
+      onPanelClose: onPanelClose,
       openList: function () { openTicketsPanel(""); },
       openDetail: function (ticketId) { openTicketsPanel(ticketId); },
       loadQrInto: fetchQrInto,

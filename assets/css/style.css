@@ -909,6 +909,12 @@ p:last-child { margin-bottom: 0; }
   display: flex; align-items: flex-start; justify-content: center; padding: 1.25rem 1rem 1.5rem;
 }
 .info-shell[hidden] { display: none !important; }
+/* Gizli bilgi panelleri: bileşen düzeni (grid/flex/block) hidden özniteliğini asla ezmesin */
+.info-panel[hidden],
+.tickets-panel[hidden],
+.tickets-panel [hidden] {
+  display: none !important;
+}
 
 .info-backdrop {
   position: absolute; inset: 0; background: rgba(80, 100, 110, 0.28); cursor: pointer;
@@ -1480,6 +1486,12 @@ body.tg-modal-open { overflow: hidden; }
   border: 1px solid rgba(13, 148, 136, 0.2); background: #f0faff;
 }
 .reg-choice, .reg-check { display: flex; align-items: flex-start; gap: 0.55rem; margin: 0.45rem 0 0; color: #374151; font-weight: 600; }
+/* .reg-field / .reg-check display:flex kuralları hidden özniteliğini ezmesin */
+#sd-otp-code-wrap[hidden],
+#sd-password-wrap[hidden],
+#reg-marketing-label[hidden] {
+  display: none !important;
+}
 .reg-choice input, .reg-check input { width: 1.05rem; height: 1.05rem; margin-top: 0.15rem; accent-color: #0d9488; flex: 0 0 auto; }
 .reg-doc { margin-top: 0.55rem; }
 .reg-doc summary { cursor: pointer; color: #0d9488; font-weight: 700; }
@@ -3084,6 +3096,12 @@ body.tg-modal-open { overflow: hidden; }
   display: grid;
   gap: 1.15rem;
 }
+/* Adım 5 bilet bileşenleri ve QR görseli: hidden iken kesinlikle görünmez */
+.bk-ticket-view[hidden],
+.bk-ticket-view [hidden],
+.tk-qr-img[hidden] {
+  display: none !important;
+}
 .tk-hero {
   display: grid;
   gap: 0.3rem;
@@ -3403,6 +3421,9 @@ body.tg-modal-open { overflow: hidden; }
   grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.9fr);
   gap: 1rem;
   align-items: start;
+}
+.tk-detail-grid.is-no-aside {
+  grid-template-columns: minmax(0, 1fr);
 }
 .tk-detail-main,
 .bk-tk-main {

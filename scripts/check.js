@@ -84,7 +84,8 @@ function collectLocalRefs(html) {
     ) {
       continue;
     }
-    refs.push(ref);
+    // Önbellek sürümü (?v=...) dosya yolunun parçası değildir
+    refs.push(ref.replace(/\?v=[\w.-]+$/, ""));
   }
   return refs;
 }
@@ -206,6 +207,45 @@ if (indexHtml.includes('href="/hesap-silme"')) ok("footer/index hesap silme link
 else fail("index.html hesap-silme linki yok");
 if (indexHtml.includes('id="gizlilik"')) ok("#gizlilik paneli korunuyor");
 else fail("#gizlilik paneli eksik");
+
+// --- Eski "salt tanıtım sitesi" hukuki ifadeleri geri gelmemeli (üyelik ve bilet satış altyapısıyla çelişir) ---
+{
+  const staleLegal = [
+    /Bu tanıtım sitesi üyelik, ödeme veya form yoluyla kişisel veri toplamaz/,
+    /Bu tanıtım sitesi üzerinden toplanan üyelik veya form verisi olmadığından/,
+    /Bu kurumsal tanıtım sitesi üzerinden üyelik kaydı, bilet satışı veya ödeme formu\s+sunulmaz/,
+    /Bu site kapsamında doğrudan toplanan kimlik, iletişim veya ödeme verisi yoktur/,
+    /Bu web sitesi yalnızca tanıtım, sefer ve fiyat bilgilendirmesi amacıyla hizmet vermektedir/,
+    /web sitesi üzerinden satın alma veya rezervasyon yapılmaz/,
+  ];
+  const pages = ["index.html", "gizlilik-politikasi.html", "hesap-silme.html", "assets/js/ferry-schedules.js"];
+  let stale = 0;
+  for (const rel of pages) {
+    const src = fs.readFileSync(path.join(root, rel), "utf8");
+    for (const re of staleLegal) if (re.test(src)) { stale++; fail(rel + " eski/geçersiz hukuki ifade içeriyor → " + re); }
+  }
+  if (!stale) ok("eski tanıtım sitesi hukuki ifadeleri yok (üyelik + bilet satış altyapısıyla uyumlu)");
+}
+
+// --- Önbellek koruması: değişen CSS/JS dosyaları sürüm parametresiyle yüklenmeli, sayfalar arasında tutarlı olmalı ---
+{
+  const versioned = ["assets/css/style.css", "assets/js/app.js", "assets/js/ferry-schedules.js", "assets/js/web-auth.js", "assets/js/web-tickets.js"];
+  const pageList = ["index.html", "gizlilik-politikasi.html", "hesap-silme.html", "payment-result.html", "payment/result/index.html"];
+  const tokens = new Set();
+  for (const page of pageList) {
+    const src = fs.readFileSync(path.join(root, page), "utf8");
+    for (const asset of versioned) {
+      const re = new RegExp('(?:src|href)="/?' + asset.replace(/[./]/g, "\\$&") + '(\\?v=([\\w.-]+))?"', "g");
+      let m;
+      while ((m = re.exec(src))) {
+        if (!m[2]) fail(page + " → " + asset + " sürüm parametresi (?v=) olmadan yükleniyor");
+        else tokens.add(m[2]);
+      }
+    }
+  }
+  if (tokens.size === 1) ok("önbellek koruması — değişen CSS/JS dosyaları tek sürüm parametresiyle yükleniyor (" + [...tokens][0] + ")");
+  else fail("önbellek sürüm parametreleri tutarsız veya yok → " + [...tokens].join(", "));
+}
 
 const deletion = fs.readFileSync(path.join(root, "hesap-silme.html"), "utf8");
 const deletionNeedles = [
@@ -527,7 +567,7 @@ for (const rel of ["assets/js/ferry-schedules.js", "assets/js/destination-images
       "Turbudur Turizm Seyehat Ticaret Limited Şirketi", "Yetkili Seyahat Acentesi ve Bilet Satış Hizmetleri",
       "Belge No: 7057",
       "Siz rotanızı belirleyin, yolculuğunuz Ticket-Go ile başlasın.",
-      "web sitesi üzerinden bilet satışı, rezervasyon ve ödeme işlemi gerçekleştirilmemektedir",
+      "yalnızca gerekli hukuki belgeler onaylanıp yayımlandığında ve ödeme altyapısı etkinleştirildiğinde başlatılabilir",
     ];
     for (const n of need) if (!sec.includes(n)) fail("güvenli seyahat bölümü eksik → " + n);
     if ((sec.match(/class="sec-card"/g) || []).length !== 6) fail("güvenlik kartı sayısı 6 olmalı");
@@ -556,7 +596,7 @@ for (const rel of ["assets/js/ferry-schedules.js", "assets/js/destination-images
       "TEKNOLOJİ VE YAZILIM", "TURİZM VE SEYAHAT",
       "Feribot bileti satış hizmetleri.", "Bilet bedellerinin tahsilatı.", "Faturalandırma işlemleri.",
       "Platform ve Hizmet Sağlayıcı Bilgilendirmesi",
-      "Web sitesi üzerinden bilet satışı, rezervasyon ve ödeme işlemi gerçekleştirilmemektedir.",
+      "yalnızca gerekli hukuki belgeler onaylanıp yayımlandığında ve ödeme altyapısı etkinleştirildiğinde başlatılabilir; bunun dışında gerçekleştirilmemektedir.",
       "TÜRSAB A Grubu • 7057", "Acente Belgesini Sorgula",
     ];
     for (const n of need) if (!sec.includes(n)) fail("kurumsal bölüm eksik → " + n);
@@ -682,7 +722,7 @@ for (const rel of ["assets/js/ferry-schedules.js", "assets/js/destination-images
   if ((html.match(/Şifremi Unuttum/g) || []).length !== 1 || !/id="login-password"[\s\S]{0,900}class="login-forgot"[\s\S]{0,200}id="login-forgot"[^>]*>Şifremi Unuttum</.test(html)) {
     fail("Şifremi Unuttum bağlantısı giriş ekranında şifre alanının altında tek kez bulunmalı");
   } else ok("Şifremi Unuttum bağlantısı şifre alanının altında");
-  if (!fs.existsSync(jsPath) || !html.includes('src="assets/js/web-auth.js"')) fail("web-auth.js bağlı değil");
+  if (!fs.existsSync(jsPath) || !/src="assets\/js\/web-auth\.js(\?v=[\w.-]+)?"/.test(html)) fail("web-auth.js bağlı değil");
   const auth = fs.existsSync(jsPath) ? fs.readFileSync(jsPath, "utf8") : "";
   if (/localStorage|sessionStorage|document\.cookie|indexedDB|innerHTML|console\./.test(auth)) fail("web-auth.js depolama/innerHTML/console kullanıyor");
   else ok("web-auth.js — depolama/innerHTML/console yok");
@@ -905,7 +945,7 @@ for (const rel of ["assets/js/ferry-schedules.js", "assets/js/destination-images
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const css = fs.readFileSync(path.join(root, "assets/css/style.css"), "utf8");
   const jsPath = path.join(root, "assets/js/web-tickets.js");
-  if (!fs.existsSync(jsPath) || !html.includes('src="assets/js/web-tickets.js"')) {
+  if (!fs.existsSync(jsPath) || !/src="assets\/js\/web-tickets\.js(\?v=[\w.-]+)?"/.test(html)) {
     fail("web-tickets.js bağlı değil");
   } else {
     ok("web-tickets.js bağlı");

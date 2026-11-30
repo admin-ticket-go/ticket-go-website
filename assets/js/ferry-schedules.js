@@ -1011,7 +1011,7 @@
       wrap.appendChild(h("p", "sched-price__none", NO_PRICE));
     }
 
-    wrap.appendChild(h("p", "sched-detail__info", "Bu bilgiler yalnızca bilgilendirme amaçlıdır; web sitesi üzerinden satın alma veya rezervasyon yapılmaz."));
+    wrap.appendChild(h("p", "sched-detail__info", "Bu bilgiler bilgilendirme amaçlıdır; web sitesinden satın alma, yalnızca gerekli hukuki belgeler onaylanıp ödeme altyapısı etkinleştirildiğinde yapılabilir."));
     return wrap;
   }
 
