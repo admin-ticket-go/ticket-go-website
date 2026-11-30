@@ -254,7 +254,13 @@
 
   function firstByType(documents, type) {
     for (var i = 0; i < documents.length; i += 1) {
-      if (documents[i] && documents[i].documentType === type && documents[i].approvalStatus === "APPROVED") {
+      if (
+        documents[i] &&
+        documents[i].documentType === type &&
+        documents[i].approvalStatus === "APPROVED" &&
+        documents[i].version &&
+        documents[i].contentHash
+      ) {
         return documents[i];
       }
     }
@@ -279,20 +285,36 @@
 
   function applyDocuments(data) {
     var documents = data && Array.isArray(data.documents) ? data.documents : [];
+    var iysStatus = data && typeof data.iysSyncStatus === "string" ? data.iysSyncStatus.trim().toUpperCase() : "";
+    var iysReady = Boolean(
+      data &&
+        (data.iysReady === true ||
+          iysStatus === "READY" ||
+          iysStatus === "CONFIGURED" ||
+          iysStatus === "ACTIVE" ||
+          iysStatus === "SYNCED")
+    );
+    var approvedMarketing = firstByType(documents, "MARKETING_CONSENT");
     legal.ready = Boolean(data && data.webRegistrationReady === true);
     legal.terms = firstByType(documents, "TERMS_OF_USE");
     legal.kvkk = firstByType(documents, "KVKK_DISCLOSURE");
-    legal.marketing = firstByType(documents, "MARKETING_CONSENT");
+    legal.marketing = iysReady ? approvedMarketing : null;
     docsEl.textContent = "";
     fillDoc(legal.terms, "terms");
     fillDoc(legal.kvkk, "kvkk");
     var marketingLabel = $("reg-marketing-label");
-    if (legal.marketing) {
+    $("reg-marketing").checked = false;
+    if (legal.marketing && iysReady) {
       marketingLabel.hidden = false;
       fillDoc(legal.marketing, "marketing");
     } else {
       marketingLabel.hidden = true;
-      $("reg-marketing").checked = false;
+      if (approvedMarketing && !iysReady) {
+        var iysNote = document.createElement("p");
+        iysNote.className = "login-hint";
+        iysNote.textContent = "İleti Yönetim Sistemi (İYS) hazır olmadığı için ticari elektronik ileti izni aktif edilmemiştir.";
+        docsEl.appendChild(iysNote);
+      }
     }
   }
 

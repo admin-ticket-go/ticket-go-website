@@ -30,7 +30,7 @@
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" href="assets/images/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="assets/images/logo-mark.png" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261130-1" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261130-2" />
   <link rel="stylesheet" href="assets/css/technology-details.css" />
   <link rel="stylesheet" href="assets/css/ferry-cursor.css" />
   <script type="application/ld+json">
@@ -47,7 +47,7 @@
         "telephone": "+90-547-319-50-05",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Gümbet Mah. Mister Hadi Sok. No:2-A1",
+          "streetAddress": "Gümbet Mah. Mister Hadi Sk. A No: 2 A İç Kapı No: 1",
           "addressLocality": "Bodrum",
           "addressRegion": "MUĞLA",
           "addressCountry": "TR"
@@ -293,6 +293,11 @@
               <p class="bk-status" id="bk-status" role="status" aria-live="polite"></p>
             </div>
 
+            <div class="bk-entity-banner" role="note">
+              <strong>Yetkili Seyahat Acentası ve Bilet Satıcısı:</strong> Turbudur Turizm Seyehat Ticaret Limited Şirketi (TÜRSAB A Grubu Belge No: 7057) ·
+              <strong>Teknoloji Sağlayıcısı:</strong> TicketGo Teknoloji A.Ş.
+            </div>
+
             <ol class="bk-stepper" id="bk-stepper" aria-label="Satın alma adımları">
               <li class="bk-step is-active" data-step="1" aria-current="step"><span class="bk-step__num">1</span><span class="bk-step__lbl">Sefer Seçimi</span></li>
               <li class="bk-step" data-step="2"><span class="bk-step__num">2</span><span class="bk-step__lbl">Yolcu Bilgileri</span></li>
@@ -318,6 +323,7 @@
                   <span>Gidiş-Açık Dönüş</span>
                 </label>
               </div>
+              <p class="bk-cart-note-muted" id="bk-trip-note" hidden></p>
 
               <div class="bk-search__grid">
                 <div class="field">
@@ -429,6 +435,7 @@
                 <button type="button" class="btn btn-ghost" id="bk-campaign-apply">Uygula</button>
               </div>
               <p class="bk-summary__disclaimer" id="bk-quote-note">Gösterilen ön tutar sefer listesinden alınmıştır. Sunucu fiyat teklifi doğrulandığında güncel satış tutarı gösterilir; fiyat teklifi kesin rezervasyon, koltuk garantisi veya bilet değildir.</p>
+              <p class="bk-tax-note" id="bk-summary-tax-note" hidden></p>
               <div class="bk-summary__actions">
                 <button type="button" class="btn btn-primary" id="bk-continue-btn">Yolcu Bilgilerine Geç</button>
                 <button type="button" class="btn btn-ghost" id="bk-reverify-btn">Fiyatı Yeniden Doğrula</button>
@@ -447,6 +454,11 @@
 
               <p class="reg-alert" id="bk-pax-alert" role="alert" hidden></p>
               <p class="profile-success" id="bk-pax-ok" role="status" hidden></p>
+              <!-- TG_BOOKING_PAX_LEGAL_START -->
+              <p class="bk-cart-note-muted">
+                KVKK 2025/2120 sayılı ilke kararı uyarınca web satın alma akışında kimlik veya pasaport fotoğrafı yüklenmez; yolcu bilgileri tarayıcı deposuna yazılmaz.
+              </p>
+              <!-- TG_BOOKING_PAX_LEGAL_END -->
 
               <div class="bk-pax-layout">
                 <form class="bk-pax-forms" id="bk-pax-form" novalidate autocomplete="off">
@@ -522,7 +534,18 @@
 
                   <section class="bk-cart-card" aria-labelledby="bk-cart-legal-title">
                     <h5 id="bk-cart-legal-title">Hukuki Bilgilendirme ve Satın Alma Onayları</h5>
+                    <div class="bk-entity-banner" role="note">
+                      <strong>Bilet Satışı ve Tahsilat:</strong> Turbudur Turizm Seyehat Ticaret Limited Şirketi (TÜRSAB Belge No: 7057) ·
+                      <strong>Dijital Platform Sağlayıcısı:</strong> TicketGo Teknoloji A.Ş.
+                    </div>
                     <p class="bk-cart-note-muted" id="bk-cart-legal-status">Onaylı hukuki belge durumu kontrol ediliyor…</p>
+                    <div class="bk-carrier-rules-box" id="bk-cart-carrier-rules"></div>
+                    <!-- TG_BOOKING_LEGAL_LINKS_START -->
+                    <div class="bk-legal-links">
+                      <span><a href="/gizlilik-politikasi" target="_blank" rel="noopener noreferrer">Gizlilik Politikası</a></span>
+                      <span><a href="/hesap-silme" target="_blank" rel="noopener noreferrer">Hesap Silme</a></span>
+                    </div>
+                    <!-- TG_BOOKING_LEGAL_LINKS_END -->
                     <div class="bk-legal-viewer" id="bk-legal-docs-viewer" hidden></div>
                     <div class="bk-cart-legal-list">
                       <label class="bk-cart-legal-row" for="bk-legal-preinfo">
@@ -577,7 +600,11 @@
                     <span class="bk-quote-badge" id="bk-pay-state-badge">Hazırlanıyor</span>
                   </div>
                   <p class="bk-pay-status-msg" id="bk-pay-status-msg" role="status">Ödeme işleminiz hazırlanıyor.</p>
-                  <p class="bk-cart-note-muted" id="bk-pay-security-note">Kart bilgileriniz Ticket-Go tarafından toplanmaz ve saklanmaz; ödeme işlemi iyzico güvenli ödeme sayfası üzerinden yürütülür.</p>
+                  <p class="bk-cart-note-muted" id="bk-pay-security-note">Kart bilgileriniz Ticket-Go tarafından toplanmaz ve saklanmaz; ödeme işlemi Turbudur Turizm (TÜRSAB 7057) üye işyeri adına iyzico barındırılan güvenli ödeme sayfası üzerinden yürütülür.</p>
+                  <div class="bk-support-box">
+                    <strong>Bilet Satış, İptal ve İade Muhatabı:</strong> Turbudur Turizm Seyehat Ticaret Limited Şirketi (TÜRSAB 7057) ·
+                    info@turbudur.com.tr · +90 546 164 16 05
+                  </div>
                   <div class="bk-pay-actions">
                     <a class="btn btn-primary" id="bk-pay-open-hosted" href="#" hidden>Güvenli Ödeme Sayfasına Git</a>
                     <button type="button" class="btn btn-ghost" id="bk-pay-refresh-status">Ödeme Sonucunu Kontrol Et</button>
@@ -626,6 +653,10 @@
                     <p class="tk-qr-msg" id="bk-tk-qr-msg" role="status">QR kodunuz yükleniyor…</p>
                   </div>
                   <p class="bk-cart-note-muted" id="bk-tk-pdf-status" role="status"></p>
+                  <div class="bk-support-box">
+                    <strong>İptal ve İade Desteği:</strong> Web kanalında otomatik online iade işlemi bulunmamaktadır; değişiklik ve iade talepleri için yetkili satıcı
+                    <strong>Turbudur Turizm</strong> (TÜRSAB 7057 · <a href="mailto:info@turbudur.com.tr">info@turbudur.com.tr</a> · <a href="tel:+905461641605">+90 546 164 16 05</a>) ile iletişime geçiniz.
+                  </div>
                   <div class="bk-tk-actions">
                     <button type="button" class="btn btn-primary" id="bk-tk-view-btn">Biletimi Görüntüle</button>
                     <button type="button" class="btn btn-ghost" id="bk-tk-pdf-btn">PDF İndir</button>
@@ -754,6 +785,11 @@
                       <button type="button" class="btn btn-ghost" id="tk-det-pdf-download">PDF İndir</button>
                     </div>
                   </div>
+
+                  <div class="bk-support-box">
+                    <strong>İptal, Değişiklik ve İade Desteği:</strong> Satın alınmış biletler için web üzerinden otomatik çevrimiçi iade işlemi bulunmamaktadır. Bilet iptal/değişiklik talepleriniz için yetkili acenta
+                    <strong>Turbudur Turizm</strong> (TÜRSAB 7057 · <a href="mailto:info@turbudur.com.tr">info@turbudur.com.tr</a> · <a href="tel:+905461641605">+90 546 164 16 05</a>) ile iletişime geçiniz.
+                  </div>
                 </aside>
               </div>
             </div>
@@ -847,12 +883,12 @@
 
           <h4>İletişim Bilgileri</h4>
           <ul>
-            <li><strong>Şirket Ünvanı:</strong> TicketGo Teknoloji A.Ş.</li>
-            <li><strong>Adres:</strong> Gümbet Mah. Mister Hadi Sok. No:2-A1 Bodrum/MUĞLA</li>
+            <li><strong>Şirket Unvanı:</strong> TicketGo Teknoloji A.Ş.</li>
+            <li><strong>Adres:</strong> Gümbet Mah. Mister Hadi Sk. A No: 2 A İç Kapı No: 1 Bodrum / MUĞLA</li>
             <li><strong>Vergi dairesi:</strong> Bodrum</li>
             <li><strong>Vergi numarası:</strong> 8430931108</li>
             <li><strong>MERSİS numarası:</strong> 0843093110800001</li>
-            <li><strong>Ticaret sicil numarası:</strong> 22749</li>
+            <li><strong>Ticaret sicil numarası:</strong> 022749</li>
             <li><strong>Telefon:</strong> <a href="tel:+905473195005">0547 319 50 05</a></li>
             <li><strong>Web Sitesi:</strong> <a href="https://www.ticket-go.net/" rel="noopener noreferrer">https://www.ticket-go.net/</a></li>
             <li><strong>Destek e-posta:</strong> <a href="mailto:destek@ticket-go.net">destek@ticket-go.net</a></li>
@@ -1058,7 +1094,7 @@
           </p>
           <ul>
             <li><strong>Veri Sorumlusu:</strong> TicketGo Teknoloji A.Ş.</li>
-            <li><strong>Adres:</strong> Gümbet Mah. Mister Hadi Sok. No:2-A1 Bodrum/MUĞLA</li>
+            <li><strong>Adres:</strong> Gümbet Mah. Mister Hadi Sk. A No: 2 A İç Kapı No: 1 Bodrum / MUĞLA</li>
             <li><strong>Telefon:</strong> <a href="tel:+905473195005">0547 319 50 05</a></li>
             <li><strong>E-posta:</strong> <a href="mailto:kvkk@ticket-go.net">kvkk@ticket-go.net</a></li>
           </ul>
@@ -1099,11 +1135,11 @@
           <p>KVKK uyarınca veri sorumlusu:</p>
           <ul>
             <li><strong>Unvan:</strong> TicketGo Teknoloji A.Ş.</li>
-            <li><strong>Adres:</strong> Gümbet Mah. Mister Hadi Sok. No:2-A1 Bodrum/MUĞLA</li>
+            <li><strong>Adres:</strong> Gümbet Mah. Mister Hadi Sk. A No: 2 A İç Kapı No: 1 Bodrum / MUĞLA</li>
             <li><strong>Vergi dairesi:</strong> Bodrum</li>
             <li><strong>Vergi numarası:</strong> 8430931108</li>
             <li><strong>MERSİS numarası:</strong> 0843093110800001</li>
-            <li><strong>Ticaret sicil numarası:</strong> 22749</li>
+            <li><strong>Ticaret sicil numarası:</strong> 022749</li>
             <li><strong>Destek:</strong> <a href="mailto:destek@ticket-go.net">destek@ticket-go.net</a></li>
             <li>
               <strong>Resmi başvuru:</strong>
@@ -1210,19 +1246,19 @@
         <article class="info-panel" id="iletisim" data-title="İletişim" hidden>
           <div class="contact-grid">
             <article class="contact-card">
-              <h3>Şirket</h3>
+              <h3>Teknoloji Sağlayıcısı</h3>
               <p>TicketGo Teknoloji A.Ş.</p>
             </article>
             <article class="contact-card">
               <h3>Adres</h3>
-              <p>Gümbet Mah. Mister Hadi Sok. No:2-A1 Bodrum/MUĞLA</p>
+              <p>Gümbet Mah. Mister Hadi Sk. A No: 2 A İç Kapı No: 1 Bodrum / MUĞLA</p>
             </article>
             <article class="contact-card">
-              <h3>Telefon</h3>
+              <h3>Platform Destek Telefonu</h3>
               <p><a href="tel:+905473195005">0547 319 50 05</a></p>
             </article>
             <article class="contact-card">
-              <h3>E-posta</h3>
+              <h3>Platform E-posta</h3>
               <p>
                 <a href="mailto:info@ticket-go.net">info@ticket-go.net</a><br />
                 <a href="mailto:destek@ticket-go.net">destek@ticket-go.net</a>
@@ -1233,8 +1269,13 @@
               <p><a href="mailto:kvkk@ticket-go.net">kvkk@ticket-go.net</a></p>
             </article>
             <article class="contact-card">
-              <h3>Çalışma Saatleri</h3>
-              <p>Pazartesi–Cuma, 09:00–18:00<br />Cumartesi, 09:00–12:00</p>
+              <h3>Yetkili Acenta &amp; Bilet Satışı</h3>
+              <p>
+                Turbudur Turizm Seyehat Ticaret Limited Şirketi<br />
+                TÜRSAB A Grubu Belge No: 7057<br />
+                <a href="mailto:info@turbudur.com.tr">info@turbudur.com.tr</a> ·
+                <a href="tel:+905461641605">+90 546 164 16 05</a>
+              </p>
             </article>
           </div>
         </article>
@@ -1774,6 +1815,7 @@
       <div class="footer-brand-block">
         <img class="footer-logo" src="assets/images/logo.png" alt="Ticket-Go" width="120" height="88" loading="lazy" decoding="async" />
         <p id="footer-blurb">Ticket-Go; deniz ulaşımı ve feribot biletleme alanında teknoloji altyapısı sunan kurumsal bir platformdur.</p>
+        <p class="footer-role-note"><strong>Teknoloji Sağlayıcısı:</strong> TicketGo Teknoloji A.Ş. · <strong>Yetkili Acenta ve Bilet Satıcısı:</strong> Turbudur Turizm Seyehat Ticaret Limited Şirketi (TÜRSAB Belge No: 7057)</p>
         <p class="footer-copy">© <span id="footer-year">2026</span> TicketGo. Tüm hakları saklıdır.</p>
       </div>
       <nav class="footer-col" aria-label="Keşfet">
@@ -1784,11 +1826,17 @@
       </nav>
       <nav class="footer-col" aria-label="Yasal">
         <h3>Yasal</h3>
-        <a href="/gizlilik-politikasi">Gizlilik Politikası</a>
+        <!-- TG_FOOTER_LEGAL_START -->
         <span aria-disabled="true" title="Hukuki onay bekleniyor">Kullanım Koşulları (Yakında)</span>
+        <a href="/gizlilik-politikasi">Gizlilik Politikası</a>
+        <button type="button" class="footer-link-btn" data-panel="kvkk">KVKK Aydınlatma Metni</button>
+        <span aria-disabled="true" title="Hukuki onay bekleniyor">Çerez Politikası (Yakında)</span>
         <span aria-disabled="true" title="Hukuki onay bekleniyor">Mesafeli Satış / Bilet Koşulları (Yakında)</span>
+        <span aria-disabled="true" title="Hukuki onay bekleniyor">İptal ve İade (Yakında)</span>
+        <span aria-disabled="true" title="Hukuki onay bekleniyor">Ödeme Güvenliği (Yakında)</span>
         <a href="/hesap-silme">Hesap Silme</a>
-        <button type="button" class="footer-link-btn" data-panel="kvkk">KVKK Aydınlatma</button>
+        <span aria-disabled="true" title="Hukuki onay bekleniyor">KVKK Başvuru (Yakında)</span>
+        <!-- TG_FOOTER_LEGAL_END -->
       </nav>
       <div class="footer-col">
         <h3>Kurumsal</h3>
@@ -2276,6 +2324,7 @@
           <p class="settings-sec__lead">Yürürlükteki gizlilik, KVKK, kullanım koşulları ve hesap silme politikalarına aşağıdan erişebilirsiniz.</p>
 
           <ul class="settings-links" id="settings-legal-links">
+            <!-- TG_SETTINGS_LEGAL_LINKS_START -->
             <li>
               <a class="settings-link" href="/gizlilik-politikasi" target="_blank" rel="noopener noreferrer">
                 <span>Gizlilik Politikası</span>
@@ -2294,6 +2343,7 @@
                 <span class="settings-link__meta">Sayfayı aç ↗</span>
               </a>
             </li>
+            <!-- TG_SETTINGS_LEGAL_LINKS_END -->
           </ul>
 
           <div class="settings-docs-wrap">
@@ -2596,16 +2646,16 @@
 
   <script src="assets/js/site-content.js" defer></script>
   <script src="assets/js/destination-images.js" defer></script>
-  <script src="assets/js/ferry-schedules.js?v=20261130-1" defer></script>
+  <script src="assets/js/ferry-schedules.js?v=20261130-2" defer></script>
   <script src="assets/js/technology-details.js" defer></script>
-  <script src="assets/js/app.js?v=20261130-1" defer></script>
+  <script src="assets/js/app.js?v=20261130-2" defer></script>
   <script src="assets/js/ferry-cursor.js" defer></script>
   <script src="assets/js/web-register.js" defer></script>
-  <script src="assets/js/web-auth.js?v=20261130-1" defer></script>
+  <script src="assets/js/web-auth.js?v=20261130-2" defer></script>
   <script src="assets/js/web-password-reset.js" defer></script>
   <script src="assets/js/web-profile.js" defer></script>
   <script src="assets/js/web-settings.js" defer></script>
-  <script src="assets/js/web-tickets.js?v=20261130-1" defer></script>
-  <script src="assets/js/web-booking.js" defer></script>
+  <script src="assets/js/web-tickets.js?v=20261130-2" defer></script>
+  <script src="assets/js/web-booking.js?v=20261130-2" defer></script>
 </body>
 </html>

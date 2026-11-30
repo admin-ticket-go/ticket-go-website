@@ -890,6 +890,7 @@ p:last-child { margin-bottom: 0; }
 .footer-col + .footer-col { padding-left: 1.5rem; border-left: 1px solid rgba(212, 183, 126, 0.55); }
 .footer-logo { width: auto; height: 84px; max-width: 150px; aspect-ratio: 1; object-fit: contain; margin-bottom: 0.85rem; filter: none; }
 .footer-brand-block p { margin: 0 0 0.65rem; color: var(--muted); }
+.footer-role-note { font-size: 0.86rem; line-height: 1.5; color: var(--muted); }
 .footer-copy { font-weight: 600; color: var(--anthracite) !important; }
 .footer-col { display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; }
 .footer-col h3 {
@@ -902,6 +903,9 @@ p:last-child { margin-bottom: 0; }
   transition: color 0.2s;
 }
 .footer-col a:hover, .footer-link-btn:hover { color: #0f766e; }
+.footer-col span[aria-disabled="true"] {
+  color: var(--muted); font-size: 0.92rem; font-weight: 500; cursor: default;
+}
 
 /* Info modal */
 .info-shell {
@@ -993,6 +997,7 @@ p:last-child { margin-bottom: 0; }
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
   padding: 1.75rem 1.5rem 2rem;
+  overflow-wrap: anywhere;
 }
 .legal-document-header { margin-bottom: 1.5rem; }
 .legal-document h1 {
@@ -1018,10 +1023,72 @@ p:last-child { margin-bottom: 0; }
 .legal-panel-note a { color: var(--navy-900); }
 .legal-actions { margin: 1.15rem 0 0.35rem; }
 .legal-actions .btn { min-width: min(100%, 20rem); }
+.legal-status-box {
+  margin: 0.9rem 0 0;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid rgba(199, 166, 106, 0.48);
+  background: #fff8e8;
+  color: var(--anthracite);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.legal-status-box.is-published {
+  border-color: rgba(13, 148, 136, 0.35);
+  background: #ddf7f4;
+}
+.legal-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.25rem;
+  margin: 0.85rem 0 0;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.legal-meta-grid div { min-width: 0; overflow-wrap: anywhere; }
+.legal-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0.75rem 0 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  -webkit-overflow-scrolling: touch;
+}
+.legal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: left;
+  background: var(--white);
+}
+.legal-table th,
+.legal-table td {
+  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.legal-table th {
+  background: var(--surface-alt);
+  color: var(--anthracite);
+  font-weight: 700;
+}
+.legal-table tr:last-child td { border-bottom: 0; }
+.legal-doc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
 
 @media (max-width: 768px) {
   .legal-page-main { padding-top: calc(var(--header-h) + 1rem); padding-bottom: 2.5rem; }
   .legal-document { padding: 1.25rem 1rem 1.5rem; border-radius: var(--radius); }
+  .legal-meta-grid { grid-template-columns: 1fr; }
 }
 
 .info-panel .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 0.5rem; }
@@ -2890,6 +2957,56 @@ body.tg-modal-open { overflow: hidden; }
   font-size: 0.82rem;
   color: #5b6b76;
   line-height: 1.45;
+}
+.bk-entity-banner {
+  margin: 0.75rem 0 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  background: #f0faff;
+  border: 1px solid #ccebf5;
+  color: #374151;
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+.bk-support-box {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  background: #fff8e8;
+  border: 1px solid rgba(212, 183, 126, 0.75);
+  color: #374151;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+.bk-carrier-rules-box {
+  margin: 0.5rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  background: #f0faff;
+  border: 1px solid #ccebf5;
+  color: #374151;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+.bk-carrier-rules-box p { margin: 0.25rem 0 0; }
+.bk-carrier-rules-box p:first-child { margin-top: 0; }
+.bk-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.85rem;
+  margin-top: 0.45rem;
+  font-size: 0.82rem;
+}
+.bk-legal-links a {
+  color: #0f766e;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.bk-tax-note {
+  font-size: 0.78rem;
+  color: #4b5563;
+  font-weight: 500;
 }
 .bk-cart-legal-list {
   display: grid;

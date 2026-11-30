@@ -909,9 +909,14 @@
     renderPrices(prices, v, mode);
     priceBox.appendChild(prices);
     var rtNote = h("p", "sched-pricing__note");
-    rtNote.hidden = !(mode === "roundTrip" && v.types.roundTripUnverified);
-    rtNote.textContent =
-      "Gidiş-dönüş tutarlarının kapsamı henüz doğrulanmamıştır; yalnızca bilgi amaçlı gösterilir.";
+    if (mode === "openReturn") {
+      rtNote.hidden = false;
+      rtNote.textContent = "Açık dönüş seçeneğinin web biletleme desteği ve fiyatı sunucu tarafından doğrulanmadıkça yalnızca bilgi amaçlıdır.";
+    } else {
+      rtNote.hidden = !(mode === "roundTrip" && v.types.roundTripUnverified);
+      rtNote.textContent =
+        "Gidiş-dönüş tutarlarının kapsamı henüz doğrulanmamıştır; yalnızca bilgi amaçlı gösterilir.";
+    }
     priceBox.appendChild(rtNote);
     if (v.priceUpdatedAt) {
       priceBox.appendChild(
@@ -1041,7 +1046,16 @@
       });
       renderPrices(card.querySelector(".sched-prices"), voyage, mode);
       var note = card.querySelector(".sched-pricing > .sched-pricing__note");
-      if (note) note.hidden = !(mode === "roundTrip" && voyage.types.roundTripUnverified);
+      if (note) {
+        if (mode === "openReturn") {
+          note.hidden = false;
+          note.textContent = "Açık dönüş seçeneğinin web biletleme desteği ve fiyatı sunucu tarafından doğrulanmadıkça yalnızca bilgi amaçlıdır.";
+        } else {
+          note.hidden = !(mode === "roundTrip" && voyage.types.roundTripUnverified);
+          note.textContent =
+            "Gidiş-dönüş tutarlarının kapsamı henüz doğrulanmamıştır; yalnızca bilgi amaçlı gösterilir.";
+        }
+      }
     } else if (toggle) {
       var panel = document.getElementById(toggle.getAttribute("aria-controls"));
       var open = toggle.getAttribute("aria-expanded") !== "true";

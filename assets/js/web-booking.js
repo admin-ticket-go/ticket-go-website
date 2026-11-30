@@ -10,7 +10,7 @@
   var QUOTE_ENDPOINT = "/api/v1/web/tickets/quote";
   var CHECKOUT_ENDPOINT = "/api/v1/web/tickets/checkout";
   var PROFILE_ENDPOINT = "/api/v1/web/profile";
-  var LEGAL_DOCS_ENDPOINT = "/api/v1/web/auth/legal/documents";
+  var LEGAL_DOCS_ENDPOINT = "/api/v1/web/auth/legal/documents?locale=tr";
   var PAY_POLL_DELAYS_MS = [2000, 3000, 5000, 8000, 10000, 10000, 10000, 10000, 10000, 10000];
   var PLACEHOLDER_BILLING = { "-": 1, "--": 1, ".": 1, "n/a": 1, "na": 1, "none": 1, "null": 1, "undefined": 1, "yok": 1, "bilinmiyor": 1, "unknown": 1, "test": 1, "test address": 1, "ticket-go": 1, "ticketgo": 1 };
   var MAX_PASSENGERS = 20;
@@ -1878,8 +1878,10 @@
     }
 
     var taxAmt = numVal(pricing.taxAmount !== undefined ? pricing.taxAmount : q.taxAmount);
-    if (taxAmt && taxAmt > 0) {
+    if (taxAmt !== null && taxAmt > 0) {
       appendPriceRow(ui.cartFares, "Vergi ve Ücretler", formatMoney(taxAmt, curr), false);
+    } else {
+      appendPriceRow(ui.cartFares, "Vergi ve Liman Ücretleri", "Ayrıştırılmadı (toplama dahil)", false);
     }
 
     var grand = numVal(pricing.grandTotal !== undefined ? pricing.grandTotal : q.grandTotal);
@@ -1902,10 +1904,40 @@
     }
   }
 
+  function renderCartCarrierRules() {
+    if (!ui || !ui.cartCarrierRules) return;
+    clear(ui.cartCarrierRules);
+    var q = state.serverQuote || {};
+    var out = state.selectedOutbound || {};
+    var company = (q.outboundTrip && q.outboundTrip.companyName) || out.company || "Seçilen feribot firması";
+    var rawRules =
+      q.cancellationPolicy ||
+      q.refundPolicy ||
+      q.fareRules ||
+      q.carrierRules ||
+      (q.outboundTrip && q.outboundTrip.cancellationPolicy) ||
+      "";
+    var heading = el("strong", null, company + " — İptal, Değişiklik ve İade Koşulları: ");
+    ui.cartCarrierRules.appendChild(heading);
+    if (typeof rawRules === "string" && rawRules.trim()) {
+      ui.cartCarrierRules.appendChild(document.createTextNode(rawRules.trim()));
+      return;
+    }
+    ui.cartCarrierRules.appendChild(
+      document.createTextNode(
+        "Taşıyıcı beslemesinde sefere özel otomatik iade kural tablosu ayrıştırılmamıştır. " +
+          "Mesafeli Sözleşmeler Yönetmeliği m. 2/2-(h) uyarınca deniz yoluyla yolcu taşıma biletlerinde " +
+          "14 günlük cayma hakkı uygulanmaz; iptal ve değişiklik talepleri taşıyıcı tarifesi ve yetkili acenta " +
+          "Turbudur Turizm (TÜRSAB 7057 · info@turbudur.com.tr · +90 546 164 16 05) onayına tabidir."
+      )
+    );
+  }
+
   function renderCartView() {
     renderCartVoyage();
     renderCartPassengers();
     renderCartContact();
+    renderCartCarrierRules();
     renderCartPricing();
   }
 
@@ -2440,7 +2472,7 @@
         state.payInFlight = false;
         if (ui && ui.payCancelBtn) ui.payCancelBtn.disabled = false;
         if (res && res.ok && res.data) {
-          state.activeCheckout = Object.assign({}, state.activeCheckout, { outcome: "CANCELLED", state: "CANCELLED" });
+          state.activeCheckout = Object.assign({}, state.activeCheckout, { outcome: "CANCELLED", lifecycleStatus: "CANCELLED", state: "CANCELLED" });
           state.checkoutIdempotencyKey = "";
           renderPaymentView();
           pollCheckoutStatus(false);
@@ -2588,9 +2620,9 @@
           renderCartPricing();
           state.payPollAttempt = 0;
           setBookingStep(4);
-          renderPaymentView();
           setAlert(ui.payAlert, "");
           setAlert(ui.payOk, "");
+          renderPaymentView();
           if (d.manualReview || d.reconciliation) {
             setAlert(ui.payAlert, "Ödeme durumunuz doğrulanıyor. Lütfen yeni ödeme başlatmayınız.");
           }
@@ -3120,6 +3152,20 @@
         tRow.appendChild(el("span", "bk-price-row__lbl", "Vergi ve Ücretler"));
         tRow.appendChild(el("strong", "bk-price-row__val", formatMoney(taxVal, cur)));
         table.appendChild(tRow);
+        if (ui.summaryTaxNote) {
+          ui.summaryTaxNote.textContent = "";
+          ui.summaryTaxNote.hidden = true;
+        }
+      } else {
+        var tUnknownRow = el("div", "bk-price-row");
+        tUnknownRow.appendChild(el("span", "bk-price-row__lbl", "Vergi ve Liman Ücretleri"));
+        tUnknownRow.appendChild(el("strong", "bk-price-row__val", "Ayrıştırılmadı (toplama dahil)"));
+        table.appendChild(tUnknownRow);
+        if (ui.summaryTaxNote) {
+          ui.summaryTaxNote.textContent =
+            "Taşıyıcı beslemesi vergi/liman kalemlerini ayrı satırda iletmemektedir; belirsiz vergi tutarı sıfır olarak varsayılmaz.";
+          ui.summaryTaxNote.hidden = false;
+        }
       }
 
       var grandStr = p.grandTotalStr || p.grandTotal || q.grandTotalStr || q.grandTotal;
@@ -3170,6 +3216,10 @@
       ui.quoteBadge.textContent = isAuthed() ? "Sunucu Doğrulaması Gerekli" : "Ön Fiyat · Giriş ile Doğrula";
       ui.quoteBadge.className = "bk-quote-badge";
       ui.quoteExpiry.hidden = true;
+      if (ui.summaryTaxNote) {
+        ui.summaryTaxNote.textContent = "";
+        ui.summaryTaxNote.hidden = true;
+      }
       ui.quoteNote.textContent =
         "Gösterilen ön tutar sefer listesinden alınmıştır. Sunucu fiyat teklifi doğrulandığında nihai teklif tutarı gösterilir; fiyat teklifi kesin rezervasyon, koltuk garantisi veya bilet değildir.";
       ui.continueBtn.disabled = isAuthed() ? true : !prelim.complete;
@@ -3355,6 +3405,20 @@
       r.checked = active;
       if (r.parentElement) r.parentElement.classList.toggle("is-active", active);
     });
+    if (ui.tripNote) {
+      if (state.tripType === "open_return") {
+        ui.tripNote.textContent =
+          "Bilgi: Gidiş-Açık Dönüş ürününün web üzerinden biletlenebilirliği sunucu fiyat teklifi aşamasında doğrulanır; desteklenmeyen seferlerde satışa devam edilmez.";
+        ui.tripNote.hidden = false;
+      } else if (state.tripType === "round_trip") {
+        ui.tripNote.textContent =
+          "Bilgi: Gidiş-Dönüş kombinasyonunun web bilet desteği sunucu fiyat doğrulamasında kontrol edilir.";
+        ui.tripNote.hidden = false;
+      } else {
+        ui.tripNote.textContent = "";
+        ui.tripNote.hidden = true;
+      }
+    }
     var isRound = state.tripType === "round_trip";
     ui.returnWrap.hidden = !isRound;
     ui.returnDate.required = isRound;
@@ -3438,6 +3502,7 @@
       status: document.getElementById("bk-status"),
       alert: document.getElementById("bk-alert"),
       searchForm: document.getElementById("bk-search-form"),
+      tripNote: document.getElementById("bk-trip-note"),
       typeRadios: Array.prototype.slice.call(document.querySelectorAll("input[name='bk-trip-type']")),
       from: document.getElementById("bk-from"),
       to: document.getElementById("bk-to"),
@@ -3480,6 +3545,7 @@
       campaignInput: document.getElementById("bk-campaign-code"),
       campaignApply: document.getElementById("bk-campaign-apply"),
       quoteNote: document.getElementById("bk-quote-note"),
+      summaryTaxNote: document.getElementById("bk-summary-tax-note"),
       continueBtn: document.getElementById("bk-continue-btn"),
       reverifyBtn: document.getElementById("bk-reverify-btn"),
       nextNote: document.getElementById("bk-next-note"),
@@ -3511,6 +3577,7 @@
       billCity: document.getElementById("bk-bill-city"),
       billCountry: document.getElementById("bk-bill-country"),
       cartLegalStatus: document.getElementById("bk-cart-legal-status"),
+      cartCarrierRules: document.getElementById("bk-cart-carrier-rules"),
       legalDocsViewer: document.getElementById("bk-legal-docs-viewer"),
       legalPreinfo: document.getElementById("bk-legal-preinfo"),
       legalCarrier: document.getElementById("bk-legal-carrier"),

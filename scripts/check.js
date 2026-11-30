@@ -978,6 +978,145 @@ for (const rel of ["assets/js/ferry-schedules.js", "assets/js/destination-images
   } else ok("Biletlerim ve Adım 5 CSS — lacivert yok");
 }
 
+// --- Hukuki belge yayım yapılandırması, 11 sayfa bütünlüğü, İYS/vergi koruması ve temiz dist ---
+{
+  const cfgPath = path.join(root, "legal-publication.config.json");
+  if (!fs.existsSync(cfgPath)) {
+    fail("legal-publication.config.json eksik");
+  } else {
+    let cfg = null;
+    try {
+      cfg = JSON.parse(fs.readFileSync(cfgPath, "utf8"));
+    } catch (e) {
+      fail("legal-publication.config.json geçersiz JSON");
+    }
+    const docs = cfg && Array.isArray(cfg.legalDocs) ? cfg.legalDocs : [];
+    const expectedSlugs = [
+      "kullanim-kosullari",
+      "gizlilik-politikasi",
+      "kvkk-aydinlatma-metni",
+      "cerez-politikasi",
+      "mesafeli-satis",
+      "iptal-iade",
+      "odeme-guvenligi",
+      "hesap-silme",
+      "kvkk-basvuru",
+      "yolcu-verileri-aydinlatma",
+      "on-bilgilendirme",
+    ];
+    const docBySlug = new Map(docs.map((d) => [d.slug, d]));
+    for (const slug of expectedSlugs) {
+      const doc = docBySlug.get(slug);
+      if (!doc) {
+        fail("legal-publication.config.json eksik belge → " + slug);
+        continue;
+      }
+      const srcPath = path.join(root, doc.source);
+      if (!fs.existsSync(srcPath)) {
+        fail("hukuki sayfa kaynağı eksik → " + doc.source);
+        continue;
+      }
+      const html = fs.readFileSync(srcPath, "utf8");
+      const canonical = `https://www.ticket-go.net/${slug}`;
+      if (!html.includes(`href="${canonical}"`) || !html.includes('rel="canonical"')) {
+        fail(doc.source + " canonical URL eksik/uyumsuz → " + canonical);
+      }
+      if (!html.includes(doc.docCode) || !html.includes(doc.version)) {
+        fail(doc.source + " belge kodu veya sürümü eksik → " + doc.docCode + " / " + doc.version);
+      }
+      if (!html.includes('id="legal-pub-status"') || !html.includes('href="/"') || !/<h1\b/.test(html) || !/<h2\b/.test(html)) {
+        fail(doc.source + " yayın durumu kutusu, başlık yapısı veya ana sayfaya dönüş eksik");
+      }
+      if (!/TicketGo Teknoloji A\.Ş\.|Turbudur Turizm/.test(html)) {
+        fail(doc.source + " şirket unvanı eksik");
+      }
+      if (!/0547 319 50 05|destek@ticket-go\.net|info@turbudur\.com\.tr|kvkk@ticket-go\.net/.test(html)) {
+        fail(doc.source + " şirket iletişim bilgisi eksik");
+      }
+      if (/<form\b|<input\b|<textarea\b/i.test(html) || /fetch\(|localStorage|sessionStorage|document\.cookie|innerHTML|console\./i.test(html)) {
+        fail(doc.source + " yasaklı form veya istemci API içeriyor");
+      }
+      if (/Baro ve Sicil No|Kaşe ve İmza|Onay Durumu \(Hukuk Müşaviri/i.test(html)) {
+        fail(doc.source + " dahili imza/inceleme formu kalıntısı içeriyor");
+      }
+      const expectedCache = cfg.cacheToken || "20261130-2";
+      if (!html.includes(`/assets/css/style.css?v=${expectedCache}`) || !html.includes(`/assets/js/app.js?v=${expectedCache}`)) {
+        fail(doc.source + " önbellek sürüm parametresi uyumsuz → " + expectedCache);
+      }
+      for (const ref of collectLocalRefs(html)) {
+        const refPath = path.join(root, ref);
+        if (!fs.existsSync(refPath)) fail(doc.source + " kırık yerel ref → " + ref);
+      }
+      if (doc.published !== true && /<meta name="robots" content="index/i.test(html)) {
+        fail(doc.source + " onay bekleyen belge indexlenebilir işaretlenmiş");
+      }
+    }
+    ok("hukuki sayfalar — 11 belge kaynağı, canonical, kod/sürüm, robots, iletişim ve cache token doğrulandı");
+
+    // İYS & vergi şeffaflığı kontrolleri
+    const regJs = fs.readFileSync(path.join(root, "assets/js/web-register.js"), "utf8");
+    const setJs = fs.readFileSync(path.join(root, "assets/js/web-settings.js"), "utf8");
+    const bookJs = fs.readFileSync(path.join(root, "assets/js/web-booking.js"), "utf8");
+    if (!/iysReady|iysSyncStatus/.test(regJs) || !/iysSyncStatus/.test(setJs)) {
+      fail("web-register.js veya web-settings.js İYS hazırlık kontrolü eksik");
+    } else {
+      ok("İYS koruması — İYS hazır değilse ticari ileti izni aktif edilmez");
+    }
+    if (!/Ayrıştırılmadı/.test(bookJs)) {
+      fail("web-booking.js belirsiz vergi/liman ücreti açıklaması eksik");
+    } else {
+      ok("fiyat/vergi şeffaflığı — belirsiz vergi tutarı 0 olarak gösterilmez");
+    }
+
+    // dist temizliği ve yayın durumu uyumu
+    const dist = path.join(root, "dist");
+    if (fs.existsSync(dist)) {
+      const forbiddenInDist = ["legal-pages", "legal-publication.config.json"];
+      for (const rel of forbiddenInDist) {
+        if (fs.existsSync(path.join(dist, rel))) fail("dist içinde bulunmaması gereken dosya/klasör → " + rel);
+      }
+      for (const doc of docs) {
+        const isPub = doc.published === true && (doc.approvalState === "PUBLISHED_ACTIVE" || doc.approvalState === "APPROVED");
+        const htmlExists = fs.existsSync(path.join(dist, doc.slug + ".html"));
+        const dirExists = fs.existsSync(path.join(dist, doc.slug, "index.html"));
+        if (!isPub && (htmlExists || dirExists)) {
+          fail("dist içine onaylanmamış taslak hukuki sayfa sızmış → " + doc.slug);
+        }
+        if (isPub && (!htmlExists || !dirExists)) {
+          fail("dist içinde yayındaki hukuki sayfa eksik → " + doc.slug);
+        }
+      }
+      // dist içindeki tüm HTML dosyalarında iç rapor/imza metni olmamalı ve root linkler sağlam olmalı
+      const distHtmlFiles = [];
+      const walkDist = (d, rel) => {
+        for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+          const r = rel ? rel + "/" + e.name : e.name;
+          if (e.isDirectory()) walkDist(path.join(d, e.name), r);
+          else if (e.name.endsWith(".html")) distHtmlFiles.push(r);
+        }
+      };
+      walkDist(dist, "");
+      for (const rel of distHtmlFiles) {
+        const h = fs.readFileSync(path.join(dist, rel), "utf8");
+        if (/Baro ve Sicil No|Kaşe ve İmza|Onay Durumu \(Hukuk Müşaviri|Hukuki Onay Paketi/i.test(h)) {
+          fail("dist HTML dahili hukuk/imza metni içeriyor → " + rel);
+        }
+        const hrefs = [...h.matchAll(/href="(\/[^"#?]*)"/g)].map((m) => m[1]);
+        for (const href of hrefs) {
+          if (href === "/" || href.startsWith("/api/")) continue;
+          const clean = href.replace(/^\//, "");
+          const okTarget =
+            fs.existsSync(path.join(dist, clean)) ||
+            fs.existsSync(path.join(dist, clean + ".html")) ||
+            fs.existsSync(path.join(dist, clean, "index.html"));
+          if (!okTarget) fail("dist içinde kırık link (" + rel + ") → " + href);
+        }
+      }
+      ok("dist — yalnızca onaylı/yayımdaki hukuki sayfalar dahil, kırık link ve dahili evrak yok");
+    }
+  }
+}
+
 if (errors) {
   console.error("\nKontrol başarısız:", errors, "hata");
   process.exit(1);

@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="robots" content="index, follow" />
+  <!-- TG_DOC_ROBOTS --><meta name="robots" content="index, follow" /><!-- /TG_DOC_ROBOTS -->
   <title>Ticket-Go Hesap Silme Talebi</title>
   <meta
     name="description"
-    content="Ticket-Go hesap silme talebi: giriş yapmadan destek@ticket-go.net üzerinden hesap silme, doğrulama, silinen veriler ve yasal saklama."
+    content="Ticket-Go hesap silme talebi ve kişisel veri silme politikası: giriş yapmadan destek@ticket-go.net üzerinden talep, self-servis silme ve yasal saklama kayıtları."
   />
   <link rel="canonical" href="https://www.ticket-go.net/hesap-silme" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Ticket-Go Hesap Silme Talebi" />
   <meta
     property="og:description"
-    content="Ticket-Go hesabınızın silinmesini giriş yapmadan destek@ticket-go.net adresinden talep edin."
+    content="Ticket-Go hesabınızın silinmesini giriş yapmadan destek@ticket-go.net adresinden talep edin veya uygulama/web hesap ayarlarından kapatın (TG-HUK-08 · v2026.2)."
   />
   <meta property="og:url" content="https://www.ticket-go.net/hesap-silme" />
-  <meta property="og:image" content="https://www.ticket-go.net/assets/images/slides/slide-1.jpg" />
+  <meta property="og:image" content="https://www.ticket-go.net/assets/images/slides/bodrum-1920.jpg" />
   <meta property="og:locale" content="tr_TR" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Ticket-Go Hesap Silme Talebi" />
@@ -25,11 +25,11 @@
     name="twitter:description"
     content="Ticket-Go hesabınızın silinmesini giriş yapmadan destek@ticket-go.net adresinden talep edin."
   />
-  <meta name="twitter:image" content="https://www.ticket-go.net/assets/images/slides/slide-1.jpg" />
+  <meta name="twitter:image" content="https://www.ticket-go.net/assets/images/slides/bodrum-1920.jpg" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" href="/assets/images/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="/assets/images/logo-mark.png" />
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261130-1" />
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261130-2" />
   <link rel="stylesheet" href="/assets/css/ferry-cursor.css" />
 </head>
 
@@ -58,6 +58,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Ana menü">
         <ul class="nav-list">
           <li><a class="nav-link" href="/">Ana Sayfa</a></li>
+          <li><a class="nav-link" href="/#seferler">Seferler</a></li>
           <li><a class="nav-link" href="/#hakkimizda">Hakkımızda</a></li>
           <li><a class="nav-link" href="/gizlilik-politikasi">Gizlilik Politikası</a></li>
           <li><a class="nav-link is-active" href="/hesap-silme" aria-current="page">Hesap Silme</a></li>
@@ -81,28 +82,44 @@
         <header class="legal-document-header">
           <h1>Ticket-Go Hesap Silme Talebi</h1>
           <p class="legal-intro">
-            Bu sayfa, Ticket-Go hesabınızın silinmesini istemeniz için giriş yapmadan
-            kullanabileceğiniz yoldur. Talebi TicketGo Teknoloji A.Ş. destek ekibi
-            <a href="mailto:destek@ticket-go.net">destek@ticket-go.net</a>
-            adresi üzerinden alır ve takip eder.
+            Bu sayfa; <strong>TicketGo Teknoloji A.Ş.</strong> tarafından sunulan Ticket-Go müşteri
+            hesabınızın nasıl silinebileceğini ve hangi verilerin silindiğini / yasal saklama kapsamında
+            korunduğunu açıklar. Hesabınıza erişemiyorsanız giriş yapmadan
+            <a href="mailto:destek@ticket-go.net">destek@ticket-go.net</a> adresi üzerinden talep
+            oluşturabilirsiniz.
           </p>
-          <p class="legal-meta-inline">
-            <strong>Son güncelleme:</strong> 24.11.2026
-          </p>
+          <div class="legal-meta-grid">
+            <div><strong>Belge Kodu:</strong> TG-HUK-08</div>
+            <div><strong>Belge Sürümü:</strong> v2026.2</div>
+            <div><strong>Son Güncelleme:</strong> 30.11.2026</div>
+            <div><strong>Sorumlu Şirket:</strong> TicketGo Teknoloji A.Ş.</div>
+          </div>
+          <!-- TG_DOC_PUB_STATUS_START -->
+          <div class="legal-status-box is-published" id="legal-pub-status">
+            <strong>Geçerli Yayın Durumu:</strong> Yayımda (Kamuya Açık Hesap Silme ve Veri Silme Politikası — TG-HUK-08)
+          </div>
+          <!-- TG_DOC_PUB_STATUS_END -->
         </header>
 
         <section aria-labelledby="s1">
-          <h2 id="s1">1. Hesap silme talebi oluşturma</h2>
+          <h2 id="s1">1. Hesap Silme Kanalları</h2>
+          <h3>1.1. Giriş Yapmış Kullanıcılar İçin Hesap Ayarları (Self-Servis)</h3>
           <p>
-            Hesap silme talepleri otomatik bir sistemle değil, destek ekibi tarafından
-            manuel olarak işlenir. Süreç şöyledir:
+            Ticket-Go mobil uygulamalarında (Android / iOS) ve web üyeliği aktif olduğunda web sitesindeki
+            <strong>Hesabım &gt; Hesap Ayarları &gt; Hesabımı Sil</strong> ekranından mevcut şifrenizi
+            (veya şifresiz hesaplarda tek kullanımlık doğrulama kodunu) doğrulayarak hesabınızı geri
+            alınamaz biçimde kapatabilirsiniz. Web sitesi ve mobil uygulama aynı müşteri hesabını kullandığından
+            hesap kapatma her iki kanaldaki oturumlarınızı sonlandırır.
+          </p>
+
+          <h3>1.2. Giriş Yapmadan Web Üzerinden Talep Oluşturma (<code>mailto:</code>)</h3>
+          <p>
+            Hesabınıza giriş yapamıyorsanız destek ekibimiz manuel inceleme ile talebinizi alır:
           </p>
           <ol>
-            <li>Aşağıdaki <strong>Hesap Silme Talebi Oluştur</strong> düğmesine tıklayın. Cihazınızdaki e-posta uygulaması, konu satırı dolu bir ileti taslağıyla açılır. İletiyi, Ticket-Go hesabınızda kayıtlı e-posta adresinden <strong>destek@ticket-go.net</strong> adresine gönderin. İletiye adınızı, soyadınızı ve hesapta kayıtlı e-posta adresini veya telefon numarasını yazmanız yeterlidir.</li>
-            <li>Hesap sahipliği, kayıtlı iletişim bilgileriyle eşleştirilerek doğrulanır. Gönderen adres hesapla eşleşmezse, hesapta kayıtlı e-posta veya telefon üzerinden ek teyit istenebilir.</li>
-            <li>Yetkili personel talebi değerlendirir.</li>
-            <li>Mevcut manuel hesap silme işlemi uygulanır. Bu sayfa hesabı kendisi silmez.</li>
-            <li>İşlemin sonucu size aynı yazışma üzerinden bildirilir.</li>
+            <li>Aşağıdaki <strong>Hesap Silme Talebi Oluştur</strong> düğmesine tıklayın. Cihazınızdaki e-posta uygulaması, konu satırı dolu bir ileti taslağıyla açılır. İletiyi Ticket-Go hesabınızda kayıtlı e-posta adresinden <strong>destek@ticket-go.net</strong> adresine gönderin; adınızı, soyadınızı ve hesapta kayıtlı e-posta veya telefonunuzu yazmanız yeterlidir.</li>
+            <li>Hesap sahipliği, kayıtlı iletişim bilgileriyle eşleştirilerek doğrulanır. Gönderen adres hesapla eşleşmezse kayıtlı e-posta veya telefon üzerinden ek teyit istenebilir.</li>
+            <li>Yetkili ekip doğrulamanın ardından hesap kapatma/anonimleştirme işlemini uygular ve sonucu size aynı yazışma üzerinden bildirir.</li>
           </ol>
           <p class="legal-actions">
             <a class="btn btn-accent" href="mailto:destek@ticket-go.net?subject=Ticket-Go%20Hesap%20Silme%20Talebi">Hesap Silme Talebi Oluştur</a>
@@ -115,7 +132,7 @@
         </section>
 
         <section aria-labelledby="s2">
-          <h2 id="s2">2. Hesap sahibinin doğrulanması</h2>
+          <h2 id="s2">2. Hesap Sahibinin Doğrulanması</h2>
           <p>
             Destek ekibi, talebi gönderen kişinin hesap sahibi olduğunu kayıtlı iletişim
             bilgileriyle eşleştirerek doğrular. Gönderen adres hesapla eşleşmezse,
@@ -129,67 +146,84 @@
         </section>
 
         <section aria-labelledby="s3">
-          <h2 id="s3">3. Silinebilecek kişisel veriler</h2>
+          <h2 id="s3">3. Silinen Veriler ve Yasal Saklama Kapsamındaki Kayıtlar</h2>
           <p>
-            Hesap silme, mevzuat gereği saklanması gereken fatura ve işlem kayıtlarının
-            silinmesi değildir. Hesap silme tamamlandığında, hesaba bağlı ve saklama
-            yükümlülüğü bulunmayan kişisel veriler silinebilir, yok edilebilir veya anonim
-            hale getirilebilir. Tüm kayıtların talep anında silindiği iddia edilmez. Bu
-            kapsama özellikle şunlar girer:
+            6698 sayılı KVKK m. 7 ve ilgili Yönetmelik uyarınca hesap silme tamamlandığında profile
+            bağlı veriler silinir veya anonimleştirilir; ancak vergi, ticaret ve taşıma mevzuatı gereği
+            saklanması zorunlu işlem kayıtları yasal süreleri boyunca muhafaza edilir:
           </p>
-          <ul>
-            <li>Hesap profilindeki ad, soyad, e-posta adresi ve telefon numarası</li>
-            <li>Hesap kimliği ve hesaba bağlı oturum bilgileri</li>
-            <li>Yalnızca hesaba bağlı tercihler ve bildirim ayarları</li>
-          </ul>
-          <p>
-            Android uygulamasında ayrıca uygulama içinden hesap silme yolu bulunabilir.
-            Bu sayfa, uygulamaya giriş yapmadan kullanılan web talebidir.
-          </p>
+          <div class="legal-table-wrap">
+            <table class="legal-table">
+              <thead>
+                <tr>
+                  <th>Veri Kategorisi</th>
+                  <th>Hesap Silme Sonucu</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Profil kimlik/iletişim alanları (ad, soyad, e-posta, cep telefonu, bekleyen iletişim, profil TCKN/pasaport alanı, cinsiyet, doğum tarihi, parola özeti)</td>
+                  <td>Temizlenir / anonimleştirilir; hesaba silinme zaman damgası (<code>deletedAt</code>) işlenir.</td>
+                </tr>
+                <tr>
+                  <td>Aktif web/mobil oturumlar, yenileme jetonları ve FCM / APNs anlık bildirim tokenları</td>
+                  <td>Derhal iptal edilir ve silinir.</td>
+                </tr>
+                <tr>
+                  <td>Fatura, ödeme referansı, işlem durumu, tutar ve tarih kayıtları</td>
+                  <td>213 sayılı VUK m. 253 (5 yıl) ve 6102 sayılı TTK m. 82 (10 yıl) gereği saklanır; kart numarası zaten sistemlerimizde tutulmaz.</td>
+                </tr>
+                <tr>
+                  <td>Düzenlenmiş feribot biletleri, PNR ve taşıyıcı manifesto kayıtları</td>
+                  <td>Deniz yolu taşıma zamanaşımı (TTK m. 1270) ile liman/mali denetim ve taşıyıcı/iyzico yükümlülükleri kapsamında korunur.</td>
+                </tr>
+                <tr>
+                  <td>Hesap silme denetim kaydı ve güvenlik erişim logları</td>
+                  <td>KVKK Silme Yönetmeliği m. 7/3 gereği silme denetim kaydı en az 3 yıl; trafik/güvenlik logları 5651 sayılı Kanun kapsamındaki süre boyunca saklanır.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <section aria-labelledby="s4">
-          <h2 id="s4">4. Yasal nedenle saklanabilecek kayıtlar</h2>
+          <h2 id="s4">4. Aktif Bilet veya Devam Eden İade Süreci Varsa</h2>
           <p>
-            Yasal saklama yükümlülüğüne tabi bilet, ödeme ve fatura kayıtları hesap
-            silmeden ayrıdır ve hesap silme talebiyle otomatik olarak silinmez. Bu kayıtlar,
-            yürürlükteki mevzuatın zorunlu kıldığı süre boyunca tutulabilir. Süre, ilgili
-            mevzuata ve işleme amacına göre belirlenir; bu sayfada sabit bir saklama yılı
-            belirtilmez. Kayıtların anında ve tamamen silindiği iddia edilmez.
+            Hesabınızda yaklaşan feribot seferi veya henüz sonuçlanmamış iptal/iade talebi bulunuyorsa,
+            hesabınızı kapatmadan önce bilet PDF/PNR belgelerinizi indirmeniz ve bilet satış/iade
+            muhatabı olan yetkili acenta <strong>Turbudur Turizm Seyehat Ticaret Limited Şirketi</strong>
+            (TÜRSAB Belge No: 7057 · <a href="mailto:info@turbudur.com.tr">info@turbudur.com.tr</a> ·
+            <a href="tel:+905461641605">+90 546 164 16 05</a>) ile sürecinizi tamamlamanız önerilir.
+            Hesap kapatıldıktan sonra aynı hesaba yeniden giriş yapılamaz.
           </p>
-          <ul>
-            <li>Vergi ve ticari defter yükümlülüğü kapsamındaki fatura ve işlem kayıtları</li>
-            <li>Ödeme referansı, işlem durumu, tutar ve tarih gibi mali kayıtlar (kart bilgileri Ticket-Go sistemlerinde saklanmaz)</li>
-            <li>Bir hakkın tesisi, kullanılması veya korunması için gerekli kayıtlar</li>
-            <li>Tamamlanmış bir bilet için feribot işletmecisine veya ödeme kuruluşuna aktarılmış ve onların kendi yükümlülüğünde kalan kayıtlar</li>
-          </ul>
         </section>
 
         <section aria-labelledby="s5">
-          <h2 id="s5">5. Talebin destek üzerinden takibi</h2>
+          <h2 id="s5">5. Talebin Destek Üzerinden Takibi ve Diğer Haklar</h2>
           <p>
-            Gönderdiğiniz ileti
-            <a href="mailto:destek@ticket-go.net">destek@ticket-go.net</a>
-            üzerinden takip edilir. Yanıt ve sonucun durumu aynı yazışma üzerinden iletilir.
-            Bu sayfada talep durumu görünmez.
-          </p>
-          <p>
-            Gönderdiğiniz iletiyi saklayın. Ek sorunuz olursa aynı konuya yanıt yazmanız
-            yeterlidir. Kişisel verilerin işlenmesine ilişkin genel açıklama
-            <a href="/gizlilik-politikasi">Gizlilik Politikası</a>
-            sayfasındadır.
+            Gönderdiğiniz ileti <a href="mailto:destek@ticket-go.net">destek@ticket-go.net</a>
+            üzerinden takip edilir ve yanıt aynı yazışma üzerinden iletilir; bu sayfada talep
+            durumu görünmez. Kurumsal bilgiler, KVKK hakları ve ayrıntılı veri işleme esasları
+            <a href="/gizlilik-politikasi">Gizlilik Politikası</a> sayfasındadır.
           </p>
         </section>
 
         <p class="legal-meta">
-          <strong>Son güncelleme:</strong> 24.11.2026<br />
+          <strong>Belge Kodu / Sürüm:</strong> TG-HUK-08 · v2026.2<br />
+          <strong>Son Güncelleme:</strong> 30.11.2026<br />
+          <strong>Şirket:</strong> TicketGo Teknoloji A.Ş. · Gümbet Mah. Mister Hadi Sk. A No: 2 A İç Kapı No: 1 Bodrum / MUĞLA<br />
           <strong>Kanonik URL:</strong>
           <a href="https://www.ticket-go.net/hesap-silme">https://www.ticket-go.net/hesap-silme</a><br />
-          <strong>Başvuru adresi:</strong>
+          <strong>Başvuru Adresi:</strong>
           <a href="mailto:destek@ticket-go.net">destek@ticket-go.net</a><br />
           <strong>Gizlilik Politikası:</strong>
           <a href="/gizlilik-politikasi">https://www.ticket-go.net/gizlilik-politikasi</a>
         </p>
+
+        <div class="legal-doc-actions">
+          <a class="btn btn-primary" href="/">Ana Sayfaya Dön</a>
+          <a class="btn btn-ghost" href="/gizlilik-politikasi">Gizlilik Politikası</a>
+        </div>
       </article>
     </div>
   </main>
@@ -199,20 +233,24 @@
       <div class="footer-brand-block">
         <img class="footer-logo" src="/assets/images/logo.png" alt="Ticket-Go" width="120" height="88" loading="lazy" decoding="async" />
         <p>Ticket-Go; deniz ulaşımı ve feribot biletleme alanında teknoloji altyapısı sunan kurumsal bir platformdur.</p>
+        <p class="footer-role-note"><strong>Teknoloji Sağlayıcısı:</strong> TicketGo Teknoloji A.Ş. · <strong>Yetkili Acenta ve Bilet Satıcısı:</strong> Turbudur Turizm Seyehat Ticaret Limited Şirketi (TÜRSAB Belge No: 7057)</p>
         <p class="footer-copy">© <span id="footer-year">2026</span> TicketGo. Tüm hakları saklıdır.</p>
       </div>
       <nav class="footer-col" aria-label="Keşfet">
         <h3>Keşfet</h3>
+        <a href="/#seferler">Seferler</a>
         <a href="/#teknoloji">Teknoloji</a>
         <a href="/#mobil-bilet">Ürün</a>
       </nav>
       <nav class="footer-col" aria-label="Yasal">
         <h3>Yasal</h3>
+        <!-- TG_FOOTER_LEGAL_START -->
         <a href="/gizlilik-politikasi">Gizlilik Politikası</a>
         <span aria-disabled="true" title="Hukuki onay bekleniyor">Kullanım Koşulları (Yakında)</span>
         <span aria-disabled="true" title="Hukuki onay bekleniyor">Mesafeli Satış / Bilet Koşulları (Yakında)</span>
         <a href="/hesap-silme" aria-current="page">Hesap Silme</a>
-        <a href="/#kvkk">KVKK Aydınlatma</a>
+        <a href="/#kvkk">KVKK Aydınlatma Metni</a>
+        <!-- TG_FOOTER_LEGAL_END -->
       </nav>
       <div class="footer-col">
         <h3>Kurumsal</h3>
@@ -224,7 +262,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/app.js?v=20261130-1" defer></script>
+  <script src="/assets/js/app.js?v=20261130-2" defer></script>
   <script src="/assets/js/ferry-cursor.js" defer></script>
 </body>
 </html>

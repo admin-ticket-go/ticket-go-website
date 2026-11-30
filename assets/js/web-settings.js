@@ -425,8 +425,16 @@
     return result.message || "İşlem tamamlanamadı. Lütfen tekrar deneyin.";
   }
 
+  function isConsentIysReady(data) {
+    if (!data) return false;
+    if (data.iysReady === true) return true;
+    var s = typeof data.iysSyncStatus === "string" ? data.iysSyncStatus.trim().toUpperCase() : "";
+    return s === "READY" || s === "CONFIGURED" || s === "ACTIVE" || s === "SYNCED";
+  }
+
   function hasActiveMarketingDoc() {
     return Boolean(
+      isConsentIysReady(consentState) &&
       consentState &&
       consentState.marketing &&
       consentState.marketing.activeDocument &&
@@ -488,8 +496,14 @@
       smChannels.hidden = false;
     }
 
+    var iysReady = isConsentIysReady(data);
+    var iysStatusLabel = data && data.iysSyncStatus ? String(data.iysSyncStatus) : "NOT_CONFIGURED";
     if (smReconsentNote) {
-      if (m.reconsentRequired) {
+      if (!iysReady) {
+        smReconsentNote.textContent = "İleti Yönetim Sistemi (İYS) hazır olmadığı için (" + iysStatusLabel +
+          ") yeni ticari elektronik ileti izni aktif edilemez; mevcut izninizi dilediğiniz zaman geri çekebilirsiniz.";
+        smReconsentNote.hidden = false;
+      } else if (m.reconsentRequired) {
         smReconsentNote.textContent = "Önceki belge sürümü (v" + String(m.latestDocumentVersion || "-") +
           ") onaylanmıştır. Güncel belgeyi inceleyip yeniden onaylamanız gerekir; önceki onay güncel belge onayı sayılmaz.";
         smReconsentNote.hidden = false;
@@ -508,12 +522,13 @@
         : "Her Zaman Aktif";
     }
 
-    var canGrant = Boolean(m.activeDocument && m.activeDocument.version && m.activeDocument.contentHash);
-    var showGrant = statusCode !== "GRANTED" || !m.effective || Boolean(m.reconsentRequired);
+    var canGrant = Boolean(iysReady && m.activeDocument && m.activeDocument.version && m.activeDocument.contentHash);
+    var showGrant = canGrant && (statusCode !== "GRANTED" || !m.effective || Boolean(m.reconsentRequired));
     if (smGrantOpenBtn) {
       smGrantOpenBtn.hidden = !showGrant;
       smGrantOpenBtn.disabled = consentBusy || !canGrant;
     }
+    if (!iysReady) resetGrantPanel(true);
     if (smGrantOpenText) {
       smGrantOpenText.textContent = m.reconsentRequired ? "Güncel Belgeyi İncele ve Onayla" : "İzin Ver";
     }
@@ -863,6 +878,12 @@
       if (!smGrantCheck || !smGrantCheck.checked) {
         showAlert(smAlert, "İzin vermek için güncel metni okuyup açık onay kutusunu işaretlemelisiniz.");
         if (smGrantCheck) smGrantCheck.focus();
+        return;
+      }
+
+      if (!isConsentIysReady(consentState)) {
+        showAlert(smAlert, "İleti Yönetim Sistemi (İYS) hazır olmadığı için ticari elektronik ileti izni aktif edilemez.");
+        resetGrantPanel(true);
         return;
       }
 

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- TG_DOC_ROBOTS --><meta name="robots" content="noindex, nofollow" /><!-- /TG_DOC_ROBOTS -->
+  <title>Ödeme ve Ödeme Güvenliği Bilgilendirmesi | Ticket-Go</title>
+  <meta
+    name="description"
+    content="Ticket-Go ödeme güvenliği: 6493 sayılı Kanun kapsamında TicketGo teknoloji rolü, Turbudur Turizm iyzico üye işyeri tahsilatı, 3D Secure ve mükerrer ödeme koruması."
+  />
+  <link rel="canonical" href="https://www.ticket-go.net/odeme-guvenligi" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ödeme ve Ödeme Güvenliği Bilgilendirmesi | Ticket-Go" />
+  <meta
+    property="og:description"
+    content="Ticket-Go ödeme altyapısı, iyzico barındırılan 3D Secure güvenlik standartları ve sunucu doğrulaması (TG-HUK-07 · v2026.1)."
+  />
+  <meta property="og:url" content="https://www.ticket-go.net/odeme-guvenligi" />
+  <meta property="og:locale" content="tr_TR" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/assets/images/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/assets/images/logo-mark.png" />
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261130-2" />
+  <link rel="stylesheet" href="/assets/css/ferry-cursor.css" />
+</head>
+
+<body class="legal-page">
+  <a class="skip-link" href="#ana-icerik">İçeriğe atla</a>
+
+  <header class="site-header is-scrolled" id="site-header">
+    <div class="container header-inner">
+      <a class="brand brand-logo" href="/" aria-label="Ticket-Go ana sayfa">
+        <img class="header-logo" src="/assets/images/logo.png" alt="Ticket-Go" width="200" height="74" decoding="async" />
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-controls="site-nav"
+        aria-expanded="false"
+        aria-label="Menüyü aç"
+      >
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Ana menü">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="/">Ana Sayfa</a></li>
+          <li><a class="nav-link" href="/#seferler">Seferler</a></li>
+          <li><a class="nav-link" href="/#hakkimizda">Hakkımızda</a></li>
+          <li><a class="nav-link" href="/gizlilik-politikasi">Gizlilik Politikası</a></li>
+          <li><a class="nav-link" href="/#kvkk">KVKK</a></li>
+          <li><a class="btn btn-header nav-link-pulse" href="/#iletisim">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="ana-icerik" class="legal-page-main">
+    <div class="container legal-page-wrap">
+      <p class="legal-breadcrumb">
+        <a href="/">Ana Sayfa</a>
+        <span aria-hidden="true"> / </span>
+        <span>Ödeme Güvenliği</span>
+      </p>
+
+      <article class="legal-document" id="odeme-guvenligi">
+        <header class="legal-document-header">
+          <h1>Ödeme ve Ödeme Güvenliği Bilgilendirmesi</h1>
+          <p class="legal-intro">
+            Bu bilgilendirme; Ticket-Go dijital platformunda ödeme işlemlerinin hukuki ve teknik
+            mimarisi, kart verilerinin işlenmemesi ve sunucu doğrulamalı bilet düzenleme ilkeleri
+            hakkında şeffaf bilgi sunar.
+          </p>
+          <div class="legal-meta-grid">
+            <div><strong>Belge Kodu:</strong> TG-HUK-07</div>
+            <div><strong>Belge Sürümü:</strong> v2026.1</div>
+            <div><strong>Güncelleme Tarihi:</strong> 30.11.2026</div>
+            <div><strong>Ödeme Kuruluşu:</strong> iyzico (Barındırılan 3DS)</div>
+          </div>
+          <!-- TG_DOC_PUB_STATUS_START -->
+          <div class="legal-status-box" id="legal-pub-status">
+            <strong>Geçerli Yayın Durumu:</strong> Hukuk Müşaviri Onayı Bekliyor (İzole İnceleme Kopyası — Yürürlükte Değildir)
+          </div>
+          <!-- TG_DOC_PUB_STATUS_END -->
+        </header>
+
+        <section aria-labelledby="s1">
+          <h2 id="s1">1. 6493 Sayılı Kanun Kapsamında Tarafların Rolü</h2>
+          <div class="legal-table-wrap">
+            <table class="legal-table">
+              <thead>
+                <tr>
+                  <th>Taraf</th>
+                  <th>Ödeme Sürecindeki Rol</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>iyzico Ödeme Hizmetleri A.Ş.</strong></td>
+                  <td>6493 sayılı Kanun kapsamında TCMB lisanslı ödeme hizmet sağlayıcısı; PCI-DSS güvenli barındırılan ödeme sayfası ve 3D Secure doğrulaması üzerinden tahsilatın yürütülmesi</td>
+                </tr>
+                <tr>
+                  <td><strong>Turbudur Turizm Seyehat Ticaret Limited Şirketi</strong> (TÜRSAB 7057)</td>
+                  <td>Bilet satıcısı, iyzico üye işyeri, tahsilat ve VUK uyumlu faturalandırma sorumlusu</td>
+                </tr>
+                <tr>
+                  <td><strong>TicketGo Teknoloji A.Ş.</strong></td>
+                  <td>6493 sayılı Kanun m. 12/2-(ğ) kapsamında salt teknik altyapı ve platform sağlayıcısı; fonlara aracılık etmez, kullanıcı fonu tutmaz ve ödeme hesabı işletmez</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="s2">
+          <h2 id="s2">2. Kart ve CVV Verisi Güvenliği</h2>
+          <ul>
+            <li>Ticket-Go web sitesi veya mobil uygulaması üzerinde hiçbir adımda kredi/banka kartı numarası, son kullanma tarihi veya CVV güvenlik kodu <strong>toplanmaz ve sunucularımızda saklanmaz</strong>.</li>
+            <li>Kullanıcı, Adım 3 sepet onayından sonra yalnızca güvenli HTTPS iyzico barındırılan ödeme sayfasına (<code>iyzipay.com</code> / <code>iyzico.com</code>) yönlendirilir; kart bilgileri doğrudan iyzico’nun PCI-DSS uyumlu ödeme ortamına girilir.</li>
+            <li>Web istemcisi yönlendirme adreslerini yalnızca izinli HTTPS alan adlarıyla sınırlar ve ödeme dönüş sayfasında <code>no-referrer</code> ve <code>no-store</code> güvenlik başlıkları kullanır.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="s3">
+          <h2 id="s3">3. Sunucu Doğrulaması ve Mükerrer Tahsilat Koruması</h2>
+          <ol>
+            <li><strong>URL Parametresine Güvenilmez:</strong> Ödeme dönüş sayfası (<code>/payment/result</code>) adres çubuğundaki yönlendirme parametrelerini ödeme onayı olarak kabul etmez. Ödeme ve bilet durumu yalnızca sunucudaki <code>GET /api/v1/web/tickets/checkout/:ref/status</code> ucuyla ve oturum sahipliği doğrulanarak kontrol edilir.</li>
+            <li><strong>Ödeme Başarılı Olmadan Bilet Gösterilmez:</strong> Sunucu <code>paymentConfirmed=true</code> ve bilet üretimini kesinleştirmeden “bilet oluşturuldu” bilgisi sunulmaz.</li>
+            <li><strong>Idempotency ve Çift Tıklama Koruması:</strong> Ödeme başlatma çağrıları benzersiz <code>Idempotency-Key</code> ile korunur; ağ kesintisi veya yeniden denemelerde aynı işlem kaydına bağlanarak mükerrer tahsilat önlenir.</li>
+            <li><strong>İnceleme ve Gecikme Koruması:</strong> Banka/3DS onayı alınıp bilet kesiminin beklediği haller <code>PAYMENT_CONFIRMED_TICKET_PENDING</code>, netleşmeyen veya mutabakat gereken işlemler ise <code>MANUAL_REVIEW</code> / <code>UNKNOWN</code> olarak işaretlenir; yeni ödeme başlatılması engellenir ve acenta mutabakatı tamamlanır.</li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="s4">
+          <h2 id="s4">4. Fatura ve Destek</h2>
+          <p>
+            Ödemeye ilişkin faturalar 213 sayılı VUK hükümlerine göre <strong>Turbudur Turizm Seyehat
+            Ticaret Limited Şirketi</strong> tarafından düzenlenir. Ödeme mutabakatı ve iade talepleriniz
+            için <a href="mailto:info@turbudur.com.tr">info@turbudur.com.tr</a> veya
+            <a href="tel:+905461641605">+90 546 164 16 05</a>; teknik platform desteği için
+            <a href="mailto:destek@ticket-go.net">destek@ticket-go.net</a> veya
+            <a href="tel:+905473195005">0547 319 50 05</a> üzerinden bize ulaşabilirsiniz.
+          </p>
+        </section>
+
+        <p class="legal-meta">
+          <strong>Belge Kodu / Sürüm:</strong> TG-HUK-07 · v2026.1<br />
+          <strong>Kanonik URL:</strong> <a href="https://www.ticket-go.net/odeme-guvenligi">https://www.ticket-go.net/odeme-guvenligi</a><br />
+          <strong>İlgili Belgeler:</strong> <a href="/mesafeli-satis">Mesafeli Satış Koşulları</a> · <a href="/iptal-iade">İptal ve İade</a>
+        </p>
+
+        <div class="legal-doc-actions">
+          <a class="btn btn-primary" href="/">Ana Sayfaya Dön</a>
+          <a class="btn btn-ghost" href="/iptal-iade">İptal ve İade</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-block">
+        <img class="footer-logo" src="/assets/images/logo.png" alt="Ticket-Go" width="120" height="88" loading="lazy" decoding="async" />
+        <p>Ticket-Go; deniz ulaşımı ve feribot biletleme alanında teknoloji altyapısı sunan kurumsal bir platformdur.</p>
+        <p class="footer-role-note"><strong>Teknoloji Sağlayıcısı:</strong> TicketGo Teknoloji A.Ş. · <strong>Yetkili Acenta ve Bilet Satıcısı:</strong> Turbudur Turizm Seyehat Ticaret Limited Şirketi (TÜRSAB Belge No: 7057)</p>
+        <p class="footer-copy">© <span id="footer-year">2026</span> TicketGo. Tüm hakları saklıdır.</p>
+      </div>
+      <nav class="footer-col" aria-label="Keşfet">
+        <h3>Keşfet</h3>
+        <a href="/#seferler">Seferler</a>
+        <a href="/#teknoloji">Teknoloji</a>
+        <a href="/#mobil-bilet">Ürün</a>
+      </nav>
+      <nav class="footer-col" aria-label="Yasal">
+        <h3>Yasal</h3>
+        <!-- TG_FOOTER_LEGAL_START -->
+        <a href="/gizlilik-politikasi">Gizlilik Politikası</a>
+        <span aria-disabled="true" title="Hukuki onay bekleniyor">Kullanım Koşulları (Yakında)</span>
+        <span aria-disabled="true" title="Hukuki onay bekleniyor">Mesafeli Satış / Bilet Koşulları (Yakında)</span>
+        <a href="/hesap-silme">Hesap Silme</a>
+        <a href="/#kvkk">KVKK Aydınlatma Metni</a>
+        <!-- TG_FOOTER_LEGAL_END -->
+      </nav>
+      <div class="footer-col">
+        <h3>Kurumsal</h3>
+        <a href="/#hakkimizda">Hakkımızda</a>
+        <a href="/#iletisim">İletişim</a>
+        <a href="tel:+905473195005">0547 319 50 05</a>
+        <a href="mailto:info@ticket-go.net">info@ticket-go.net</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js?v=20261130-2" defer></script>
+  <script src="/assets/js/ferry-cursor.js" defer></script>
+</body>
+</html>

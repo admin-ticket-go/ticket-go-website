@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "defaultMode": "production",
+  "cacheToken": "20261130-2",
+  "notes": "Gerçek hukuk müşaviri onayı ve DB APPROVED kaydı tamamlanmadan bekleyen hukuki belgeler production dist paketine yayınlanmış sayfa olarak eklenmez.",
+  "legalDocs": [
+    {
+      "slug": "kullanim-kosullari",
+      "source": "legal-pages/kullanim-kosullari.html",
+      "docCode": "TG-HUK-01",
+      "version": "v2026.2",
+      "title": "Kullanım Koşulları",
+      "footerLabel": "Kullanım Koşulları",
+      "inFooter": true,
+      "published": false,
+      "approvalState": "PENDING_LEGAL_APPROVAL",
+      "issuer": "TicketGo Teknoloji A.Ş."
+    },
+    {
+      "slug": "gizlilik-politikasi",
+      "source": "gizlilik-politikasi.html",
+      "docCode": "TG-HUK-04",
+      "version": "v2026.2",
+      "title": "Gizlilik Politikası",
+      "footerLabel": "Gizlilik Politikası",
+      "inFooter": true,
+      "published": true,
+      "approvalState": "PUBLISHED_ACTIVE",
+      "issuer": "TicketGo Teknoloji A.Ş."
+    },
+    {
+      "slug": "kvkk-aydinlatma-metni",
+      "source": "legal-pages/kvkk-aydinlatma-metni.html",
+      "docCode": "TG-HUK-03",
+      "version": "v2026.2",
+      "title": "KVKK Aydınlatma Metni",
+      "footerLabel": "KVKK Aydınlatma Metni",
+      "inFooter": true,
+      "published": false,
+      "approvalState": "PENDING_LEGAL_APPROVAL",
+      "issuer": "TicketGo Teknoloji A.Ş."
+    },
+    {
+      "slug": "cerez-politikasi",
+      "source": "legal-pages/cerez-politikasi.html",
+      "docCode": "TG-HUK-05",
+      "version": "v2026.2",
+      "title": "Çerez Politikası",
+      "footerLabel": "Çerez Politikası",
+      "inFooter": true,
+      "published": false,
+      "approvalState": "PENDING_LEGAL_APPROVAL",
+      "issuer": "TicketGo Teknoloji A.Ş."
+    },
+    {
+      "slug": "mesafeli-satis",
+      "source": "legal-pages/mesafeli-satis.html",
+      "docCode": "TG-HUK-02",
+      "version": "v2026.1",
+      "title": "Mesafeli Satış ve Feribot Bileti Koşulları",
+      "footerLabel": "Mesafeli Satış / Bilet Koşulları",
+      "inFooter": true,
+      "published": false,
+      "approvalState": "PENDING_LEGAL_APPROVAL",
+      "issuer": "Turbudur Turizm Seyehat Ticaret Limited Şirketi"
+    },
+    {
+      "slug": "iptal-iade",
+      "source": "legal-pages/iptal-iade.html",
+      "docCode": "TG-HUK-06",
+      "version": "v2026.1",
+      "title": "İptal, İade ve Bilet Değişiklik Politikası",
+      "footerLabel": "İptal ve İade",
+      "inFooter": true,
+      "published": false,
+      "approvalState": "PENDING_LEGAL_APPROVAL",
+      "issuer": "Turbudur Turizm Seyehat Ticaret Limited Şirketi"
+    },
+    {
+      "slug": "odeme-guvenligi",
+      "source": "legal-pages/odeme-guvenligi.html",
+      "docCode": "TG-HUK-07",
+      "version": "v2026.1",
+      "title": "Ödeme ve Ödeme Güvenliği Bilgilendirmesi",
+      "footerLabel": "Ödeme Güvenliği",
+      "inFooter": true,
+      "published": false,
+      "approvalState": "PENDING_LEGAL_APPROVAL",
+      "issuer": "TicketGo Teknoloji A.Ş. & Turbudur Turizm Seyehat Ticaret Limited Şirketi"
+    },
+    {
+      "slug": "hesap-silme",
+      "source": "hesap-silme.html",
+      "docCode": "TG-HUK-08",
+      "version": "v2026.2",
+      "title": "Hesap Silme Talebi",
+      "footerLabel": "Hesap Silme",
+      "inFooter": true,
+      "published": true,
+      "approvalState": "PUBLISHED_ACTIVE",
+      "issuer": "TicketGo Teknoloji A.Ş."
+    },
+    {
+      "slug": "kvkk-basvuru",
+      "source": "legal-pages/kvkk-basvuru.html",
+      "docCode": "TG-HUK-10",
+      "version": "v2026.1",
+      "title": "KVKK İlgili Kişi Başvuru Formu ve Kanalları",
+      "footerLabel": "KVKK Başvuru",
+      "inFooter": true,
+      "published": false,
+      "approvalState": "PENDING_LEGAL_APPROVAL",
+      "issuer": "TicketGo Teknoloji A.Ş."
+    },
+    {
+      "slug": "yolcu-verileri-aydinlatma",
+      "source": "legal-pages/yolcu-verileri-aydinlatma.html",
+      "docCode": "TG-HUK-14",
+      "version": "v2026.1",
+      "title": "Yolcu, Pasaport ve Kimlik Bilgilerinin İşlenmesine İlişkin Aydınlatma Metni",
+      "footerLabel": "Yolcu Verileri Aydınlatma",
+      "inFooter": false,
+      "published": false,
+      "approvalState": "PENDING_LEGAL_APPROVAL",
+      "issuer": "TicketGo Teknoloji A.Ş. & Turbudur Turizm Seyehat Ticaret Limited Şirketi"
+    },
+    {
+      "slug": "on-bilgilendirme",
+      "source": "legal-pages/on-bilgilendirme.html",
+      "docCode": "TG-HUK-13",
+      "version": "v2026.1",
+      "title": "Bilet Satışı Ön Bilgilendirme Metni",
+      "footerLabel": "Ön Bilgilendirme Metni",
+      "inFooter": false,
+      "published": false,
+      "approvalState": "PENDING_LEGAL_APPROVAL",
+      "issuer": "Turbudur Turizm Seyehat Ticaret Limited Şirketi"
+    }
+  ]
+}
