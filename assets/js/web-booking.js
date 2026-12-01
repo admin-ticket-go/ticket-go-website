@@ -8,9 +8,11 @@
   "use strict";
 
   var QUOTE_ENDPOINT = "/api/v1/web/tickets/quote";
+  var LEGAL_PREVIEW_ENDPOINT = "/api/v1/web/tickets/legal/preview";
   var CHECKOUT_ENDPOINT = "/api/v1/web/tickets/checkout";
   var PROFILE_ENDPOINT = "/api/v1/web/profile";
   var LEGAL_DOCS_ENDPOINT = "/api/v1/web/auth/legal/documents?locale=tr";
+  var LEGAL_PREVIEW_TTL_MS = 15 * 60 * 1000;
   var PAY_POLL_DELAYS_MS = [2000, 3000, 5000, 8000, 10000, 10000, 10000, 10000, 10000, 10000];
   var PLACEHOLDER_BILLING = { "-": 1, "--": 1, ".": 1, "n/a": 1, "na": 1, "none": 1, "null": 1, "undefined": 1, "yok": 1, "bilinmiyor": 1, "unknown": 1, "test": 1, "test address": 1, "ticket-go": 1, "ticketgo": 1 };
   var MAX_PASSENGERS = 20;
@@ -58,11 +60,22 @@
     CAMPAIGN_NOT_ELIGIBLE: "Girilen kampanya veya kupon kodu bu seçim için uygun değil.",
     RATE_LIMIT_EXCEEDED: "Çok fazla fiyat doğrulama isteği gönderildi. Lütfen biraz bekleyip tekrar deneyin.",
     VALIDATION_ERROR: "Sefer veya yolcu bilgileri doğrulanamadı. Lütfen seçimlerinizi kontrol edin.",
+    LEGAL_TRANSACTION_DOCUMENT_REQUIRED: "İşleme özel Ön Bilgilendirme Formu ve Mesafeli Satış Sözleşmesi özeti oluşturulmadan ödeme başlatılamaz. Lütfen güncel sözleşmeleri inceleyip onaylayın.",
+    LEGAL_TRANSACTION_DOCUMENT_HASH_MISMATCH: "Sipariş, fiyat, yolcu veya fatura bilgileri değiştiği için işleme özel sözleşme özeti uyuşmadı. Güncel sözleşmeler yeniden oluşturuldu; lütfen inceleyip yeniden onaylayın.",
+    LEGAL_TRANSACTION_DOCUMENT_EXPIRED: "İşleme özel sözleşme önizlemesinin 15 dakikalık geçerlilik süresi doldu. Lütfen güncel sözleşmeleri yenileyip yeniden onaylayın.",
+    LEGAL_PURCHASE_DOCUMENTS_NOT_READY: "Satın alma hukuki belgeleri (Ön Bilgilendirme Formu ve Mesafeli Satış Sözleşmesi) henüz onaylanmadığı için ödeme başlatılamaz.",
+    PURCHASE_LEGAL_DOCUMENTS_NOT_APPROVED: "Satın alma hukuki belgeleri (Ön Bilgilendirme Formu ve Mesafeli Satış Sözleşmesi) henüz onaylanmadığı için ödeme başlatılamaz.",
+    LEGAL_DOCUMENT_VERSION_MISMATCH: "Hukuki sözleşme sürümü güncellendi. Lütfen güncel belgeleri inceleyip yeniden onaylayın.",
+    LEGAL_DOCUMENT_HASH_MISMATCH: "Hukuki sözleşme içeriği güncellendi. Lütfen güncel belgeleri inceleyip yeniden onaylayın.",
+    LEGAL_CONTRACT_DYNAMIC_DATA_MISSING: "Sözleşmede yer alacak sefer, iptal/iade veya fatura bilgileri eksik olduğu için satın alma başlatılamaz.",
+    LEGAL_UNRESOLVED_PLACEHOLDER: "İşleme özel sözleşme metninde tamamlanmamış dinamik alan kaldığı için satın alma başlatılamaz.",
   };
 
   var ui = null;
   var expiryTimer = null;
   var expiryDeadlineTimer = null;
+  var legalPreviewExpiryTimer = null;
+  var billingPreviewTimer = null;
 
   var state = {
     mode: "browse",
@@ -102,6 +115,12 @@
     webPurchaseReady: false,
     approvedPreInfoDoc: null,
     approvedDistanceDoc: null,
+    renderedLegalPreview: null,
+    legalPreviewSeq: 0,
+    legalPreviewInFlight: false,
+    legalPreviewExpired: false,
+    legalPreviewExpiresAtMs: 0,
+    legalPreviewContextKey: "",
     billing: { address: "", city: "", country: "" },
     cartActionBusy: false,
     checkoutIdempotencyKey: "",
@@ -334,14 +353,18 @@
       setAlert(ui.paxOk, "");
       setAlert(ui.cartNote, "");
     } else if (isStep3) {
+      invalidateLegalPreview(true);
       if (ui.legalPreinfo) ui.legalPreinfo.checked = false;
       if (ui.legalCarrier) ui.legalCarrier.checked = false;
       setAlert(ui.cartAlert, "");
       setAlert(ui.cartOk, "");
       setAlert(ui.paymentNote, "");
       renderCartView();
-      loadCartContact();
-      loadCartLegalDocs();
+      Promise.all([loadCartContact(), loadCartLegalDocs()]).then(function () {
+        if (state.step === 3 && state.webPurchaseReady && state.serverQuote && !isQuoteBlocked(state.serverQuote) && !state.quoteExpired) {
+          requestLegalPreview({ reason: "enter_cart" });
+        }
+      });
     } else if (isStep4) {
       renderPaymentView();
     }
@@ -641,6 +664,7 @@
     state.quoteExpired = false;
     state.quoteExpiresAtMs = 0;
     state.priceJustChanged = false;
+    invalidateLegalPreview(true);
     stopExpiryTimer();
     if (!ui) return;
     ui.reverifyBtn.disabled = false;
@@ -880,6 +904,15 @@
 
         if (res && res.ok && res.data) {
           var q = res.data;
+          var prevPriceVer = state.serverQuote ? state.serverQuote.priceVersion : "";
+          var prevGrand = state.serverQuote && state.serverQuote.pricing
+            ? state.serverQuote.pricing.grandTotal
+            : state.serverQuote ? state.serverQuote.grandTotal : "";
+          var nextGrand = q && q.pricing ? q.pricing.grandTotal : q ? q.grandTotal : "";
+          var quoteChangedForLegal = Boolean(
+            state.renderedLegalPreview &&
+              (prevPriceVer !== q.priceVersion || String(prevGrand) !== String(nextGrand) || (opts && opts.afterPriceChange))
+          );
           state.serverQuote = q;
           state.quoteExpired = false;
           startExpiryTimer(q.quoteExpiresAt);
@@ -889,13 +922,26 @@
 
           var blocked = isQuoteBlocked(q);
           if (blocked) {
+            invalidateLegalPreview(true);
             setAlert(activeOk, "");
             setAlert(activeAlert, safeIssuanceMessage(q.issuanceBlock));
           } else if (opts && opts.afterPriceChange) {
             state.priceJustChanged = true;
-            setAlert(activeOk, "Güncel fiyat doğrulandı. Yeni tutarı inceledikten sonra devam edebilirsiniz.");
+            invalidateLegalPreview(true);
+            setAlert(activeOk, "Güncel fiyat doğrulandı. Yeni tutarı ve güncellenen sözleşmeleri inceledikten sonra yeniden onaylayabilirsiniz.");
+            if (state.step === 3 && state.webPurchaseReady) {
+              requestLegalPreview({ reason: "price_changed" });
+            }
           } else {
             state.priceJustChanged = false;
+            if (quoteChangedForLegal) {
+              invalidateLegalPreview(true);
+              if (state.step === 3 && state.webPurchaseReady) {
+                requestLegalPreview({ reason: "quote_updated" });
+              }
+            } else if (state.step === 3 && state.webPurchaseReady && (!state.renderedLegalPreview || state.legalPreviewExpired)) {
+              requestLegalPreview({ reason: "quote_reverified" });
+            }
             setAlert(
               activeOk,
               opts && opts.reason === "login"
@@ -922,6 +968,7 @@
               ? "Sefer fiyatı güncellendi. Lütfen yeni tutarı kontrol edin (" + prevText + " → " + newText + ")."
               : "Sefer fiyatı güncellendi. Lütfen yeni tutarı kontrol edin.";
           state.serverQuote = null;
+          invalidateLegalPreview(true);
           stopExpiryTimer();
           setAlert(activeOk, "");
           setAlert(activeAlert, diffNote);
@@ -939,6 +986,7 @@
         if (res && res.status === 409 && errCode === "QUOTE_EXPIRED") {
           state.serverQuote = null;
           state.quoteExpired = true;
+          invalidateLegalPreview(true);
           stopExpiryTimer();
           setAlert(activeOk, "");
           setAlert(activeAlert, ERROR_MESSAGES.QUOTE_EXPIRED);
@@ -1029,6 +1077,7 @@
     state.webPurchaseReady = false;
     state.approvedPreInfoDoc = null;
     state.approvedDistanceDoc = null;
+    invalidateLegalPreview(true);
     state.billing = { address: "", city: "", country: "" };
     state.cartActionBusy = false;
     state.checkoutIdempotencyKey = "";
@@ -1667,12 +1716,12 @@
 
   function loadCartContact() {
     var session = sessionApi();
-    if (!session || !session.call || !isAuthed()) return;
+    if (!session || !session.call || !isAuthed()) return Promise.resolve(null);
     var gen = state.paxSessionGen;
     state.cartContact = null;
     renderCartContact();
-    session.call("GET", PROFILE_ENDPOINT).then(function (res) {
-      if (gen !== state.paxSessionGen || !isAuthed()) return;
+    return session.call("GET", PROFILE_ENDPOINT).then(function (res) {
+      if (gen !== state.paxSessionGen || !isAuthed()) return null;
       if (res && res.ok && res.data) {
         var prof = res.data.profile || res.data;
         var contact = prof.contact || {};
@@ -1703,16 +1752,226 @@
         state.cartContact = { email: "", emailVerified: false, phone: "", phoneVerified: false, address: "", city: "", country: "" };
       }
       renderCartContact();
+      return state.cartContact;
     }).catch(function () {
-      if (gen !== state.paxSessionGen) return;
+      if (gen !== state.paxSessionGen) return null;
       state.cartContact = { email: "", emailVerified: false, phone: "", phoneVerified: false, address: "", city: "", country: "" };
       renderCartContact();
+      return state.cartContact;
     });
   }
 
-  function renderLegalDocsViewer(preDoc, distDoc) {
+  function stopLegalPreviewTimer() {
+    if (legalPreviewExpiryTimer) {
+      window.clearTimeout(legalPreviewExpiryTimer);
+      legalPreviewExpiryTimer = null;
+    }
+    if (billingPreviewTimer) {
+      window.clearTimeout(billingPreviewTimer);
+      billingPreviewTimer = null;
+    }
+  }
+
+  function invalidateLegalPreview(clearCheckboxes) {
+    stopLegalPreviewTimer();
+    state.legalPreviewSeq += 1;
+    state.legalPreviewInFlight = false;
+    state.renderedLegalPreview = null;
+    state.legalPreviewExpired = false;
+    state.legalPreviewExpiresAtMs = 0;
+    state.legalPreviewContextKey = "";
+    state.checkoutIdempotencyKey = "";
+    if (clearCheckboxes && ui) {
+      if (ui.legalPreinfo) ui.legalPreinfo.checked = false;
+      if (ui.legalCarrier) ui.legalCarrier.checked = false;
+    }
+  }
+
+  function currentBillingDraft() {
+    var addr = ui && ui.billAddress ? ui.billAddress.value.trim() : String(state.billing.address || "").trim();
+    var city = ui && ui.billCity ? ui.billCity.value.trim() : String(state.billing.city || "").trim();
+    var country = ui && ui.billCountry ? ui.billCountry.value.trim() : String(state.billing.country || "").trim();
+    state.billing = { address: addr, city: city, country: country };
+    return { address: addr, city: city, country: country };
+  }
+
+  function hasValidBillingForPreview(b) {
+    return Boolean(
+      b &&
+        isCleanBillingVal(b.address) &&
+        b.address.length >= 5 &&
+        isCleanBillingVal(b.city) &&
+        b.city.length >= 2 &&
+        isCleanBillingVal(b.country) &&
+        b.country.length >= 2
+    );
+  }
+
+  function computeLegalContextKey() {
+    var q = state.serverQuote || {};
+    var out = state.selectedOutbound || {};
+    var ret = state.selectedReturn || null;
+    var mode = effectiveTripMode();
+    var tripType = mode === "open_return" ? "open_return" : state.tripType === "round_trip" ? "round_trip" : "one_way";
+    var pricing = q && q.pricing ? q.pricing : q || {};
+    var grand = numVal(pricing.grandTotal !== undefined ? pricing.grandTotal : q.grandTotal);
+    var curr = String((pricing && pricing.currency) || (q && q.currency) || out.currency || "TRY").toUpperCase();
+    var b = currentBillingDraft();
+    var billingKey = hasValidBillingForPreview(b) ? [b.address, b.city, b.country] : ["", "", ""];
+    return JSON.stringify({
+      tripId: out.id || "",
+      returnTripId: ret && tripType === "round_trip" ? ret.id : "",
+      tripType: tripType,
+      returnTiming: ret && tripType === "round_trip" ? (mode === "round_trip_same_day" ? "same_day" : "different_day") : "",
+      currency: curr,
+      priceVersion: q.priceVersion || "",
+      quoteExpiresAt: q.quoteExpiresAt || "",
+      grandTotal: grand !== null ? String(grand) : "",
+      campaignCode: state.campaignCode || "",
+      passengers: mapCheckoutPassengers(),
+      billing: billingKey,
+    });
+  }
+
+  function buildLegalPreviewPayload() {
+    var q = state.serverQuote;
+    if (!q || !state.selectedOutbound || !state.passengerForms.length) return null;
+    var mode = effectiveTripMode();
+    var tripType = mode === "open_return" ? "open_return" : state.tripType === "round_trip" ? "round_trip" : "one_way";
+    var pricing = q && q.pricing ? q.pricing : q || {};
+    var grand = numVal(pricing.grandTotal !== undefined ? pricing.grandTotal : q.grandTotal);
+    var curr = String((pricing && pricing.currency) || (q && q.currency) || (state.selectedOutbound && state.selectedOutbound.currency) || "TRY").toUpperCase();
+    var b = currentBillingDraft();
+
+    var payload = {
+      tripId: state.selectedOutbound.id,
+      tripType: tripType,
+      passengers: mapCheckoutPassengers(),
+      currency: curr,
+      priceVersion: q.priceVersion,
+      quoteExpiresAt: q.quoteExpiresAt,
+      locale: "tr",
+    };
+    if (grand !== null && grand > 0) payload.expectedTotalAmount = grand;
+    if (state.selectedReturn && tripType === "round_trip") {
+      payload.returnTripId = state.selectedReturn.id;
+      payload.returnTiming = mode === "round_trip_same_day" ? "same_day" : "different_day";
+    }
+    if (state.campaignCode) {
+      payload.campaignCode = state.campaignCode;
+    }
+    if (hasValidBillingForPreview(b)) {
+      payload.billing = {
+        address: b.address,
+        city: b.city,
+        country: b.country,
+      };
+    }
+    return payload;
+  }
+
+  function startLegalPreviewExpiryTimer(renderedAtIso) {
+    if (legalPreviewExpiryTimer) {
+      window.clearTimeout(legalPreviewExpiryTimer);
+      legalPreviewExpiryTimer = null;
+    }
+    var renderedMs = Date.parse(String(renderedAtIso || ""));
+    if (!isFinite(renderedMs)) renderedMs = Date.now();
+    var expiresAtMs = renderedMs + LEGAL_PREVIEW_TTL_MS;
+    state.legalPreviewExpiresAtMs = expiresAtMs;
+    var remain = expiresAtMs - Date.now();
+    if (remain <= 0) {
+      state.legalPreviewExpired = true;
+      return;
+    }
+    state.legalPreviewExpired = false;
+    legalPreviewExpiryTimer = window.setTimeout(function () {
+      state.legalPreviewExpired = true;
+      state.renderedLegalPreview = null;
+      state.checkoutIdempotencyKey = "";
+      if (ui && ui.legalPreinfo) ui.legalPreinfo.checked = false;
+      if (ui && ui.legalCarrier) ui.legalCarrier.checked = false;
+      if (ui && ui.cartLegalStatus) {
+        ui.cartLegalStatus.textContent = ERROR_MESSAGES.LEGAL_TRANSACTION_DOCUMENT_EXPIRED;
+      }
+      if (state.step === 3 && ui && ui.cartAlert) {
+        setAlert(ui.cartAlert, ERROR_MESSAGES.LEGAL_TRANSACTION_DOCUMENT_EXPIRED);
+      }
+    }, Math.min(remain + 50, 2147483000));
+  }
+
+  function isRenderedLegalPreviewValid() {
+    var pv = state.renderedLegalPreview;
+    if (!pv || !pv.preInformationForm || !pv.distanceSalesContract) return false;
+    if (state.legalPreviewExpired) return false;
+    if (state.legalPreviewExpiresAtMs && Date.now() >= state.legalPreviewExpiresAtMs) {
+      state.legalPreviewExpired = true;
+      return false;
+    }
+    if (!pv.renderedAt || !pv.preInformationForm.transactionDocumentHash || !pv.distanceSalesContract.transactionDocumentHash) {
+      return false;
+    }
+    if (!state.legalPreviewContextKey || state.legalPreviewContextKey !== computeLegalContextKey()) {
+      return false;
+    }
+    return true;
+  }
+
+  function formatTrDateTime(iso) {
+    if (!iso) return "—";
+    try {
+      return new Intl.DateTimeFormat("tr-TR", {
+        timeZone: "Europe/Istanbul",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false,
+      }).format(new Date(iso));
+    } catch (_e) {
+      return String(iso);
+    }
+  }
+
+  function renderLegalDocsViewer(preDoc, distDoc, renderedPreview) {
     if (!ui || !ui.legalDocsViewer) return;
     clear(ui.legalDocsViewer);
+    if (renderedPreview && renderedPreview.preInformationForm && renderedPreview.distanceSalesContract) {
+      var listRendered = [
+        renderedPreview.preInformationForm,
+        renderedPreview.distanceSalesContract,
+      ];
+      listRendered.forEach(function (doc) {
+        var det = el("details", "bk-legal-doc-box");
+        det.open = true;
+        var sum = el(
+          "summary",
+          null,
+          (doc.title || doc.documentType) +
+            " · İşleme Özel Metin (Sürüm: " +
+            (doc.version || "—") +
+            " · Oluşturuldu: " +
+            formatTrDateTime(doc.renderedAt || renderedPreview.renderedAt) +
+            ")"
+        );
+        var metaLine = el(
+          "p",
+          "bk-cart-note-muted",
+          "Satıcı / Düzenleyen: " +
+            (doc.issuerEntity || "Turbudur Turizm Seyehat Ticaret Limited Şirketi") +
+            " · Geçerlilik süresi: 15 dakika"
+        );
+        var pre = el("pre", null, doc.renderedContentText || "");
+        det.appendChild(sum);
+        det.appendChild(metaLine);
+        det.appendChild(pre);
+        ui.legalDocsViewer.appendChild(det);
+      });
+      ui.legalDocsViewer.hidden = false;
+      return;
+    }
     var list = [preDoc, distDoc].filter(Boolean);
     if (!list.length) {
       ui.legalDocsViewer.hidden = true;
@@ -1727,6 +1986,121 @@
       ui.legalDocsViewer.appendChild(det);
     });
     ui.legalDocsViewer.hidden = false;
+  }
+
+  function requestLegalPreview(opts) {
+    var session = sessionApi();
+    if (!ui || !ui.cartLegalStatus) return Promise.resolve(null);
+    if (!session || !session.call || !isAuthed()) return Promise.resolve(null);
+    if (!state.webPurchaseReady || !state.serverQuote || isQuoteBlocked(state.serverQuote) || state.quoteExpired) {
+      return Promise.resolve(null);
+    }
+    var payload = buildLegalPreviewPayload();
+    if (!payload) return Promise.resolve(null);
+
+    var seq = ++state.legalPreviewSeq;
+    var gen = state.paxSessionGen;
+    var contextKey = computeLegalContextKey();
+    state.legalPreviewInFlight = true;
+    state.legalPreviewExpired = false;
+    ui.cartLegalStatus.textContent = "İşleme özel Ön Bilgilendirme Formu ve Mesafeli Satış Sözleşmesi hazırlanıyor…";
+
+    return session
+      .call("POST", LEGAL_PREVIEW_ENDPOINT, payload)
+      .then(function (res) {
+        if (seq !== state.legalPreviewSeq || gen !== state.paxSessionGen) return null;
+        state.legalPreviewInFlight = false;
+
+        if (res && res.ok && res.data && res.data.preInformationForm && res.data.distanceSalesContract) {
+          var pv = res.data;
+          var prevPreHash = state.renderedLegalPreview && state.renderedLegalPreview.preInformationForm
+            ? state.renderedLegalPreview.preInformationForm.transactionDocumentHash
+            : "";
+          var prevDistHash = state.renderedLegalPreview && state.renderedLegalPreview.distanceSalesContract
+            ? state.renderedLegalPreview.distanceSalesContract.transactionDocumentHash
+            : "";
+          var nextPreHash = String(pv.preInformationForm.transactionDocumentHash || "");
+          var nextDistHash = String(pv.distanceSalesContract.transactionDocumentHash || "");
+
+          state.renderedLegalPreview = pv;
+          state.legalPreviewContextKey = contextKey;
+          startLegalPreviewExpiryTimer(pv.renderedAt || pv.preInformationForm.renderedAt);
+
+          if ((prevPreHash && prevPreHash !== nextPreHash) || (prevDistHash && prevDistHash !== nextDistHash) || (opts && opts.resetCheckboxes)) {
+            if (ui.legalPreinfo) ui.legalPreinfo.checked = false;
+            if (ui.legalCarrier) ui.legalCarrier.checked = false;
+            state.checkoutIdempotencyKey = "";
+          }
+
+          renderLegalDocsViewer(state.approvedPreInfoDoc, state.approvedDistanceDoc, pv);
+          ui.cartLegalStatus.textContent =
+            "İşleme özel Ön Bilgilendirme Formu (" +
+            (pv.preInformationForm.version || "—") +
+            ") ve Mesafeli Satış Sözleşmesi (" +
+            (pv.distanceSalesContract.version || "—") +
+            ") oluşturuldu (" +
+            formatTrDateTime(pv.renderedAt) +
+            " · 15 dk geçerli).";
+          return pv;
+        }
+
+        state.renderedLegalPreview = null;
+        state.legalPreviewContextKey = "";
+        if (ui.legalPreinfo) ui.legalPreinfo.checked = false;
+        if (ui.legalCarrier) ui.legalCarrier.checked = false;
+        renderLegalDocsViewer(null, null, null);
+
+        var errCode = (res && ((res.details && res.details.code) || res.code)) || "";
+        var errMsg =
+          ERROR_MESSAGES[errCode] ||
+          (res && res.message) ||
+          "İşleme özel satış sözleşmeleri oluşturulamadı; ödeme başlatılamaz.";
+        ui.cartLegalStatus.textContent = errMsg;
+        if (state.step === 3 && !(opts && opts.silentAlert)) {
+          setAlert(ui.cartAlert, errMsg);
+        }
+        return null;
+      })
+      .catch(function () {
+        if (seq !== state.legalPreviewSeq || gen !== state.paxSessionGen) return null;
+        state.legalPreviewInFlight = false;
+        state.renderedLegalPreview = null;
+        state.legalPreviewContextKey = "";
+        if (ui.legalPreinfo) ui.legalPreinfo.checked = false;
+        if (ui.legalCarrier) ui.legalCarrier.checked = false;
+        renderLegalDocsViewer(null, null, null);
+        ui.cartLegalStatus.textContent = "İşleme özel satış sözleşmeleri şu anda oluşturulamadı; ödeme başlatılamaz.";
+        return null;
+      });
+  }
+
+  function onBillingFieldMutated(triggerImmediateRefresh) {
+    var prevContext = state.legalPreviewContextKey;
+    var nextContext = computeLegalContextKey();
+    if (state.renderedLegalPreview || prevContext) {
+      if (prevContext !== nextContext) {
+        invalidateLegalPreview(true);
+        if (ui && ui.cartLegalStatus && state.webPurchaseReady) {
+          ui.cartLegalStatus.textContent =
+            "Fatura bilgileri değiştiği için işleme özel sözleşmeler yenilenmelidir; onay kutuları sıfırlandı.";
+        }
+      }
+    }
+    if (!state.webPurchaseReady || state.step !== 3) return;
+    if (billingPreviewTimer) {
+      window.clearTimeout(billingPreviewTimer);
+      billingPreviewTimer = null;
+    }
+    var run = function () {
+      if (state.step === 3 && state.webPurchaseReady && state.serverQuote && !isQuoteBlocked(state.serverQuote) && !state.quoteExpired) {
+        requestLegalPreview({ reason: "billing_changed", resetCheckboxes: true, silentAlert: true });
+      }
+    };
+    if (triggerImmediateRefresh) {
+      run();
+    } else {
+      billingPreviewTimer = window.setTimeout(run, 550);
+    }
   }
 
   function loadCartLegalDocs() {
@@ -1785,16 +2159,20 @@
       state.approvedPreInfoDoc = normPre;
       state.approvedDistanceDoc = normDist;
       state.webPurchaseReady = payload.webPurchaseReady === true && Boolean(normPre && normDist);
-      renderLegalDocsViewer(normPre, normDist);
 
       if (state.webPurchaseReady) {
-        ui.cartLegalStatus.textContent =
-          "Onaylı Ön Bilgilendirme Formu (" +
-          normPre.version +
-          ") ve Mesafeli Satış Sözleşmesi (" +
-          normDist.version +
-          ") sunucudan doğrulandı.";
+        renderLegalDocsViewer(normPre, normDist, state.renderedLegalPreview);
+        if (!state.renderedLegalPreview) {
+          ui.cartLegalStatus.textContent =
+            "Onaylı Ön Bilgilendirme Formu (" +
+            normPre.version +
+            ") ve Mesafeli Satış Sözleşmesi (" +
+            normDist.version +
+            ") sunucudan doğrulandı; işleme özel sözleşme hazırlanıyor…";
+        }
       } else {
+        invalidateLegalPreview(true);
+        renderLegalDocsViewer(null, null, null);
         ui.cartLegalStatus.textContent =
           "Satın alma belgeleri (Ön Bilgilendirme Formu ve Mesafeli Satış Sözleşmesi) henüz sunucuda APPROVED olarak yayınlanmamıştır; üyelik onayınız satın alma onayı yerine geçmez ve ödeme başlatılamaz.";
       }
@@ -1804,7 +2182,8 @@
       state.webPurchaseReady = false;
       state.approvedPreInfoDoc = null;
       state.approvedDistanceDoc = null;
-      renderLegalDocsViewer(null, null);
+      invalidateLegalPreview(true);
+      renderLegalDocsViewer(null, null, null);
       ui.cartLegalStatus.textContent = "Onaylı satın alma belgeleri kontrol edilemedi; ödeme başlatılamaz.";
       return false;
     });
@@ -2047,10 +2426,12 @@
 
   function mapCheckoutPassengers() {
     return state.passengerForms.map(function (slot) {
+      var fn = String(slot.firstName || "").trim();
+      var ln = String(slot.lastName || "").trim();
       var p = {
-        firstName: slot.firstName.trim(),
-        lastName: slot.lastName.trim(),
-        fullName: (slot.firstName.trim() + " " + slot.lastName.trim()).trim(),
+        firstName: fn,
+        lastName: ln,
+        fullName: (fn + " " + ln).trim(),
         type: String(slot.category || "ADULT").toLowerCase(),
         gender: slot.gender,
         birthDate: slot.birthDate,
@@ -2058,9 +2439,9 @@
         documentType: slot.documentType,
       };
       if (slot.documentType === "NATIONAL_ID") {
-        p.nationalId = slot.nationalId.trim();
+        p.nationalId = String(slot.nationalId || "").trim();
       } else {
-        p.passportNo = slot.passportNo.trim().toUpperCase();
+        p.passportNo = String(slot.passportNo || "").trim().toUpperCase();
         if (slot.expiryDate) p.expiryDate = slot.expiryDate;
         if (slot.issuingCountry) p.issuingCountry = slot.issuingCountry;
       }
@@ -2070,11 +2451,33 @@
 
   function buildCheckoutPayload() {
     var q = state.serverQuote;
+    var pv = state.renderedLegalPreview;
+    var pvPre = pv && pv.preInformationForm ? pv.preInformationForm : null;
+    var pvDist = pv && pv.distanceSalesContract ? pv.distanceSalesContract : null;
     var mode = effectiveTripMode();
     var tripType = mode === "open_return" ? "open_return" : state.tripType === "round_trip" ? "round_trip" : "one_way";
     var pricing = q && q.pricing ? q.pricing : q || {};
     var grand = numVal(pricing.grandTotal !== undefined ? pricing.grandTotal : q.grandTotal);
     var curr = String((pricing && pricing.currency) || (q && q.currency) || (state.selectedOutbound && state.selectedOutbound.currency) || "TRY").toUpperCase();
+
+    var preConsent = {
+      accepted: true,
+      documentVersion: (pvPre && pvPre.version) || state.approvedPreInfoDoc.version,
+      contentHash: (pvPre && pvPre.templateHash) || state.approvedPreInfoDoc.contentHash,
+    };
+    var distConsent = {
+      accepted: true,
+      documentVersion: (pvDist && pvDist.version) || state.approvedDistanceDoc.version,
+      contentHash: (pvDist && pvDist.templateHash) || state.approvedDistanceDoc.contentHash,
+    };
+    if (pvPre && pvPre.transactionDocumentHash && (pvPre.renderedAt || pv.renderedAt)) {
+      preConsent.transactionDocumentHash = pvPre.transactionDocumentHash;
+      preConsent.renderedAt = pvPre.renderedAt || pv.renderedAt;
+    }
+    if (pvDist && pvDist.transactionDocumentHash && (pvDist.renderedAt || pv.renderedAt)) {
+      distConsent.transactionDocumentHash = pvDist.transactionDocumentHash;
+      distConsent.renderedAt = pvDist.renderedAt || pv.renderedAt;
+    }
 
     var payload = {
       tripId: state.selectedOutbound.id,
@@ -2089,16 +2492,8 @@
         country: state.billing.country,
       },
       legalConsents: {
-        preInformationForm: {
-          accepted: true,
-          documentVersion: state.approvedPreInfoDoc.version,
-          contentHash: state.approvedPreInfoDoc.contentHash,
-        },
-        distanceSalesContract: {
-          accepted: true,
-          documentVersion: state.approvedDistanceDoc.version,
-          contentHash: state.approvedDistanceDoc.contentHash,
-        },
+        preInformationForm: preConsent,
+        distanceSalesContract: distConsent,
         carrierRulesAccepted: true,
       },
       locale: "tr",
@@ -2553,6 +2948,24 @@
       return;
     }
 
+    if (state.legalPreviewInFlight) {
+      setAlert(ui.cartAlert, "İşleme özel sözleşmeler oluşturuluyor. Lütfen tamamlanınca metinleri inceleyip onaylayın.");
+      return;
+    }
+
+    if (!isRenderedLegalPreviewValid()) {
+      var reasonExpired = Boolean(state.legalPreviewExpired);
+      invalidateLegalPreview(true);
+      setAlert(
+        ui.cartAlert,
+        reasonExpired
+          ? ERROR_MESSAGES.LEGAL_TRANSACTION_DOCUMENT_EXPIRED
+          : "İşleme özel Ön Bilgilendirme Formu ve Mesafeli Satış Sözleşmesi güncelleniyor. Lütfen güncel metinleri inceleyip onay kutularını yeniden işaretleyin."
+      );
+      requestLegalPreview({ reason: "refresh_before_checkout", resetCheckboxes: true, silentAlert: true });
+      return;
+    }
+
     if (!ui.legalPreinfo || !ui.legalPreinfo.checked || !ui.legalCarrier || !ui.legalCarrier.checked) {
       setAlert(
         ui.cartAlert,
@@ -2651,8 +3064,9 @@
 
         if (code === "PRICE_CHANGED" || code === "QUOTE_EXPIRED") {
           state.checkoutIdempotencyKey = "";
-          setAlert(ui.cartAlert, (res && res.message) || ERROR_MESSAGES[code] || "Fiyat teklifi güncellendi. Lütfen yeni tutarı onaylayın.");
-          requestServerQuote({ force: true, preserveAlert: true, useBirthDates: true });
+          invalidateLegalPreview(true);
+          setAlert(ui.cartAlert, (res && res.message) || ERROR_MESSAGES[code] || "Fiyat teklifi güncellendi. Lütfen yeni tutarı ve sözleşmeleri inceleyip yeniden onaylayın.");
+          requestServerQuote({ force: true, preserveAlert: true, afterPriceChange: code === "PRICE_CHANGED", useBirthDates: true });
           return;
         }
 
@@ -2672,17 +3086,36 @@
           return;
         }
 
-        if (code === "LEGAL_PURCHASE_DOCUMENTS_NOT_READY") {
+        if (code === "LEGAL_PURCHASE_DOCUMENTS_NOT_READY" || code === "PURCHASE_LEGAL_DOCUMENTS_NOT_APPROVED") {
+          invalidateLegalPreview(true);
           loadCartLegalDocs();
-          setAlert(ui.cartAlert, (res && res.message) || "Onaylı satın alma belgeleri hazır değil; ödeme başlatılamaz.");
+          setAlert(ui.cartAlert, (res && res.message) || ERROR_MESSAGES[code]);
+          return;
+        }
+
+        if (
+          code === "LEGAL_TRANSACTION_DOCUMENT_REQUIRED" ||
+          code === "LEGAL_TRANSACTION_DOCUMENT_HASH_MISMATCH" ||
+          code === "LEGAL_TRANSACTION_DOCUMENT_EXPIRED" ||
+          code === "LEGAL_CONTRACT_DYNAMIC_DATA_MISSING" ||
+          code === "LEGAL_UNRESOLVED_PLACEHOLDER"
+        ) {
+          invalidateLegalPreview(true);
+          setAlert(ui.cartAlert, (res && res.message) || ERROR_MESSAGES[code]);
+          if (code !== "LEGAL_CONTRACT_DYNAMIC_DATA_MISSING" && code !== "LEGAL_UNRESOLVED_PLACEHOLDER") {
+            requestLegalPreview({ reason: "checkout_rejected_refresh", resetCheckboxes: true, silentAlert: true });
+          }
           return;
         }
 
         if (code === "LEGAL_DOCUMENT_VERSION_MISMATCH" || code === "LEGAL_DOCUMENT_HASH_MISMATCH") {
-          if (ui.legalPreinfo) ui.legalPreinfo.checked = false;
-          if (ui.legalCarrier) ui.legalCarrier.checked = false;
-          loadCartLegalDocs();
-          setAlert(ui.cartAlert, "Hukuki belgeler güncellendi. Lütfen güncel belgeleri inceleyip yeniden onaylayın.");
+          invalidateLegalPreview(true);
+          loadCartLegalDocs().then(function (ready) {
+            if (ready && state.step === 3) {
+              requestLegalPreview({ reason: "legal_doc_updated", resetCheckboxes: true, silentAlert: true });
+            }
+          });
+          setAlert(ui.cartAlert, (res && res.message) || ERROR_MESSAGES[code] || "Hukuki belgeler güncellendi. Lütfen güncel belgeleri inceleyip yeniden onaylayın.");
           return;
         }
 
@@ -3740,6 +4173,15 @@
     if (ui.cartChangeTripBtn) ui.cartChangeTripBtn.addEventListener("click", onCartChangeTrip);
     if (ui.cartCancelBtn) ui.cartCancelBtn.addEventListener("click", onCartCancel);
     if (ui.toPaymentBtn) ui.toPaymentBtn.addEventListener("click", onToPaymentClick);
+    [ui.billAddress, ui.billCity, ui.billCountry].forEach(function (fieldEl) {
+      if (!fieldEl) return;
+      fieldEl.addEventListener("input", function () {
+        onBillingFieldMutated(false);
+      });
+      fieldEl.addEventListener("change", function () {
+        onBillingFieldMutated(true);
+      });
+    });
     if (ui.cartReverifyBtn) {
       ui.cartReverifyBtn.addEventListener("click", function () {
         if (!isAuthed()) {
@@ -3849,6 +4291,9 @@
           priceVersion: q ? q.priceVersion || "" : "",
           quoteExpiresAt: q ? q.quoteExpiresAt || "" : "",
           webPurchaseReady: state.webPurchaseReady,
+          hasRenderedLegalPreview: Boolean(state.renderedLegalPreview),
+          legalPreviewExpired: Boolean(state.legalPreviewExpired),
+          legalPreviewContextMatched: isRenderedLegalPreviewValid(),
           hasActiveCheckout: Boolean(state.activeCheckout && state.activeCheckout.checkoutId),
           checkoutRef: state.activeCheckout ? state.activeCheckout.checkoutId || "" : "",
           checkoutOutcome: state.activeCheckout ? normalizeCheckoutOutcome(state.activeCheckout) : "",

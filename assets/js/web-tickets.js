@@ -396,6 +396,7 @@
     clear(ui.detPassengers);
     clear(ui.detVehicle);
     clear(ui.detEticket);
+    if (ui.detLegalList) clear(ui.detLegalList);
     if (ui.detQrImg) {
       ui.detQrImg.hidden = true;
       ui.detQrImg.removeAttribute("src");
@@ -416,6 +417,7 @@
     ui.detReturnSec.hidden = true;
     ui.detVehicleSec.hidden = true;
     ui.detEticketSec.hidden = true;
+    if (ui.detLegalSec) ui.detLegalSec.hidden = true;
     ui.listView.hidden = true;
     ui.pagination.hidden = true;
     ui.emptyBox.hidden = true;
@@ -743,8 +745,14 @@
     // QR ve PDF paneli: yalnızca aktif düzenlenmiş bilette sunulur (iptal/iade/bekleyen bilet aktif seyahat belgesi değildir)
     var activeDoc = isActiveTravelDoc(detail);
     ui.detEticketSec.hidden = true;
+    if (ui.detLegalSec) ui.detLegalSec.hidden = true;
+    if (ui.detLegalList) clear(ui.detLegalList);
     ui.detQrImg.hidden = true;
     ui.detQrImg.removeAttribute("src");
+
+    var reqId = state.detailReqId;
+    var gen = state.sessionGen;
+    var isCurrent = function () { return reqId === state.detailReqId && gen === state.sessionGen; };
 
     if (!activeDoc) {
       // Geçerli (düzenlenmiş) bilet yok: QR ve PDF alanı hiç gösterilmez; yalnızca durum bilgisi verilir.
@@ -761,6 +769,7 @@
             : "Biletiniz düzenlendiğinde QR kodu ve PDF belgeniz burada görüntülenecektir."));
       }
       ui.detailContent.hidden = false;
+      loadAcceptedLegalArchive(detail.ticketId, isCurrent);
       return;
     }
 
@@ -774,13 +783,53 @@
 
     ui.detailContent.hidden = false;
 
-    var reqId = state.detailReqId;
-    var gen = state.sessionGen;
-    var isCurrent = function () { return reqId === state.detailReqId && gen === state.sessionGen; };
-
-    // QR ve E-bilet yükle
+    // QR, E-bilet ve onaylanan sözleşme arşivini yükle
     fetchQrInto(detail.ticketId, ui.detQrImg, ui.detQrMsg, isCurrent);
     loadEticketSummary(detail.ticketId, isCurrent);
+    loadAcceptedLegalArchive(detail.ticketId, isCurrent);
+  }
+
+  async function loadAcceptedLegalArchive(ticketId, isCurrent) {
+    if (!ui || !ui.detLegalSec || !ui.detLegalList) return;
+    var s = sessionApi();
+    if (!s || !s.call || !UUID_RE.test(String(ticketId || ""))) return;
+    var res = await s.call("GET", BASE_API + "/" + encodeURIComponent(ticketId) + "/legal-documents");
+    if (!isCurrent()) return;
+    if (!res || !res.ok || !res.data || !Array.isArray(res.data.documents) || !res.data.documents.length) {
+      clear(ui.detLegalList);
+      ui.detLegalSec.hidden = true;
+      return;
+    }
+    clear(ui.detLegalList);
+    res.data.documents.forEach(function (doc) {
+      var box = el("details", "bk-legal-doc-box");
+      var summaryTitle =
+        (doc.documentTitle || doc.documentType || "Sözleşme") +
+        " (Sürüm: " +
+        (doc.documentVersion || "—") +
+        (doc.actedAt ? " · Onay: " + formatDateTimeTr(doc.actedAt) : "") +
+        ")";
+      box.appendChild(el("summary", null, summaryTitle));
+      if (doc.transactionDocumentHash) {
+        var shortHash = String(doc.transactionDocumentHash).slice(0, 16) + "…";
+        box.appendChild(
+          el(
+            "p",
+            "bk-cart-note-muted",
+            "İşlem Belge Özeti: " +
+              shortHash +
+              (doc.renderedAt ? " · Oluşturulma: " + formatDateTimeTr(doc.renderedAt) : "")
+          )
+        );
+      }
+      if (doc.renderedContentText) {
+        box.appendChild(el("pre", null, doc.renderedContentText));
+      } else {
+        box.appendChild(el("p", "bk-cart-note-muted", "Bu kayıt için işlem anı sözleşme metni arşivlenmemiştir."));
+      }
+      ui.detLegalList.appendChild(box);
+    });
+    ui.detLegalSec.hidden = false;
   }
 
   async function loadEticketSummary(ticketId, isCurrent) {
@@ -830,6 +879,8 @@
     clear(ui.detPassengers);
     clear(ui.detVehicle);
     clear(ui.detEticket);
+    if (ui.detLegalList) clear(ui.detLegalList);
+    if (ui.detLegalSec) ui.detLegalSec.hidden = true;
     if (ui.detQrImg) {
       ui.detQrImg.hidden = true;
       ui.detQrImg.removeAttribute("src");
@@ -1003,6 +1054,8 @@
       detVehicle: document.getElementById("tk-det-vehicle"),
       detEticketSec: document.getElementById("tk-det-eticket-sec"),
       detEticket: document.getElementById("tk-det-eticket"),
+      detLegalSec: document.getElementById("tk-det-legal-sec"),
+      detLegalList: document.getElementById("tk-det-legal-list"),
       detQrImg: document.getElementById("tk-det-qr-img"),
       detQrMsg: document.getElementById("tk-det-qr-msg"),
       detPdfMsg: document.getElementById("tk-det-pdf-msg"),

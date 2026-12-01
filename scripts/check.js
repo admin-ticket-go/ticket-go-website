@@ -1068,6 +1068,42 @@ for (const rel of ["assets/js/ferry-schedules.js", "assets/js/destination-images
       ok("fiyat/vergi şeffaflığı — belirsiz vergi tutarı 0 olarak gösterilmez");
     }
 
+    // Dinamik satış sözleşmesi & müşteri sözleşme arşivi kontrolleri
+    const requiredLegalCodes = [
+      "LEGAL_TRANSACTION_DOCUMENT_REQUIRED",
+      "LEGAL_TRANSACTION_DOCUMENT_HASH_MISMATCH",
+      "LEGAL_TRANSACTION_DOCUMENT_EXPIRED",
+      "LEGAL_PURCHASE_DOCUMENTS_NOT_READY",
+      "LEGAL_DOCUMENT_VERSION_MISMATCH",
+      "LEGAL_DOCUMENT_HASH_MISMATCH",
+      "PRICE_CHANGED",
+      "QUOTE_EXPIRED",
+    ];
+    const missingCodes = requiredLegalCodes.filter((c) => !bookJs.includes(c));
+    if (
+      !/\/api\/v1\/web\/tickets\/legal\/preview/.test(bookJs) ||
+      !/transactionDocumentHash/.test(bookJs) ||
+      !/renderedAt/.test(bookJs) ||
+      !/15 \* 60 \* 1000/.test(bookJs) ||
+      missingCodes.length
+    ) {
+      fail(
+        "web-booking.js dinamik satış sözleşmesi uyumluluğu eksik" +
+          (missingCodes.length ? " → " + missingCodes.join(", ") : "")
+      );
+    } else if (/crypto\.subtle|sha256|createHash/i.test(bookJs)) {
+      fail("web-booking.js istemci tarafında sahte sözleşme hash üretimi yapamaz");
+    } else {
+      ok("dinamik satış sözleşmesi — /api/v1/web/tickets/legal/preview, 15 dk TTL, backend hash ve hata kodları doğrulandı");
+    }
+
+    const ticketsJs = fs.readFileSync(path.join(root, "assets/js/web-tickets.js"), "utf8");
+    if (!/\/legal-documents/.test(ticketsJs) || !indexHtml.includes('id="tk-det-legal-sec"')) {
+      fail("web-tickets.js veya index.html onaylanan satış sözleşmesi arşivi eksik");
+    } else {
+      ok("bilet sözleşme arşivi — GET /api/v1/web/tickets/:ticketId/legal-documents entegre");
+    }
+
     // dist temizliği ve yayın durumu uyumu
     const dist = path.join(root, "dist");
     if (fs.existsSync(dist)) {
