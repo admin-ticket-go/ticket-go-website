@@ -1741,6 +1741,65 @@ body.tg-modal-open { overflow: hidden; }
   .login-spinner { animation-duration: 2s; }
 }
 
+/* Google ile giriş / üyelik / bağlama */
+.tg-google {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0 0 0.95rem;
+  justify-items: center;
+}
+.tg-google[hidden], .tg-google-legal[hidden], #login-main[hidden] { display: none !important; }
+.tg-google__btn {
+  width: 100%;
+  max-width: 100%;
+  min-height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.tg-google__btn iframe { max-width: 100% !important; }
+.tg-google__hint {
+  margin: 0;
+  width: 100%;
+  text-align: center;
+  color: #4b5563;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+.tg-google__hint[hidden] { display: none !important; }
+.tg-google__divider {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  color: #6b7280;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: lowercase;
+}
+.tg-google__divider::before,
+.tg-google__divider::after {
+  content: "";
+  height: 1px;
+  background: rgba(80, 100, 110, 0.22);
+}
+.tg-google__divider span { padding: 0 0.15rem; }
+.tg-google-legal { display: grid; gap: 0.85rem; }
+.tg-google-legal .reg-otp__actions { margin-top: 0.25rem; }
+.tg-google--settings {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(80, 100, 110, 0.14);
+}
+#settings-google-box { margin: 0 0 1rem; }
+@media (max-width: 480px) {
+  .tg-google__btn { min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tg-google__divider { transition: none; }
+}
+
 /* SMS ile Giriş ve Telefon Doğrulama */
 .login-modes {
   display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; margin: 0 0 0.95rem; padding: 0.3rem;

@@ -30,7 +30,8 @@
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" href="assets/images/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="assets/images/logo-mark.png" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261130-2" />
+  <meta name="tg-google-web-client-id" content="720256615062-5g23l74njik82no9lkjh539mdgl7f61d.apps.googleusercontent.com" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261205-2" />
   <link rel="stylesheet" href="assets/css/technology-details.css" />
   <link rel="stylesheet" href="assets/css/ferry-cursor.css" />
   <script type="application/ld+json">
@@ -1898,6 +1899,39 @@
         <p class="reg-status" id="login-status" role="status"></p>
         <p class="reg-alert" id="login-alert" role="alert" hidden></p>
 
+        <div class="tg-google" id="login-google" hidden>
+          <div class="tg-google__btn" id="login-google-btn" role="group" aria-label="Google ile giriş yap"></div>
+          <p class="tg-google__hint" id="login-google-hint" hidden></p>
+          <div class="tg-google__divider" aria-hidden="true"><span>veya</span></div>
+        </div>
+
+        <section class="tg-google-legal" id="login-google-legal" hidden>
+          <p class="reg-lead" id="login-google-legal-lead">Google hesabınızla yeni üyelik için hukuki belgeleri onaylayın. Onaylar otomatik işaretlenmez.</p>
+          <p class="reg-status" id="login-google-legal-status" role="status"></p>
+          <p class="reg-alert" id="login-google-legal-alert" role="alert" hidden></p>
+          <fieldset class="reg-legal" id="login-google-legal-fields">
+            <legend>Hukuki belgeler</legend>
+            <label class="reg-check" id="login-google-terms-label">
+              <input type="checkbox" id="login-google-terms" name="googleTerms" />
+              <span><strong data-google-doc-title="terms">Kullanım Koşulları</strong> metnini okudum ve kabul ediyorum.</span>
+            </label>
+            <label class="reg-check" id="login-google-kvkk-label">
+              <input type="checkbox" id="login-google-kvkk" name="googleKvkk" />
+              <span><strong data-google-doc-title="kvkk">KVKK Aydınlatma Metni</strong> bilgilendirmesini okudum. Bu kutucuk açık rıza değildir.</span>
+            </label>
+            <label class="reg-check" id="login-google-marketing-label" hidden>
+              <input type="checkbox" id="login-google-marketing" name="googleMarketing" />
+              <span><strong data-google-doc-title="marketing">Ticari elektronik ileti izni</strong> — isteğe bağlıdır, üyelik için zorunlu değildir.</span>
+            </label>
+            <div class="reg-docs" id="login-google-docs"></div>
+          </fieldset>
+          <div class="reg-otp__actions">
+            <button type="button" class="reg-submit" id="login-google-legal-submit">Üyeliği tamamla</button>
+            <button type="button" class="reg-secondary" id="login-google-legal-cancel">Vazgeç</button>
+          </div>
+        </section>
+
+        <div id="login-main">
         <form class="login-form" id="login-form" novalidate autocomplete="on">
           <div class="reg-field">
             <label for="login-identifier">E-posta, cep telefonu veya kullanıcı adı</label>
@@ -1952,6 +1986,7 @@
           </div>
           <p class="login-switch">Hesabınız yoksa <button type="button" class="login-switch__link" id="login-sms-to-register">Üye Ol</button> adımlarını tamamlayabilirsiniz.</p>
         </section>
+        </div>
       </div>
     </div>
   </div>
@@ -2210,6 +2245,60 @@
             </button>
           </div>
           <p class="settings-sec__lead">Şifreniz hem Ticket-Go web sitesi hem de mobil uygulaması için ortaktır. Şifre değişikliğinden sonra güvenlik amacıyla tüm aktif web ve mobil oturumlarınız sonlandırılır.</p>
+
+          <div class="settings-pref-card" id="settings-google-box" hidden>
+            <div class="settings-pref-card__head">
+              <p class="settings-pref-card__title">Google hesabı</p>
+              <span class="profile-chip profile-chip--wait" id="sg-status-chip">Kontrol ediliyor…</span>
+            </div>
+            <p class="settings-pref-card__desc" id="sg-desc">Mevcut Ticket-Go hesabınıza Google ile giriş bağlamak için önce şifreniz veya SMS kodu ile yeniden doğrulama yapılır; ardından Google onayı istenir. Otomatik birleştirme yapılmaz.</p>
+            <p class="reg-alert" id="sg-alert" role="alert" hidden></p>
+            <p class="profile-success" id="sg-success" role="status" hidden></p>
+            <div class="settings-pref-actions" id="sg-actions">
+              <button type="button" class="reg-secondary profile-edit" id="sg-link-open" aria-expanded="false" aria-controls="sg-link-panel">
+                <span>Google hesabı bağla</span>
+              </button>
+            </div>
+            <div class="settings-grant-panel" id="sg-link-panel" hidden>
+              <p class="settings-sec__lead">Hesap sahipliğini doğrulayın. Ardından Google ile bağlama adımı açılır.</p>
+              <div class="login-modes" role="group" aria-label="Yeniden doğrulama yöntemi" id="sg-reauth-modes">
+                <button type="button" class="login-mode is-active" id="sg-mode-password" aria-pressed="true">Şifre</button>
+                <button type="button" class="login-mode" id="sg-mode-otp" aria-pressed="false">SMS kodu</button>
+              </div>
+              <div id="sg-password-box">
+                <div class="reg-field">
+                  <label for="sg-password">Mevcut şifre</label>
+                  <div class="login-pw">
+                    <input id="sg-password" name="googleLinkPassword" type="password" autocomplete="current-password" maxlength="256" />
+                    <button type="button" class="login-pw__toggle" id="sg-password-toggle" aria-label="Şifreyi göster" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div id="sg-otp-box" hidden>
+                <p class="login-hint" id="sg-otp-hint">Doğrulanmış telefon numaranıza tek kullanımlık kod gönderilir.</p>
+                <div class="profile-form__actions">
+                  <button type="button" class="reg-secondary" id="sg-otp-send">Kod gönder</button>
+                </div>
+                <div class="reg-field">
+                  <label for="sg-otp-code">Doğrulama kodu</label>
+                  <input id="sg-otp-code" name="googleLinkOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" />
+                </div>
+              </div>
+              <div class="profile-form__actions">
+                <button type="button" class="reg-submit login-submit" id="sg-reauth">
+                  <span class="login-spinner" aria-hidden="true"></span>
+                  <span class="login-submit__text">Doğrula ve devam et</span>
+                </button>
+                <button type="button" class="reg-secondary" id="sg-cancel">İptal</button>
+              </div>
+              <div class="tg-google tg-google--settings" id="sg-google" hidden>
+                <p class="settings-sec__lead">Yeniden doğrulama tamam. Google hesabınızı seçerek bağlama işlemini bitirin.</p>
+                <div class="tg-google__btn" id="sg-google-btn" role="group" aria-label="Google hesabını bağla"></div>
+              </div>
+            </div>
+          </div>
 
           <form class="settings-form" id="settings-pw-form" novalidate hidden autocomplete="off">
             <p class="reg-alert" id="sp-alert" role="alert" hidden></p>
@@ -2538,6 +2627,12 @@
         <p class="reg-status" id="reg-status" role="status"></p>
         <p class="reg-alert" id="reg-alert" role="alert" hidden></p>
 
+        <div class="tg-google" id="reg-google" hidden>
+          <div class="tg-google__btn" id="reg-google-btn" role="group" aria-label="Google ile devam et"></div>
+          <p class="tg-google__hint" id="reg-google-hint" hidden></p>
+          <div class="tg-google__divider" aria-hidden="true"><span>veya</span></div>
+        </div>
+
         <form class="reg-form" id="reg-form" novalidate autocomplete="on" hidden>
           <div class="reg-grid">
             <div class="reg-field">
@@ -2651,16 +2746,17 @@
 
   <script src="assets/js/site-content.js" defer></script>
   <script src="assets/js/destination-images.js" defer></script>
-  <script src="assets/js/ferry-schedules.js?v=20261130-2" defer></script>
+  <script src="assets/js/ferry-schedules.js?v=20261205-2" defer></script>
   <script src="assets/js/technology-details.js" defer></script>
-  <script src="assets/js/app.js?v=20261130-2" defer></script>
+  <script src="assets/js/app.js?v=20261205-2" defer></script>
   <script src="assets/js/ferry-cursor.js" defer></script>
   <script src="assets/js/web-register.js" defer></script>
-  <script src="assets/js/web-auth.js?v=20261130-2" defer></script>
+  <script src="assets/js/web-auth.js?v=20261205-2" defer></script>
+  <script src="assets/js/web-google-auth.js?v=20261205-2" defer></script>
   <script src="assets/js/web-password-reset.js" defer></script>
   <script src="assets/js/web-profile.js" defer></script>
   <script src="assets/js/web-settings.js" defer></script>
-  <script src="assets/js/web-tickets.js?v=20261130-2" defer></script>
-  <script src="assets/js/web-booking.js?v=20261130-2" defer></script>
+  <script src="assets/js/web-tickets.js?v=20261205-2" defer></script>
+  <script src="assets/js/web-booking.js?v=20261205-2" defer></script>
 </body>
 </html>

@@ -229,7 +229,7 @@ else fail("#gizlilik paneli eksik");
 
 // --- Önbellek koruması: değişen CSS/JS dosyaları sürüm parametresiyle yüklenmeli, sayfalar arasında tutarlı olmalı ---
 {
-  const versioned = ["assets/css/style.css", "assets/js/app.js", "assets/js/ferry-schedules.js", "assets/js/web-auth.js", "assets/js/web-tickets.js"];
+  const versioned = ["assets/css/style.css", "assets/js/app.js", "assets/js/ferry-schedules.js", "assets/js/web-auth.js", "assets/js/web-google-auth.js", "assets/js/web-tickets.js"];
   const pageList = ["index.html", "gizlilik-politikasi.html", "hesap-silme.html", "payment-result.html", "payment/result/index.html"];
   const tokens = new Set();
   for (const page of pageList) {
@@ -775,6 +775,102 @@ for (const rel of ["assets/js/ferry-schedules.js", "assets/js/destination-images
   } else ok("e-posta üyeliği bekleyen telefonu backend'e iletir, doğrulama durumunu sunucudan okur");
 }
 
+// --- Google giriş / üyelik / bağlama: GIS + same-origin, gizli değer deposu yok ---
+{
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const css = fs.readFileSync(path.join(root, "assets/css/style.css"), "utf8");
+  const jsPath = path.join(root, "assets/js/web-google-auth.js");
+  if (!fs.existsSync(jsPath) || !/src="assets\/js\/web-google-auth\.js(\?v=[\w.-]+)?"/.test(html)) {
+    fail("web-google-auth.js bağlı değil");
+  } else ok("web-google-auth.js bağlı");
+  if (!/name="tg-google-web-client-id"/.test(html) || /GOOGLE_CLIENT_SECRET|client_secret/i.test(html)) {
+    fail("Google Web Client ID meta eksik veya client secret sızıntısı var");
+  } else ok("Google Web Client ID meta mevcut, client secret yok");
+  if (!/id="login-google"/.test(html) || !/aria-label="Google ile giriş yap"/.test(html)) {
+    fail("Giriş Yap penceresinde Google buton alanı eksik");
+  } else ok("Giriş Yap — Google ile giriş yap alanı");
+  if (!/id="reg-google"/.test(html) || !/aria-label="Google ile devam et"/.test(html)) {
+    fail("Üye Ol penceresinde Google buton alanı eksik");
+  } else ok("Üye Ol — Google ile devam et alanı");
+  if (!/id="login-google-legal"/.test(html) || !/id="login-google-terms"/.test(html) || !/id="login-google-kvkk"/.test(html)) {
+    fail("Google üyelik hukuki onay paneli eksik");
+  } else ok("Google üyelik hukuki onay paneli");
+  if (/id="login-google-terms"[^>]*checked|id="login-google-kvkk"[^>]*checked|id="login-google-marketing"[^>]*checked/.test(html)) {
+    fail("Google hukuki onay kutuları önceden işaretli");
+  } else ok("Google hukuki onay kutuları varsayılan boş");
+  if (!/id="settings-google-box"/.test(html) || !/id="sg-link-panel"/.test(html) || !/id="sg-reauth"/.test(html)) {
+    fail("Hesap Ayarları Google bağlama alanı eksik");
+  } else ok("Hesap Ayarları — Google bağlama alanı");
+  if (!/id="sg-mode-password"/.test(html) || !/id="sg-mode-otp"/.test(html) || !/id="sg-otp-send"/.test(html)) {
+    fail("Google bağlama yeniden doğrulama (şifre/OTP) eksik");
+  } else ok("Google bağlama — şifre ve OTP yeniden doğrulama");
+  const googleJs = fs.readFileSync(jsPath, "utf8");
+  const googleCode = googleJs.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+  if (/localStorage|sessionStorage|document\.cookie|indexedDB|console\./.test(googleJs)) {
+    fail("web-google-auth.js depolama/console kullanıyor");
+  } else ok("web-google-auth.js — depolama/console yok");
+  if (/accessToken|refreshToken/.test(googleCode)) fail("web-google-auth.js access/refresh token tutuyor");
+  else ok("web-google-auth.js — access/refresh token yok");
+  if (!/credentials:\s*"same-origin"/.test(googleJs) || !/X-CSRF-Token/.test(googleJs)) {
+    fail("web-google-auth.js aynı origin CSRF başlığı kullanmıyor");
+  } else ok("web-google-auth.js — same-origin + X-CSRF-Token");
+  if (!/accounts\.google\.com\/gsi\/client/.test(googleJs)) fail("web-google-auth.js resmi GIS SDK adresini kullanmıyor");
+  else ok("web-google-auth.js — resmi GIS SDK");
+  if (!/auto_select:\s*false/.test(googleJs) || /google\.accounts\.id\.prompt\s*\(/.test(googleJs)) {
+    fail("web-google-auth.js otomatik One Tap / prompt başlatıyor");
+  } else ok("web-google-auth.js — otomatik One Tap yok");
+  if (!/WEB_GOOGLE_AUTH_DISABLED/.test(googleJs) || !/markDisabled/.test(googleJs)) {
+    fail("web-google-auth.js özellik kapalı davranışını işlemiyor");
+  } else ok("web-google-auth.js — özellik kapalıysa butonlar gizlenir");
+  if (!/google\/status/.test(googleJs) || !/fetchGoogleStatus|ensureFeature/.test(googleJs) || !/data\.enabled === true/.test(googleJs)) {
+    fail("web-google-auth.js Google status (data.enabled) entegrasyonu eksik");
+  } else ok("web-google-auth.js — GET google/status + data.enabled");
+  if (!/paintGoogleLinkedFromSession/.test(googleJs) || !/googleLinked/.test(googleJs) || !/Durum doğrulanamadı/.test(googleJs)) {
+    fail("web-google-auth.js session user.googleLinked entegrasyonu eksik");
+  } else ok("web-google-auth.js — user.googleLinked oturum entegrasyonu");
+  if (!/api\.refresh/.test(googleJs) || !/refreshSettingsAvailability/.test(googleJs)) {
+    fail("web-google-auth.js bağlama sonrası session yenilemesi eksik");
+  } else ok("web-google-auth.js — bağlama sonrası session yenilemesi");
+  if (!/clearLinkedState/.test(googleJs)) fail("web-google-auth.js oturum değişiminde bağlantı durumu temizliği eksik");
+  else ok("web-google-auth.js — oturum bitince bağlantı durumu temizlenir");
+  if (!/LEGAL_CONSENTS_REQUIRED/.test(googleJs) || !/registrationProof/.test(googleJs)) {
+    fail("web-google-auth.js registrationProof / hukuki devam akışı eksik");
+  } else ok("web-google-auth.js — registrationProof hukuki devam");
+  if (!/ACCOUNT_LINK_REQUIRED/.test(googleJs) || !/link\/reauth/.test(googleJs) || !/reauthToken/.test(googleJs)) {
+    fail("web-google-auth.js hesap bağlama / reauth akışı eksik");
+  } else ok("web-google-auth.js — hesap bağlama + reauth");
+  if (!/clearSecrets|clearNonce|clearProof|clearReauth/.test(googleJs)) {
+    fail("web-google-auth.js geçici gizli değer temizliği eksik");
+  } else ok("web-google-auth.js — geçici gizli değer temizliği");
+  const googleUrls = (googleCode.match(/["'`](\/[^"'`]+)["'`]/g) || [])
+    .map((u) => u.slice(1, -1))
+    .filter((u) => u.startsWith("/api/"));
+  const googleAllowed = new Set([
+    "/api/v1/web/auth/csrf",
+    "/api/v1/web/auth/legal/documents?locale=tr",
+    "/api/v1/web/auth/google/status",
+    "/api/v1/web/auth/google/challenge",
+    "/api/v1/web/auth/google",
+    "/api/v1/web/auth/google/link/reauth",
+    "/api/v1/web/auth/google/link",
+    "/api/v1/web/auth/otp/send",
+  ]);
+  const googleUnexpected = googleUrls.filter((u) => !googleAllowed.has(u));
+  if (googleUnexpected.length) fail("web-google-auth.js beklenmeyen API → " + googleUnexpected.join(", "));
+  else ok("web-google-auth.js — yalnızca Google/auth uçları");
+  if (!googleUrls.includes("/api/v1/web/auth/google/status") || !googleUrls.includes("/api/v1/web/auth/google/challenge")) {
+    fail("web-google-auth.js status veya challenge uçları eksik");
+  } else ok("web-google-auth.js — status keşif + challenge işlem ayrımı");
+  if (css.indexOf("/* Google ile giriş / üyelik / bağlama */") < 0) fail("Google CSS bloğu yok");
+  else ok("Google CSS bloğu");
+  const googleCss = css.slice(css.indexOf("/* Google ile giriş / üyelik / bağlama */"));
+  const googleCssEnd = googleCss.indexOf("/* SMS ile Giriş ve Telefon Doğrulama */");
+  const googleCssBlock = googleCssEnd > 0 ? googleCss.slice(0, googleCssEnd) : googleCss.slice(0, 1200);
+  if (/navy|lacivert|#(0b1d3a|0f172a|1e3a8a|1e40af|172554|1e293b|001f3f)/i.test(googleCssBlock)) {
+    fail("Google CSS lacivert içeriyor");
+  } else ok("Google CSS — lacivert yok");
+}
+
 // --- Şifre sıfırlama: yalnızca backend'in desteklediği e-posta akışı, gizli değer deposu yok ---
 {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
@@ -1039,7 +1135,7 @@ for (const rel of ["assets/js/ferry-schedules.js", "assets/js/destination-images
       if (/Baro ve Sicil No|Kaşe ve İmza|Onay Durumu \(Hukuk Müşaviri/i.test(html)) {
         fail(doc.source + " dahili imza/inceleme formu kalıntısı içeriyor");
       }
-      const expectedCache = cfg.cacheToken || "20261130-2";
+      const expectedCache = cfg.cacheToken || "20261205-2";
       if (!html.includes(`/assets/css/style.css?v=${expectedCache}`) || !html.includes(`/assets/js/app.js?v=${expectedCache}`)) {
         fail(doc.source + " önbellek sürüm parametresi uyumsuz → " + expectedCache);
       }
