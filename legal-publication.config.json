@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "defaultMode": "production",
-  "cacheToken": "20261205-2",
+  "cacheToken": "20261205-3",
   "notes": "Gerçek hukuk müşaviri onayı ve DB APPROVED kaydı tamamlanmadan bekleyen hukuki belgeler production dist paketine yayınlanmış sayfa olarak eklenmez.",
   "legalDocs": [
     {

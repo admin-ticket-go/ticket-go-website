@@ -1135,7 +1135,7 @@ for (const rel of ["assets/js/ferry-schedules.js", "assets/js/destination-images
       if (/Baro ve Sicil No|Kaşe ve İmza|Onay Durumu \(Hukuk Müşaviri/i.test(html)) {
         fail(doc.source + " dahili imza/inceleme formu kalıntısı içeriyor");
       }
-      const expectedCache = cfg.cacheToken || "20261205-2";
+      const expectedCache = cfg.cacheToken || "20261205-3";
       if (!html.includes(`/assets/css/style.css?v=${expectedCache}`) || !html.includes(`/assets/js/app.js?v=${expectedCache}`)) {
         fail(doc.source + " önbellek sürüm parametresi uyumsuz → " + expectedCache);
       }

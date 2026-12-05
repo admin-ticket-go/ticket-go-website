@@ -769,4 +769,14 @@
     if (document.readyState === "complete") window.setTimeout(loadDestinations, 0);
     else window.addEventListener("load", loadDestinations);
   })();
+
+  /* WhatsApp destek balonu — yalnızca kullanıcı kapatır; otomatik sohbet açılmaz */
+  (function initWhatsAppFab() {
+    var bubble = document.getElementById("tg-wa-bubble");
+    var closeBtn = document.getElementById("tg-wa-bubble-close");
+    if (!bubble || !closeBtn) return;
+    closeBtn.addEventListener("click", function () {
+      bubble.hidden = true;
+    });
+  })();
 })();

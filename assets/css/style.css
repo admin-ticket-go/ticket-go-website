@@ -3682,3 +3682,140 @@ body.tg-modal-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .tk-tab { transition: none; }
 }
+
+/* ——— WhatsApp canlı destek (sabit FAB) ——— */
+.tg-wa {
+  --tg-wa-green: #25d366;
+  --tg-wa-green-deep: #1ebe57;
+  --tg-wa-size: 60px;
+  position: fixed;
+  z-index: 90;
+  right: max(1.1rem, env(safe-area-inset-right, 0px));
+  bottom: max(1.1rem, env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.55rem;
+  pointer-events: none;
+}
+
+.tg-wa__bubble {
+  pointer-events: auto;
+  max-width: min(230px, calc(100vw - 5.5rem));
+  padding: 0.65rem 0.55rem 0.65rem 0.9rem;
+  border-radius: 14px 14px 4px 14px;
+  background: var(--white);
+  color: var(--anthracite);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(80, 100, 110, 0.12);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 0.25rem;
+  row-gap: 0.12rem;
+  align-items: start;
+}
+
+.tg-wa__bubble[hidden] { display: none !important; }
+
+.tg-wa__bubble-title {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.3;
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.tg-wa__bubble-sub {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--tg-wa-green-deep);
+  line-height: 1.3;
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.tg-wa__bubble-close {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: -0.1rem 0 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tg-wa__bubble-close:hover { color: var(--anthracite); background: var(--surface-alt); }
+
+.tg-wa__btn {
+  pointer-events: auto;
+  width: var(--tg-wa-size);
+  height: var(--tg-wa-size);
+  min-width: var(--tg-wa-size);
+  min-height: var(--tg-wa-size);
+  padding: 0;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  background: var(--tg-wa-green);
+  color: #fff !important;
+  text-decoration: none !important;
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.38), var(--shadow-sm);
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), background 0.22s var(--ease);
+}
+
+.tg-wa__btn:hover {
+  background: var(--tg-wa-green-deep);
+  color: #fff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(37, 211, 102, 0.42), var(--shadow);
+}
+
+.tg-wa__btn:active { transform: translateY(0); }
+
+.tg-wa__btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.tg-wa__icon {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+/* Ödeme, modal ve bilgi pencerelerinde FAB gizlenir */
+body:has(#bk-payment-view:not([hidden])) .tg-wa,
+body.pr-page .tg-wa,
+body.info-open .tg-wa,
+body.tg-modal-open .tg-wa,
+body:has(#site-nav.is-open) .tg-wa {
+  display: none !important;
+}
+
+@media (max-width: 720px) {
+  .tg-wa {
+    --tg-wa-size: 54px;
+    right: max(0.85rem, env(safe-area-inset-right, 0px));
+    bottom: max(0.85rem, env(safe-area-inset-bottom, 0px));
+  }
+
+  .tg-wa__bubble { display: none; }
+
+  .tg-wa__icon {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tg-wa__btn { transition: none; }
+  .tg-wa__btn:hover { transform: none; }
+}
